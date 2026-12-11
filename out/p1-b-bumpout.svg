@@ -172,7 +172,7 @@
 <polyline points="100.0,212.8 1876,136.0 1836,2716 560.0,2748 100.0,212.8" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="994.0" y="174.39999999999998" font-size="10" fill="#999">Property line (approx)</text>
 <polyline points="191.2,260 382.4,1300" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="292.79999999999995" y="780.0" font-size="10" fill="#999">Dashed line on arch draft (easement/setback? unlabeled)</text>
+<text x="292.79999999999995" y="780.0" font-size="10" fill="#999">Assumed easement/setback (unlabeled dashed lines, arch draft)</text>
 <polyline points="229.60000000000002,260 420.8,1300" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="331.20000000000005" y="780.0" font-size="10" fill="#999"></text>
 <polyline points="456.0,620.64 668.0,620.64" fill="none" stroke="#8e24aa" stroke-width="3" stroke-dasharray="10 4"/>
@@ -195,7 +195,7 @@
 <text x="887.2" y="840.0" font-size="10" fill="#333">Pallet wrapper</text>
 <rect x="732" y="508" width="136" height="36.0" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="872" y="530.0" font-size="10" fill="#333">Depal + conveyor (over cold box door)</text>
-<rect x="708" y="548" width="48" height="208" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
+<rect x="716" y="548" width="40" height="208" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="760" y="656.0" font-size="10" fill="#333">Rinse&gt;filler&gt;PakTech&gt;packout</text>
 <rect x="1372" y="590.4" width="28.8" height="76.0" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1386.4" y="632.4" font-size="10" text-anchor="middle" fill="#333">Rack</text>
@@ -341,17 +341,16 @@
 <text x="1980" y="300" font-size="10" fill="#333">behind the canning line, for the first week of</text>
 <text x="1980" y="314" font-size="10" fill="#333">brewing into the cellar. Then offline a few inside</text>
 <text x="1980" y="328" font-size="10" fill="#333">tanks and move the canning line.</text>
-<text x="1980" y="342" font-size="10" fill="#333">• The model shows the canning line about 1 ft off</text>
-<text x="1980" y="356" font-size="10" fill="#333">the wall: verify there really is ~2 ft to work</text>
-<text x="1980" y="370" font-size="10" fill="#333">behind it.</text>
-<text x="1980" y="384" font-size="10" fill="#333">• CIP cart + dry hop skid sit outdoors on the NW</text>
-<text x="1980" y="398" font-size="10" fill="#333">corner, north of the building line (cover TBD).</text>
-<text x="1980" y="412" font-size="10" fill="#333">• Setback check: pad west edge ~31 ft from the west</text>
-<text x="1980" y="426" font-size="10" fill="#333">property line and ~21 ft from the unlabeled dashed</text>
-<text x="1980" y="440" font-size="10" fill="#333">line on the arch draft.</text>
-<text x="1980" y="464" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
-<text x="1980" y="480" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.8 ft (&lt;</text>
-<text x="1980" y="494" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="518" font-size="9" fill="#888">rendered 2026-12-11 from d32bcfb - ROUGH PLANNING</text>
-<text x="1980" y="531" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
+<text x="1980" y="342" font-size="10" fill="#333">• Bill confirmed 2 ft between the canning line and</text>
+<text x="1980" y="356" font-size="10" fill="#333">the wall at the closest point.</text>
+<text x="1980" y="370" font-size="10" fill="#333">• CIP cart + dry hop skid sit outdoors on the NW</text>
+<text x="1980" y="384" font-size="10" fill="#333">corner, north of the building line (cover TBD).</text>
+<text x="1980" y="398" font-size="10" fill="#333">• Setback check: pad west edge ~31 ft from the west</text>
+<text x="1980" y="412" font-size="10" fill="#333">property line and ~21 ft from the assumed</text>
+<text x="1980" y="426" font-size="10" fill="#333">easement/setback line.</text>
+<text x="1980" y="450" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
+<text x="1980" y="466" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.8 ft (&lt;</text>
+<text x="1980" y="480" font-size="10" fill="#333">4.0 ft wanted)</text>
+<text x="1980" y="504" font-size="9" fill="#888">rendered 2026-12-11 from 5fd0894+edits - ROUGH</text>
+<text x="1980" y="517" font-size="9" fill="#888">PLANNING DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

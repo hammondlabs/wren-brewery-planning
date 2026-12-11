@@ -5,9 +5,9 @@ Plan: `p1-b-bumpout` (extends `baseline`)
 ## Notes
 - A ~4 ft deep bump-out just deep enough to house both manifolds, open to the brewery. Pad shifts 4 ft west of the architect-draft spot.
 - Operators work from inside, in a ~2 ft strip behind the canning line, for the first week of brewing into the cellar. Then offline a few inside tanks and move the canning line.
-- The model shows the canning line about 1 ft off the wall: verify there really is ~2 ft to work behind it.
+- Bill confirmed 2 ft between the canning line and the wall at the closest point.
 - CIP cart + dry hop skid sit outdoors on the NW corner, north of the building line (cover TBD).
-- Setback check: pad west edge ~31 ft from the west property line and ~21 ft from the unlabeled dashed line on the arch draft.
+- Setback check: pad west edge ~31 ft from the west property line and ~21 ft from the assumed easement/setback line.
 
 ## Changes vs baseline
 - MOVE ro: (23.7, -18.5) -> (4, -34)
@@ -59,7 +59,7 @@ Plan: `p1-b-bumpout` (extends `baseline`)
 | boiler |  | 4x9 ft | (23.5, 35.4) | existing | confirmed | TBD | TBD | TBD | Boiler |
 | wrapper |  | 6.7x9 ft | (16.2, 37.5) | existing | confirmed | TBD | TBD | TBD | Pallet wrapper |
 | can_north |  | 17x4.5 ft | (4, 1) | existing | confirmed | TBD | TBD | TBD | Depal + conveyor (over cold box door) |
-| can_west |  | 6x26 ft | (1, 6) | existing | confirmed | TBD | TBD | TBD | Rinse>filler>PakTech>packout |
+| can_west |  | 5x26 ft | (2, 6) | existing | confirmed | TBD | TBD | TBD | Rinse>filler>PakTech>packout |
 | pallet_rack |  | 3.6x9.5 ft | (84, 11.3) | existing | confirmed | TBD | TBD | TBD | Rack |
 | air_dryer |  | 3x2.5 ft | (39.5, 0.5) | existing | estimate | TBD | TBD | TBD | Air dryer |
 | ro_filtration |  | 6.5x3 ft | (47, 0.5) | existing | estimate | TBD | TBD | TBD | RO/filtration |

@@ -64,7 +64,7 @@ items:
   - {id: boiler,  kind: box, x: 23.5, y: 35.4, w: 4, h: 9, label: "Boiler"}
   - {id: wrapper, kind: box, x: 16.2, y: 37.5, w: 6.7, h: 9, label: "Pallet wrapper"}
   - {id: can_north, kind: box, x: 4, y: 1, w: 17, h: 4.5, label: "Depal + conveyor (over cold box door)"}
-  - {id: can_west,  kind: box, x: 1, y: 6, w: 6, h: 26, label: "Rinse>filler>PakTech>packout"}
+  - {id: can_west,  kind: box, x: 2, y: 6, w: 5, h: 26, label: "Rinse>filler>PakTech>packout"}   # Bill: 2 ft to the wall at the closest point
   - {id: pallet_rack, kind: box, x: 84, y: 11.3, w: 3.6, h: 9.5, label: "Rack"}
   - {id: air_dryer, kind: box, x: 39.5, y: 0.5, w: 3, h: 2.5, confidence: estimate, label: "Air dryer"}
   - {id: ro_filtration, kind: box, x: 47, y: 0.5, w: 6.5, h: 3, confidence: estimate, label: "RO/filtration"}
@@ -90,7 +90,7 @@ items:
   # E + S corners from the 2010 cover sheet (scan, +/- ~3 ft). Not a survey.
   - {id: property, kind: line, style: boundary, extent: false, label: "Property line (approx)",
      points: [[-75.0, -35.9], [147, -45.5], [142, 277], [-17.5, 281], [-75.0, -35.9]]}
-  - {id: west_dash1, kind: line, style: boundary, extent: false, label: "Dashed line on arch draft (easement/setback? unlabeled)",
+  - {id: west_dash1, kind: line, style: boundary, extent: false, label: "Assumed easement/setback (unlabeled dashed lines, arch draft)",
      points: [[-63.6, -30], [-39.7, 100]]}
   - {id: west_dash2, kind: line, style: boundary, extent: false, label: "", points: [[-58.8, -30], [-34.9, 100]]}
   - {id: west_asphalt, kind: area, x: -50, y: -5, w: 49.5, h: 60, label: "West side: asphalt today"}
