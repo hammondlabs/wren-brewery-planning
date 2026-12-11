@@ -1,81 +1,89 @@
 name: baseline
-title: "Existing building + current interior tanks (as-is)"
+title: "Existing building, equipment and tanks (as-is, Dec 2026)"
 notes:
-  - "Building shell, rooms, doors, services and slab drains from the 2010-11 permit set (S2.0, A-2.2.1, A-5.2.1, M-2.1.2, P-2.1.1, E-3, site grading). Scanned sheets: positions +/- 1-2 ft."
-  - "Things marked 'per 2010 plans' may have changed since. Verify in the field."
-  - "Interior tanks are from Bill's Dec 2026 sketch, ROUGH. Placed assuming sketch top = north and BT1 near the NW corner: confirm."
+  - "Primary source: Bill's SketchUp model (Dec 2026) + his corrections. Shell, drains, buried utilities and elec service from the 2010-11 permit set (docs/existing-conditions.md)."
+  - "Tank moves since the model: FV4 now east of BT2; FV10 (120) in FV4's old spot; FV9 in the brewhouse 4th-vessel carve-out; BT3 + FV11 west of FV9, ~3 ft north of the boiler. Positions of these are estimates."
   - "Coordinates: feet. Origin = NW outside corner of building. x east, y south (north is up)."
-  - "Elec service per E-3: 800A 277/480V 3ph 4W SES. Feeders 150/3 (to 112.5 kVA xfmr, panels LA/LB 208/120V), 200/3 (panel HA 480V), plus 400/3 and 200/3 SPACES. 2010 code load ~238A @480V."
-  - "Drawings show eave 22 ft, roof ~26'-10\" (single slope). Bill reports ~28 ft: verify."
+  - "Elec: 800A 277/480V 3ph SES (2010). 2010 drawings showed 400/3 and 200/3 spaces: verify still open."
+  - "Trench drain locations are from 2010 plans: verify."
+
+include: [_existing_glycol.yaml]
 
 items:
-  # ================= building shell (S2.0: 90'-0" x 50'-0", steel frame, grids 1-5 @ 22'-6") =========
-  - {id: bldg, kind: wall, x: 0, y: 0, w: 90, h: 50,
-     label: "Existing building 90'x50' (pre-eng. metal, 6in slab, FF 4996.40)"}
+  # ================= building shell =================
+  - {id: bldg, kind: wall, x: 0, y: 0, w: 89.3, h: 50,
+     label: "Existing building ~90'x50' (metal shell, 6in slab)"}
 
-  # rooms (A-2.2.1 / M-2.1.2)
-  - {id: millroom, kind: wall, x: 54.5, y: 0.5, w: 13, h: 9.5, confidence: estimate, label: "Mill room"}
-  - {id: restroom, kind: wall, x: 69, y: 26.5, w: 7, h: 11, confidence: estimate, label: "Restroom"}
-  - {id: office,   kind: wall, x: 76, y: 26.5, w: 14, h: 23.5, confidence: estimate, label: "Office"}
+  # rooms / areas (SketchUp)
+  - {id: grain_room, kind: wall, x: 53.8, y: 1.3, w: 12.4, h: 10, label: "Grain room + mill"}
+  - {id: lab,      kind: area, x: 68.1, y: 37.6, w: 7, h: 11.2, label: "Lab (open)"}
+  - {id: restroom, kind: wall, x: 75.1, y: 37.6, w: 7.1, h: 11.2, confidence: estimate, label: "Bath"}
+  - {id: office,   kind: wall, x: 82.2, y: 27.3, w: 6.3, h: 21.5, label: "Office (open)"}
+  - {id: conference, kind: area, x: 67, y: 1, w: 16, h: 14, label: "Conference area"}
+  - {id: cold_box, kind: wall, x: 1.9, y: -22.6, w: 21.1, h: 22.1, confidence: estimate, label: "Cold box"}
 
-  # doors (A-5.2.1 elevations, approximate)
-  - {id: door_oh_north, kind: door, x: 27, y: -0.5, w: 12, h: 1, confidence: estimate, label: "12x12 OH"}
-  - {id: door_oh_south, kind: door, x: 4.5, y: 49.5, w: 12, h: 1, confidence: estimate, label: "12x22 OH"}
-  - {id: door_south_man, kind: door, x: 18.5, y: 49.5, w: 3, h: 1, confidence: estimate}
-  - {id: door_north_man, kind: door, x: 83.5, y: -0.5, w: 3, h: 1, confidence: estimate}
-  - {id: door_east_man,  kind: door, x: 89.5, y: 20, w: 1, h: 3, confidence: estimate}
-  - {id: door_se_man,    kind: door, x: 89.5, y: 46, w: 1, h: 3, confidence: estimate}
+  # doors
+  - {id: door_north_man, kind: door, x: 81.3, y: -0.5, w: 3, h: 1}
+  - {id: door_east_man,  kind: door, x: 88.8, y: 22, w: 1, h: 3}
+  - {id: door_south_man, kind: door, x: 18.5, y: 49.5, w: 3.3, h: 1}
+  - {id: door_oh_south, kind: door, x: 4.5, y: 49.5, w: 12, h: 1, confidence: estimate, label: "OH (2010)"}
+  - {id: door_se_man,    kind: door, x: 88.8, y: 46, w: 1, h: 3, confidence: estimate}
 
-  # slab trench drains TD-1 (P-2.1.1). In the slab, so probably still there: verify.
-  - {id: td1, kind: line, style: drain, confidence: estimate, label: "Trench drains (per 2010 plans)", points: [[8.7, 12], [8.7, 23]]}
+  # slab trench drains TD-1 (2010 P-2.1.1) - verify
+  - {id: td1, kind: line, style: drain, label: "Trench drains (2010 plans)", points: [[8.7, 12], [8.7, 23]]}
   - {id: td2, kind: line, style: drain, label: "", points: [[8.7, 31], [8.7, 34.5]]}
   - {id: td3, kind: line, style: drain, label: "", points: [[34.5, 27], [38.5, 27]]}
   - {id: td4, kind: line, style: drain, label: "", points: [[29.7, 30], [29.7, 44.5]]}
   - {id: td5, kind: line, style: drain, label: "", points: [[60.5, 18.5], [60.5, 24]]}
   - {id: td6, kind: line, style: drain, label: "", points: [[58, 38.5], [65, 38.5]]}
 
-  # ================= current interior tanks (Bill's sketch, moved as one block) =================
-  - id: interior_tanks
-    kind: group
-    pad: false
-    at: [0, 0]          # shift the whole sketch here once its real position is known
-    items:
-      - {id: BT1,  kind: tank, type: fv90,  at: [6, 7]}
-      - {id: BT2,  kind: tank, type: fv60,  at: [17, 7]}
-      - {id: FV4,  kind: tank, type: fv60,  at: [28, 7]}
-      - {id: FV10, kind: tank, type: fv120, at: [28, 18]}
-      - {id: FV3,  kind: tank, type: fv60,  at: [39, 18]}
-      - {id: FV2,  kind: tank, type: fv60,  at: [50, 18]}
-      - {id: FV1,  kind: tank, type: fv60,  at: [61, 18]}
-      - {id: BT3,  kind: tank, type: fv120, at: [6, 29]}
-      - {id: FV9,  kind: tank, type: fv90,  at: [17, 29]}
-      - {id: FV11, kind: tank, type: fv60,  at: [6, 40]}
-      - {id: FV8,  kind: tank, type: fv100, at: [28, 40]}
-      - {id: FV7,  kind: tank, type: fv100, at: [39, 40]}
-      - {id: FV6,  kind: tank, type: fv30,  at: [50, 40]}
-      - {id: FV5,  kind: tank, type: fv30,  at: [61, 40]}
+  # ================= tanks =================
+  - {id: BT1,  kind: tank, type: bt90,  at: [25.1, 8.8]}
+  - {id: BT2,  kind: tank, type: bt60,  at: [32.7, 8.9]}
+  - {id: FV4,  kind: tank, type: fv60,  at: [39.8, 8.9], confidence: estimate}     # moved here since the model
+  - {id: grist, kind: tank, type: grist, at: [45.1, 11.3]}
+  - {id: FV10, kind: tank, type: fv120, at: [58.0, 22.5], confidence: estimate}    # 120 BBL in FV4's old spot
+  - {id: FV3,  kind: tank, type: fv60,  at: [64.0, 22.5]}
+  - {id: FV2,  kind: tank, type: fv60,  at: [69.9, 22.8]}
+  - {id: FV1,  kind: tank, type: fv60,  at: [75.7, 22.8]}
+  # south row: ERP says FV8/FV7 = 100 BBL, FV6/FV5 = 30 BBL; the model shows 30 / big / 30 / 30. IDs here need Bill's check.
+  - {id: FV8,  kind: tank, type: fv30,  at: [56.8, 33.1], confidence: estimate}
+  - {id: FV7,  kind: tank, type: fv100, at: [63.2, 32.7]}
+  - {id: FV6,  kind: tank, type: fv30,  at: [69.7, 33.2]}
+  - {id: FV5,  kind: tank, type: fv30,  at: [75.4, 33.2]}
+  - {id: FV9,  kind: tank, type: fv90,  at: [33.5, 30.9]}                           # brewhouse 4th-vessel carve-out
+  - {id: BT3,  kind: tank, type: fv120, at: [25.8, 21.3], confidence: estimate}
+  - {id: FV11, kind: tank, type: fv60,  at: [25.5, 29.5], confidence: estimate}
+  - {id: HLT,  kind: tank, type: liquor, at: [55.8, 43.0], label: "HLT/CLT"}
+  - {id: CLT,  kind: tank, type: liquor, at: [63.1, 43.0], label: "HLT/CLT"}
 
-  # ================= exterior: north side services (A-2.2.1, P-2.1.1, M-2.1.2) =================
-  - {id: chiller_existing, kind: box, type: chiller, x: 56, y: -6.5, w: 9, h: 4.5, confidence: estimate,
-     label: "Chiller (2010)", volts: 480, phase: 3, amps: "58 MCA (2010)"}
-  - {id: ses, kind: box, x: 68.5, y: -4, w: 5, h: 2, confidence: estimate,
-     label: "SES 800A", volts: 480, phase: 3, amps: 800}
-  - {id: xfmr_util, kind: box, x: 79.5, y: -5, w: 3, h: 3, confidence: estimate, label: "Xfmr"}
-  - {id: gas_meter, kind: box, x: 88, y: -2.5, w: 1.5, h: 1.5, confidence: estimate, label: "Gas meter"}
-  - {id: panel_HA, kind: box, type: panel, x: 75, y: 0.5, confidence: estimate,
-     label: "", clearance: 0, note: "Panel HA 200A 480V", volts: 480, phase: 3, amps: 200}
-  - {id: panel_LA, kind: box, type: panel, x: 78.5, y: 0.5, confidence: estimate,
-     label: "Panels HA/LA/LB", clearance: 0, volts: 208, phase: 3, amps: "350 + 200"}
-  - {id: ro, kind: box, type: ro_tank, x: 48, y: -8, confidence: assumed, label: "RO?"}
-  - {id: walkin, kind: wall, x: 0, y: -12.5, w: 15, h: 12.5, confidence: estimate,
-     label: "Walk-in cooler (2010 plans)"}
-  - {id: settling_tank, kind: area, x: 45, y: -32, w: 28.5, h: 8,
-     label: "25,000 gal settling tank (buried) + flow meter/sample pad"}
-  - {id: silo, kind: area, x: 89, y: -21.5, w: 12, h: 12, label: "Grain silo pad (12' dia)"}
-  - {id: future_tank, kind: area, x: 111, y: -23.5, w: 12, h: 12, label: "'Future tank' pad (2010)"}
+  # ================= process equipment (SketchUp) =================
+  - {id: brewhouse,  kind: box, x: 37.5, y: 27.5, w: 12, h: 17.9, label: "30 BBL 3-vessel brewhouse"}
+  - {id: brewhouse2, kind: box, x: 29.5, y: 36.2, w: 8, h: 9.2, label: ""}
+  - {id: boiler,  kind: box, x: 23.5, y: 35.4, w: 4, h: 9, label: "Boiler"}
+  - {id: wrapper, kind: box, x: 16.2, y: 37.5, w: 6.7, h: 9, label: "Pallet wrapper"}
+  - {id: can_north, kind: box, x: 4, y: 1, w: 17, h: 4.5, label: "Depal + conveyor (over cold box door)"}
+  - {id: can_west,  kind: box, x: 1, y: 6, w: 6, h: 26, label: "Rinse>filler>PakTech>packout"}
+  - {id: pallet_rack, kind: box, x: 84, y: 11.3, w: 3.6, h: 9.5, label: "Rack"}
+  - {id: air_dryer, kind: box, x: 39.5, y: 0.5, w: 3, h: 2.5, confidence: estimate, label: "Air dryer"}
+  - {id: ro_filtration, kind: box, x: 47, y: 0.5, w: 6.5, h: 3, confidence: estimate, label: "RO/filtration"}
+  - {id: panels_inside, kind: box, x: 70, y: 0.5, w: 9, h: 1, confidence: estimate, clearance: 0,
+     label: "Interior panels (HA/LA/LB?)", volts: "480 / 208", phase: 3}
+
+  # ================= exterior north (SketchUp) =================
+  - {id: chiller, kind: box, x: 46.3, y: -18.1, w: 16.5, h: 6.5, clearance: 4, label: "Glycol chiller (current)"}
+  - {id: old_chiller_pad, kind: area, x: 58, y: -7.6, w: 9.8, h: 4.4, label: "Old chiller pad (empty)"}
+  - {id: swamp_cooler, kind: box, x: 50.3, y: -7.8, w: 4.2, h: 7.8, label: "Swamp cooler"}
+  - {id: air_comp, kind: box, x: 38.7, y: -4.1, w: 7.8, h: 4.1, label: "Air compressor encl."}
+  - {id: ro, kind: box, x: 23.7, y: -18.5, w: 8, h: 8, label: "RO holding tank"}
+  - {id: ext_panels, kind: box, x: 67, y: -2.1, w: 13, h: 2.1, label: "Ext. elec panels / SES",
+     volts: 480, phase: 3, amps: "800 (SES, 2010)"}
+  - {id: xfmr_util, kind: box, x: 67.8, y: -18.9, w: 7.1, h: 6.3, label: "Utility transformer"}
+  - {id: settling_tank, kind: area, x: 45, y: -32, w: 28.5, h: 8, label: "25,000 gal settling tank (buried, 2010)"}
+  - {id: silo, kind: tank, type: grist, at: [102.1, -6.7], d: 9.3, size: "Grain silo"}
 
   # ================= site =================
-  - {id: prop_east, kind: line, style: boundary, label: "Property line (approx)", points: [[145, -44], [145, 60]]}
+  - {id: patio, kind: area, x: 89.5, y: 2, w: 40, h: 48, label: "Patio (tables, shade sail, fence)"}
+  - {id: dumpster, kind: area, x: 43.3, y: 50.4, w: 13.5, h: 21.5, label: "Dumpster enclosure"}
+  - {id: prop_east, kind: line, style: boundary, label: "Property line (approx, 2010)", points: [[145, -44], [145, 60]]}
   - {id: prop_north, kind: line, style: boundary, label: "", points: [[-10, -44], [145, -44]]}
-  - {id: south_cmu, kind: area, x: 48, y: 50, w: 17, h: 10, label: "6' CMU enclosure (2010)"}
-

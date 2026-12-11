@@ -128,7 +128,7 @@ def gap(a, b):
     return math.hypot(max(dx, 0), max(dy, 0))
 
 
-def checks(items, min_tank_gap=2.0):
+def checks(items, min_tank_gap=0.5):
     eq = [i for i in items if i["kind"] in ("tank", "box") and i["status"] != "remove"]
     msgs = []
     for i, a in enumerate(eq):

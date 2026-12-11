@@ -3,6 +3,7 @@ extends: baseline
 include: [options/_phase1_common.yaml]
 title: "Phase 1 / C - Manifold outdoors on the pad"
 notes:
+  - "Siting is a placeholder (south wall) until we pick the cellar side; see auto checks for conflicts with current equipment."
   - "Manifold on the cellar pad under a canopy; only CIP/utility lines enter the building."
   - "Canning line stays. Downside: operators work outside; freeze protection needed in Prescott winters."
 items:
@@ -11,4 +12,4 @@ items:
   - {id: product, kind: line, status: new, style: product, label: "Product lines",
      points: [[36, 57], [36, 62]]}
   - {id: cellar, at: [6, 67]}
-  - {id: glycol, points: [[47, -6.5], [47, -10], [93, -10], [93, 60], [70, 60], [70, 62]]}
+  - {id: glycol, points: [[42, -15], [92, -22], [92, 60], [70, 60], [70, 62]]}

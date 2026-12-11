@@ -1,5 +1,12 @@
 # Existing conditions, from the 2010-11 permit set
 
+> **Dec 2026 update:** The baseline now comes from Bill's SketchUp model and his corrections. The 2010 sheets are only used for the shell, the slab drains, the buried utilities and the electrical service. Things that superseded the 2010 drawings:
+> - The old north-side chiller has been removed. A larger chiller now sits about 12-18 ft north of the building, and the transformer is next to it.
+> - The walk-in was expanded into a cold box of about 21 x 22 ft.
+> - The south "CMU enclosure" is the dumpster enclosure.
+> - The canning line runs along the west wall and the west part of the north wall.
+> - The east side of the lot is a patio.
+
 Source: "Prescott Lear Ln Site Drawings", the A sheets and the SMPE sheets (scans). The original owner was Prescott Brewing Co. Architect: Stroh Architecture. Structural: Core Structure Group. MEP: OSE Design Group.
 These are scans, so dimensions read from them are good to about 1 to 2 ft. **Anything that isn't structural has probably changed since 2010. Verify it.**
 

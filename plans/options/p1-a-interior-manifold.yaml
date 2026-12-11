@@ -3,6 +3,7 @@ extends: baseline
 include: [options/_phase1_common.yaml]
 title: "Phase 1 / A - Manifold inside, along south wall"
 notes:
+  - "Siting is a placeholder (south wall) until we pick the cellar side; see auto checks for conflicts with current equipment."
   - "Manifold sits inside the existing south wall; product lines penetrate the wall to the pad."
   - "Canning line must relocate BEFORE the cellar can go live (production disruption)."
 items:

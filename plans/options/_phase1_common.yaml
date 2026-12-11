@@ -1,6 +1,7 @@
 # Shared Phase 1 scope, included by every Phase 1 option.
 # The outdoor cellar is a FIXED layout (bought used, re-welded as-is), so it is one group:
 # move the whole cellar by changing its `at`. Tank spacing inside it is ASSUMED until measured.
+# SITING: south side is still an assumption - Bill has not picked a side yet.
 items:
   - id: cellar
     kind: group
@@ -22,8 +23,8 @@ items:
       - {id: OBT2, kind: tank, type: fv120, at: [34.5, 11.5]}
       - {id: OBT3, kind: tank, type: fv120, at: [46, 11.5]}
       - {id: OBT4, kind: tank, type: fv120, at: [57.5, 11.5]}
-  - {id: chiller_new, kind: box, type: chiller, x: 43, y: -6.5, w: 9, h: 4.5, status: new, label: "New chiller"}
-  - {id: ro, status: move, x: 28, y: -8, label: "RO moved?"}
-  - {id: panel_new, kind: box, type: panel, x: 36, y: -2, status: new, label: "New panel"}
+  - {id: chiller_new, kind: box, type: chiller, x: 25.5, y: -18.1, w: 16.5, h: 6.5, status: new, label: "New chiller (assumed same size as current)"}
+  - {id: ro, status: move, x: 10, y: -34, label: "RO tank relocated (destination TBD)"}
+  - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}
   - {id: glycol, kind: line, status: new, style: glycol, label: "Glycol supply/return (route TBD)",
-     points: [[47, -6.5], [47, -10], [93, -10], [93, 56], [70, 56], [70, 58]]}
+     points: [[42, -15], [92, -22], [92, 56], [70, 56], [70, 58]]}

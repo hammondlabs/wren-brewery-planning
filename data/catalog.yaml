@@ -1,18 +1,21 @@
 # Equipment catalog: one entry per equipment TYPE. Plans place instances of these.
 # Units: feet, BBL, volts, amps.
 # confidence: confirmed | estimate | assumed  (anything not "confirmed" is drawn with a "?" tag)
+# Tank diameters = shell OD measured from Bill's SketchUp model (Dec 2026), which he says has correct tank sizes.
 
 tanks:
-  # Shell OD including jacket + insulation. ESTIMATES until Bill supplies spec sheets.
-  fv30:  {label: "30 BBL",  d: 6.0, confidence: estimate}
-  fv60:  {label: "60 BBL",  d: 7.5, confidence: estimate}
-  fv90:  {label: "90 BBL",  d: 8.5, confidence: estimate}
-  fv100: {label: "100 BBL", d: 9.0, confidence: estimate}
-  fv120: {label: "120 BBL", d: 9.5, confidence: estimate}
+  fv30:  {label: "30 BBL",  d: 5.4, confidence: confirmed}
+  fv60:  {label: "60 BBL",  d: 5.8, confidence: confirmed}
+  bt60:  {label: "60 BBL BT", d: 6.8, confidence: confirmed}
+  fv90:  {label: "90 BBL",  d: 7.6, confidence: confirmed}
+  bt90:  {label: "90 BBL BT", d: 8.2, confidence: confirmed}
+  fv100: {label: "100 BBL", d: 7.1, confidence: estimate}   # the one larger FV in the south row of the model
+  fv120: {label: "120 BBL", d: 8.5, confidence: estimate}   # no 120 in the model yet
+  liquor: {label: "HLT/CLT", d: 6.8, confidence: confirmed}
+  grist: {label: "Malt grist", d: 8.0, confidence: confirmed}
 
 boxes:
   # Rectangular equipment footprints (w = along x, h = along y)
-  canning_line:   {label: "Canning line",      w: 40, h: 6,  confidence: assumed}
   manifold:       {label: "Transfer manifold",  w: 14, h: 3,  confidence: assumed, clearance: 4}
   chiller:        {label: "Glycol chiller",     w: 8,  h: 4,  confidence: assumed, clearance: 4}
   ro_tank:        {label: "RO holding tank",    w: 6,  h: 6,  confidence: assumed}
