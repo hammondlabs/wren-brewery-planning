@@ -83,14 +83,19 @@ items:
   - {id: settling_tank, kind: area, x: 45, y: -32, w: 28.5, h: 8, label: "25,000 gal settling tank (buried, 2010)"}
   - {id: silo, kind: tank, type: grist, at: [102.1, -6.7], d: 9.3, size: "Grain silo"}
 
+  # liquid CO2 bulk tank on skid + ambient vaporizer, outside the west wall at the SW corner (Bill's photos, Dec 2026).
+  # Sizes estimated from photos (kegs for scale): tank ~4.5 ft dia on a ~5x5 skid, vaporizer ~5 ft along the wall x 1.5 ft.
+  - {id: co2_tank, kind: box, x: -5.5, y: 43.5, w: 5, h: 5, confidence: estimate, clearance: 3, cluster: co2, label: "Liquid CO2 tank (skid)"}
+  - {id: co2_vap, kind: box, x: -1.8, y: 38.3, w: 1.5, h: 5, confidence: estimate, clearance: 3, cluster: co2, label: "CO2 vaporizer"}
+
   # ================= site =================
   - {id: patio, kind: area, x: 89.5, y: 2, w: 40, h: 48, label: "Patio (tables, shade sail, fence)"}
   - {id: dumpster, kind: area, x: 43.3, y: 50.4, w: 13.5, h: 21.5, label: "Dumpster enclosure"}
   # Property lines: W + N lines from the architect's draft sheet WHB-CEL-A1.1 (12-01-2026, vector, accurate);
   # E + S corners from the 2010 cover sheet (scan, +/- ~3 ft). Not a survey.
-  - {id: property, kind: line, style: boundary, extent: false, label: "Property line (approx)",
+  - {id: property, kind: line, style: boundary, extent: false, setback_name: "property line", label: "Property line (approx)",
      points: [[-75.0, -35.9], [147, -45.5], [142, 277], [-17.5, 281], [-75.0, -35.9]]}
-  - {id: west_dash1, kind: line, style: boundary, extent: false, label: "Assumed easement/setback (unlabeled dashed lines, arch draft)",
+  - {id: west_dash1, kind: line, style: boundary, extent: false, setback_name: "outer dashed line", label: "Assumed easement/setback (unlabeled dashed lines, arch draft)",
      points: [[-63.6, -30], [-39.7, 100]]}
-  - {id: west_dash2, kind: line, style: boundary, extent: false, label: "", points: [[-58.8, -30], [-34.9, 100]]}
+  - {id: west_dash2, kind: line, style: boundary, extent: false, setback_name: "inner dashed line (assumed setback)", label: "", points: [[-58.8, -30], [-34.9, 100]]}
   - {id: west_asphalt, kind: area, x: -50, y: -5, w: 49.5, h: 60, label: "West side: asphalt today"}

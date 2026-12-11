@@ -7,7 +7,7 @@ Plan: `p1-b-bumpout` (extends `baseline`)
 - Operators work from inside, in a ~2 ft strip behind the canning line, for the first week of brewing into the cellar. Then offline a few inside tanks and move the canning line.
 - Bill confirmed 2 ft between the canning line and the wall at the closest point.
 - CIP cart + dry hop skid sit outdoors on the NW corner, north of the building line (cover TBD).
-- Setback check: pad west edge ~31 ft from the west property line and ~21 ft from the assumed easement/setback line.
+- Setback distances: see SETBACK lines in the auto checks.
 
 ## Changes vs baseline
 - MOVE ro: (23.7, -18.5) -> (4, -34)
@@ -71,6 +71,8 @@ Plan: `p1-b-bumpout` (extends `baseline`)
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
+| co2_tank |  | 5x5 ft | (-5.5, 43.5) | existing | estimate | TBD | TBD | TBD | Liquid CO2 tank (skid) |
+| co2_vap |  | 1.5x5 ft | (-1.8, 38.3) | existing | estimate | TBD | TBD | TBD | CO2 vaporizer |
 | OFV1 | ofv120 | 120 BBL, Ø8.33 ft | (-29.83, 32.33) | new | confirmed | TBD | TBD | TBD |  |
 | OFV2 | ofv120 | 120 BBL, Ø8.33 ft | (-29.83, 22.49) | new | confirmed | TBD | TBD | TBD |  |
 | OFV3 | ofv120 | 120 BBL, Ø8.33 ft | (-29.83, 7.66) | new | confirmed | TBD | TBD | TBD |  |
@@ -87,8 +89,12 @@ Plan: `p1-b-bumpout` (extends `baseline`)
 | panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
 | manifold1 | manifold | 3x8 ft | (-3.5, 11.1) | new | assumed | TBD | TBD | TBD | M1 beer |
 | manifold2 | manifold | 3x8 ft | (-3.5, 1.5) | new | assumed | TBD | TBD | TBD | M2 CIP/hop |
-| cip_cart |  | 2.8x4.5 ft | (-5.8, -6.5) | new | assumed | TBD | TBD | TBD | CIP cart |
-| hop_skid |  | 3.5x4.5 ft | (-2, -6.5) | new | assumed | TBD | TBD | TBD | Dry hop skid |
+| cip_cart |  | 2.8x4.5 ft | (-3.8, -7) | new | assumed | TBD | TBD | TBD | CIP cart |
+| hop_skid |  | 2.6x4.5 ft | (-0.8, -7) | new | assumed | TBD | TBD | TBD | Dry hop skid |
 
 ## Auto checks
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)
+- TIGHT: cellar_pad to co2_vap clear gap 2.2 ft (< 3.0 ft wanted)
+- SETBACK: cellar_pad to property line: 25.7 ft (closest pad corner)
+- SETBACK: cellar_pad to outer dashed line: 15.3 ft (closest pad corner)
+- SETBACK: cellar_pad to inner dashed line (assumed setback): 10.6 ft (closest pad corner)

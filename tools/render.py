@@ -130,11 +130,46 @@ def gap(a, b):
     return math.hypot(max(dx, 0), max(dy, 0))
 
 
+def seg_dist(p, a, b):
+    ax, ay = a; bx, by = b; px, py = p
+    dx, dy = bx - ax, by - ay
+    t = max(0, min(1, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
+    return math.hypot(ax + t * dx - px, ay + t * dy - py)
+
+
+def setback_report(items):
+    """Min distance from each pad corner to each named boundary line (straight segments only)."""
+    pads = [i for i in items if i["kind"] == "pad"]
+    lines = [i for i in items if i["kind"] == "line" and i.get("style") == "boundary" and i.get("setback_name")]
+    out = []
+    for pd in pads:
+        x0, y0, x1, y1 = bbox(pd)
+        corners = [(x0, y0), (x1, y0), (x0, y1), (x1, y1)]
+        for ln in lines:
+            pts = ln["points"]
+            d = min(seg_dist(c, pts[k], pts[k + 1]) for c in corners for k in range(len(pts) - 1))
+            out.append(f"SETBACK: {pd['id']} to {ln['setback_name']}: {d:.1f} ft (closest pad corner)")
+    return out
+
+
 def checks(items, min_tank_gap=0.5):
     eq = [i for i in items if i["kind"] in ("tank", "box") and i["status"] != "remove"]
+    msgs_pad = []
+    for pd in [i for i in items if i["kind"] == "pad"]:
+        for e in eq:
+            if e.get("group") == pd.get("group") and e.get("group"):
+                continue
+            g = gap(pd, e)
+            need = e.get("clearance", 0)
+            if g < 0:
+                msgs_pad.append(f"OVERLAP: {pd['id']} and {e['id']} overlap by {-g:.1f} ft")
+            elif g < need:
+                msgs_pad.append(f"TIGHT: {pd['id']} to {e['id']} clear gap {g:.1f} ft (< {need:.1f} ft wanted)")
     msgs = []
     for i, a in enumerate(eq):
         for b in eq[i + 1:]:
+            if a.get("cluster") and a.get("cluster") == b.get("cluster"):
+                continue
             g = gap(a, b)
             need = max(a.get("clearance", 0), b.get("clearance", 0))
             if a["kind"] == b["kind"] == "tank":
@@ -143,7 +178,7 @@ def checks(items, min_tank_gap=0.5):
                 msgs.append(f"OVERLAP: {a['id']} and {b['id']} overlap by {-g:.1f} ft")
             elif g < need:
                 msgs.append(f"TIGHT: {a['id']} to {b['id']} clear gap {g:.1f} ft (< {need:.1f} ft wanted)")
-    return msgs
+    return msgs + msgs_pad
 
 
 # ---------------------------------------------------------------- SVG
@@ -361,7 +396,7 @@ def main(paths):
     for p in paths:
         plan = load_plan(p)
         items = flatten(plan)
-        warnings = checks(items)
+        warnings = checks(items) + setback_report(items)
         svg = render_svg(plan, items, warnings, stamp)
         name = plan["name"]
         (OUT / f"{name}.svg").write_text(svg)

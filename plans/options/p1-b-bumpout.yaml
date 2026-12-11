@@ -7,7 +7,7 @@ notes:
   - "Operators work from inside, in a ~2 ft strip behind the canning line, for the first week of brewing into the cellar. Then offline a few inside tanks and move the canning line."
   - "Bill confirmed 2 ft between the canning line and the wall at the closest point."
   - "CIP cart + dry hop skid sit outdoors on the NW corner, north of the building line (cover TBD)."
-  - "Setback check: pad west edge ~31 ft from the west property line and ~21 ft from the assumed easement/setback line."
+  - "Setback distances: see SETBACK lines in the auto checks."
 items:
   - {id: cellar, at: [-35.5, -7.84]}
   - {id: glycol, points: [[25.5, -15], [-19, -15], [-19, -7.84]]}
@@ -15,6 +15,6 @@ items:
   - {id: manifold1, kind: box, type: manifold, x: -3.5, y: 11.1, status: new, label: "M1 beer"}
   - {id: manifold2, kind: box, type: manifold, x: -3.5, y: 1.5, status: new, label: "M2 CIP/hop"}
   - {id: work_strip, kind: area, x: 0, y: 1, w: 2, h: 18.5, label: "2 ft work strip"}
-  - {id: cip_cart, kind: box, x: -5.8, y: -6.5, w: 2.8, h: 4.5, status: new, confidence: assumed, label: "CIP cart"}
-  - {id: hop_skid, kind: box, x: -2, y: -6.5, w: 3.5, h: 4.5, status: new, confidence: assumed, label: "Dry hop skid"}
-  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-4, -7.09], [-2.5, -7.09], [-2.5, 1.5]]}
+  - {id: cip_cart, kind: box, x: -3.8, y: -7, w: 2.8, h: 4.5, status: new, confidence: assumed, label: "CIP cart"}
+  - {id: hop_skid, kind: box, x: -0.8, y: -7, w: 2.6, h: 4.5, status: new, confidence: assumed, label: "Dry hop skid"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-4, -7.09], [-4.2, 1.5], [-3.5, 1.5]]}
