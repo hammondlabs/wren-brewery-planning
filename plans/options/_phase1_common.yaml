@@ -1,0 +1,29 @@
+# Shared Phase 1 scope, included by every Phase 1 option.
+# The outdoor cellar is a FIXED layout (bought used, re-welded as-is), so it is one group:
+# move the whole cellar by changing its `at`. Tank spacing inside it is ASSUMED until measured.
+items:
+  - id: cellar
+    kind: group
+    status: new
+    at: [6, 66]
+    label: "Outdoor cellar pad (architect designs pad)"
+    pad_margin: 3
+    confidence: assumed
+    items:
+      - {id: OFV1, kind: tank, type: fv120, at: [0, 0]}
+      - {id: OFV2, kind: tank, type: fv120, at: [11.5, 0]}
+      - {id: OFV3, kind: tank, type: fv120, at: [23, 0]}
+      - {id: OFV4, kind: tank, type: fv120, at: [34.5, 0]}
+      - {id: OFV5, kind: tank, type: fv120, at: [46, 0]}
+      - {id: OFV6, kind: tank, type: fv120, at: [57.5, 0]}
+      - {id: OFV7, kind: tank, type: fv120, at: [0, 11.5]}
+      - {id: OFV8, kind: tank, type: fv120, at: [11.5, 11.5]}
+      - {id: OBT1, kind: tank, type: fv120, at: [23, 11.5]}
+      - {id: OBT2, kind: tank, type: fv120, at: [34.5, 11.5]}
+      - {id: OBT3, kind: tank, type: fv120, at: [46, 11.5]}
+      - {id: OBT4, kind: tank, type: fv120, at: [57.5, 11.5]}
+  - {id: chiller_new, kind: box, type: chiller, x: 75, y: 10, status: new, label: "New chiller"}
+  - {id: ro, status: move, x: 84, y: 28, label: "RO tank - relocated (destination TBD)"}
+  - {id: panel_new, kind: box, type: panel, x: 75, y: 20, status: new, label: "New 200-400A panel"}
+  - {id: glycol, kind: line, status: new, style: glycol, label: "Glycol supply/return",
+     points: [[79, 14], [79, 58], [70, 58], [70, 62]]}

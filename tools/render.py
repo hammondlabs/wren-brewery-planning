@@ -1,0 +1,369 @@
+#!/usr/bin/env python3
+"""Render brewery plan YAML files to SVG/PNG/DXF drawings plus a schedule & check report.
+
+Usage:  python3 tools/render.py              # render every plan in plans/
+        python3 tools/render.py plans/options/p1-b-bumpout.yaml
+"""
+import copy, datetime, html, math, subprocess, sys
+from pathlib import Path
+
+import yaml
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "out"
+CATALOG = yaml.safe_load((ROOT / "data/catalog.yaml").read_text())
+
+PX = 8          # pixels per foot in the SVG
+MARGIN = 60     # px
+STATUS_COLOR = {"existing": "#333", "new": "#1f6fd1", "move": "#e07b00", "remove": "#c62828"}
+LINE_COLOR = {"glycol": "#00897b", "product": "#8e24aa"}
+
+
+# ---------------------------------------------------------------- loading
+def merge_items(base, over):
+    idx = {it["id"]: i for i, it in enumerate(base)}
+    for it in over:
+        if it["id"] in idx:
+            tgt = base[idx[it["id"]]]
+            tgt.update(copy.deepcopy(it))
+        else:
+            idx[it["id"]] = len(base)
+            base.append(copy.deepcopy(it))
+    return base
+
+
+def load_plan(path):
+    path = Path(path)
+    doc = yaml.safe_load(path.read_text())
+    items, notes, removes = [], [], []
+    if doc.get("extends"):
+        parent = load_plan(ROOT / "plans" / f"{doc['extends']}.yaml")
+        items = parent["items"]
+    for inc in doc.get("include", []):
+        inc_doc = yaml.safe_load((ROOT / "plans" / inc).read_text())
+        merge_items(items, inc_doc.get("items", []))
+    merge_items(items, doc.get("items", []))
+    removes = doc.get("remove", [])
+    for it in items:
+        if it["id"] in removes:
+            it["status"] = "remove"
+    notes = doc.get("notes", [])
+    return {"name": doc.get("name", path.stem), "title": doc.get("title", path.stem),
+            "extends": doc.get("extends"), "notes": notes, "items": items, "source": path}
+
+
+def resolve(item, offset=(0, 0)):
+    """Fill in catalog dims, absolute coordinates, defaults. Returns list of flat items."""
+    it = copy.deepcopy(item)
+    it.setdefault("status", "existing")
+    ox, oy = offset
+    kind = it["kind"]
+    if kind == "tank":
+        spec = CATALOG["tanks"][it["type"]]
+        it.setdefault("d", spec["d"]); it.setdefault("size", spec["label"])
+        it.setdefault("confidence", spec.get("confidence", "confirmed"))
+        it["cx"], it["cy"] = it["at"][0] + ox, it["at"][1] + oy
+        return [it]
+    if kind == "box":
+        spec = CATALOG["boxes"][it["type"]]
+        for k in ("w", "h", "clearance", "confidence"):
+            if k in spec: it.setdefault(k, spec[k])
+        it.setdefault("label", spec["label"])
+    if kind in ("box", "wall", "opening"):
+        it["x"] += ox; it["y"] += oy
+        it.setdefault("confidence", "confirmed")
+        return [it]
+    if kind == "line":
+        it["points"] = [[x + ox, y + oy] for x, y in it["points"]]
+        return [it]
+    if kind == "group":
+        gx, gy = it["at"][0] + ox, it["at"][1] + oy
+        kids = []
+        for ch in it["items"]:
+            ch = dict(ch); ch.setdefault("status", it["status"]); ch["group"] = it["id"]
+            kids += resolve(ch, (gx, gy))
+        xs0 = [k["cx"] - k["d"] / 2 for k in kids]; xs1 = [k["cx"] + k["d"] / 2 for k in kids]
+        ys0 = [k["cy"] - k["d"] / 2 for k in kids]; ys1 = [k["cy"] + k["d"] / 2 for k in kids]
+        m = it.get("pad_margin", 0)
+        pad = {"id": it["id"] + "_pad", "kind": "pad", "status": it["status"], "label": it.get("label", ""),
+               "x": min(xs0) - m, "y": min(ys0) - m, "w": max(xs1) - min(xs0) + 2 * m,
+               "h": max(ys1) - min(ys0) + 2 * m, "confidence": it.get("confidence", "confirmed")}
+        return [pad] + kids
+    raise ValueError(f"unknown kind {kind}")
+
+
+def flatten(plan):
+    out = []
+    for it in plan["items"]:
+        out += resolve(it)
+    return out
+
+
+# ---------------------------------------------------------------- geometry checks
+def bbox(it):
+    if it["kind"] == "tank":
+        r = it["d"] / 2
+        return it["cx"] - r, it["cy"] - r, it["cx"] + r, it["cy"] + r
+    if "x" in it:
+        return it["x"], it["y"], it["x"] + it["w"], it["y"] + it["h"]
+    xs = [p[0] for p in it["points"]]; ys = [p[1] for p in it["points"]]
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def gap(a, b):
+    """Clear distance between two equipment footprints (negative = overlap)."""
+    if a["kind"] == "tank" and b["kind"] == "tank":
+        return math.dist((a["cx"], a["cy"]), (b["cx"], b["cy"])) - (a["d"] + b["d"]) / 2
+    if a["kind"] == "tank" or b["kind"] == "tank":
+        t, r = (a, b) if a["kind"] == "tank" else (b, a)
+        x0, y0, x1, y1 = bbox(r)
+        dx = max(x0 - t["cx"], 0, t["cx"] - x1); dy = max(y0 - t["cy"], 0, t["cy"] - y1)
+        return math.hypot(dx, dy) - t["d"] / 2
+    ax0, ay0, ax1, ay1 = bbox(a); bx0, by0, bx1, by1 = bbox(b)
+    dx = max(bx0 - ax1, ax0 - bx1); dy = max(by0 - ay1, ay0 - by1)
+    if dx < 0 and dy < 0:
+        return max(dx, dy)
+    return math.hypot(max(dx, 0), max(dy, 0))
+
+
+def checks(items, min_tank_gap=2.0):
+    eq = [i for i in items if i["kind"] in ("tank", "box") and i["status"] != "remove"]
+    msgs = []
+    for i, a in enumerate(eq):
+        for b in eq[i + 1:]:
+            g = gap(a, b)
+            need = max(a.get("clearance", 0), b.get("clearance", 0))
+            if a["kind"] == b["kind"] == "tank":
+                need = max(need, min_tank_gap)
+            if g < 0:
+                msgs.append(f"OVERLAP: {a['id']} and {b['id']} overlap by {-g:.1f} ft")
+            elif g < need:
+                msgs.append(f"TIGHT: {a['id']} to {b['id']} clear gap {g:.1f} ft (< {need:.1f} ft wanted)")
+    return msgs
+
+
+# ---------------------------------------------------------------- SVG
+def esc(s):
+    return html.escape(str(s))
+
+
+def render_svg(plan, items, warnings, stamp):
+    xs0, ys0, xs1, ys1 = zip(*[bbox(i) for i in items])
+    minx, miny, maxx, maxy = min(xs0) - 3, min(ys0) - 3, max(xs1) + 22, max(ys1) + 3  # +22: room for side labels
+    draw_w = (maxx - minx) * PX
+    side = 330
+    W = draw_w + 2 * MARGIN + side
+    H = max((maxy - miny) * PX + 2 * MARGIN + 40, 700)
+    X = lambda x: MARGIN + (x - minx) * PX
+    Y = lambda y: MARGIN + 40 + (y - miny) * PX
+    s = []
+    a = s.append
+    a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" '
+      f'viewBox="0 0 {W:.0f} {H:.0f}" font-family="Helvetica, Arial, sans-serif">')
+    a('<defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+      '<line x1="0" y1="0" x2="0" y2="6" stroke="#bbb" stroke-width="1"/></pattern></defs>')
+    a(f'<rect width="100%" height="100%" fill="white"/>')
+    a(f'<text x="{MARGIN}" y="32" font-size="20" font-weight="bold">{esc(plan["title"])}</text>')
+    # 10 ft grid
+    g0 = math.floor(minx / 10) * 10
+    for gx in range(int(g0), int(maxx) + 1, 10):
+        a(f'<line x1="{X(gx)}" y1="{Y(miny)}" x2="{X(gx)}" y2="{Y(maxy)}" stroke="#eee"/>')
+        a(f'<text x="{X(gx)+2}" y="{Y(miny)-3}" font-size="9" fill="#aaa">{gx}\'</text>')
+    for gy in range(int(math.floor(miny / 10) * 10), int(maxy) + 1, 10):
+        a(f'<line x1="{X(minx)}" y1="{Y(gy)}" x2="{X(maxx)}" y2="{Y(gy)}" stroke="#eee"/>')
+        a(f'<text x="{X(minx)+2}" y="{Y(gy)-2}" font-size="9" fill="#aaa">{gy}\'</text>')
+
+    order = {"wall": 0, "pad": 1, "opening": 2, "line": 3, "box": 4, "tank": 5}
+    for it in sorted(items, key=lambda i: order[i["kind"]]):
+        c = STATUS_COLOR[it["status"]]
+        unsure = it.get("confidence", "confirmed") != "confirmed"
+        dash = ' stroke-dasharray="6 4"' if unsure or it["status"] == "remove" else ""
+        op = ' opacity="0.45"' if it["status"] == "remove" else ""
+        k = it["kind"]
+        if k == "wall":
+            fill = "#f3f7fd" if it["status"] == "new" else "none"
+            a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
+              f'fill="{fill}" stroke="{c}" stroke-width="4"{dash}{op}/>')
+            a(f'<text x="{X(it["x"])+6}" y="{Y(it["y"])+14}" font-size="11" fill="{c}">{esc(it.get("label", it["id"]))}</text>')
+        elif k == "pad":
+            a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
+              f'fill="url(#hatch)" stroke="{c}" stroke-width="1.5"{dash}/>')
+            a(f'<text x="{X(it["x"])+4}" y="{Y(it["y"]+it["h"])+13}" font-size="11" fill="{c}">{esc(it["label"])}</text>')
+        elif k == "opening":
+            a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="white" stroke="none"/>')
+            a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="none" stroke="{c}" stroke-dasharray="2 3"/>')
+        elif k == "line":
+            col = LINE_COLOR.get(it.get("style"), c)
+            pts = " ".join(f"{X(x)},{Y(y)}" for x, y in it["points"])
+            a(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="3" stroke-dasharray="10 4"/>')
+            (x0, y0), (x1, y1) = it["points"][:2]
+            x, y = (x0 + x1) / 2, (y0 + y1) / 2
+            a(f'<text x="{X(x)+6}" y="{Y(y)}" font-size="10" fill="{col}">{esc(it.get("label",""))}</text>')
+        elif k == "box":
+            cl = it.get("clearance", 0)
+            if cl and it["status"] != "remove":
+                a(f'<rect x="{X(it["x"]-cl)}" y="{Y(it["y"]-cl)}" width="{(it["w"]+2*cl)*PX}" height="{(it["h"]+2*cl)*PX}" '
+                  f'fill="none" stroke="{c}" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>')
+            a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
+              f'fill="{c}" fill-opacity="0.12" stroke="{c}" stroke-width="2"{dash}{op}/>')
+            lbl = it.get("label", it["id"]) + (" ?" if unsure else "")
+            if len(lbl) * 5.0 < it["w"] * PX:
+                a(f'<text x="{X(it["x"]+it["w"]/2)}" y="{Y(it["y"]+it["h"]/2)+4}" font-size="10" text-anchor="middle" fill="{c}"{op}>{esc(lbl)}</text>')
+            else:  # too small: label to the right of the box
+                a(f'<text x="{X(it["x"]+it["w"])+4}" y="{Y(it["y"]+it["h"]/2)+4}" font-size="10" fill="{c}"{op}>{esc(lbl)}</text>')
+            if it["status"] == "remove":
+                a(f'<line x1="{X(it["x"])}" y1="{Y(it["y"])}" x2="{X(it["x"]+it["w"])}" y2="{Y(it["y"]+it["h"])}" stroke="{c}" stroke-width="2"/>')
+        elif k == "tank":
+            a(f'<circle cx="{X(it["cx"])}" cy="{Y(it["cy"])}" r="{it["d"]/2*PX}" fill="{c}" fill-opacity="0.07" '
+              f'stroke="{c}" stroke-width="2"{dash}{op}/>')
+            a(f'<text x="{X(it["cx"])}" y="{Y(it["cy"])}" font-size="12" font-weight="bold" text-anchor="middle" fill="{c}">{esc(it["id"])}</text>')
+            a(f'<text x="{X(it["cx"])}" y="{Y(it["cy"])+12}" font-size="9" text-anchor="middle" fill="{c}">{esc(it["size"])}</text>')
+
+    # scale bar
+    sx, sy = MARGIN, H - 22
+    a(f'<rect x="{sx}" y="{sy}" width="{10*PX}" height="6" fill="#333"/><rect x="{sx+10*PX}" y="{sy}" width="{10*PX}" height="6" fill="white" stroke="#333"/>')
+    a(f'<text x="{sx}" y="{sy-4}" font-size="10">0</text><text x="{sx+20*PX}" y="{sy-4}" font-size="10" text-anchor="end">20 ft</text>')
+
+    # side panel: legend, notes, checks
+    px0 = MARGIN + draw_w + 40
+    y = MARGIN + 40
+    def line(txt, size=11, color="#333", bold=False):
+        nonlocal y
+        for chunk in wrap(txt, 52):
+            a(f'<text x="{px0}" y="{y}" font-size="{size}" fill="{color}"{" font-weight=\"bold\"" if bold else ""}>{esc(chunk)}</text>')
+            y += size + 4
+    line("LEGEND", 12, bold=True)
+    for st, col in STATUS_COLOR.items():
+        line(f"■ {st}", 11, col)
+    line("- - dashed outline = dimension/position not confirmed", 10)
+    line("? = assumed / estimated", 10)
+    y += 10
+    line("NOTES", 12, bold=True)
+    for n in plan["notes"]:
+        line("• " + n, 10)
+    y += 10
+    line("AUTO CHECKS", 12, bold=True)
+    for w in warnings or ["none"]:
+        line("• " + w, 10, "#c62828" if w.startswith("OVERLAP") else "#333")
+    y += 10
+    line(stamp, 9, "#888")
+    a("</svg>")
+    return "\n".join(s)
+
+
+def wrap(t, n):
+    words, cur, out = t.split(), "", []
+    for w in words:
+        if len(cur) + len(w) + 1 > n:
+            out.append(cur); cur = w
+        else:
+            cur = (cur + " " + w).strip()
+    return out + [cur]
+
+
+# ---------------------------------------------------------------- DXF
+def render_dxf(items, path):
+    try:
+        import ezdxf
+    except ImportError:
+        return False
+    doc = ezdxf.new(units=2)  # feet
+    msp = doc.modelspace()
+    for st, col in [("existing", 7), ("new", 5), ("move", 30), ("remove", 1)]:
+        doc.layers.add(f"{st.upper()}", color=col)
+    for it in items:
+        layer = it["status"].upper()
+        k = it["kind"]
+        # DXF is y-up; flip y so it matches the drawing
+        if k == "tank":
+            msp.add_circle((it["cx"], -it["cy"]), it["d"] / 2, dxfattribs={"layer": layer})
+            msp.add_text(it["id"], height=1, dxfattribs={"layer": layer}).set_placement((it["cx"], -it["cy"]))
+        elif k in ("box", "wall", "pad", "opening"):
+            x, y, w, h = it["x"], -it["y"], it["w"], it["h"]
+            msp.add_lwpolyline([(x, y), (x + w, y), (x + w, y - h), (x, y - h)], close=True, dxfattribs={"layer": layer})
+            msp.add_text(it.get("label", it["id"]), height=0.8, dxfattribs={"layer": layer}).set_placement((x + 0.5, y - 1.2))
+        elif k == "line":
+            msp.add_lwpolyline([(x, -y) for x, y in it["points"]], dxfattribs={"layer": layer})
+    doc.saveas(path)
+    return True
+
+
+# ---------------------------------------------------------------- schedule / diff
+def schedule(plan, items, base_items, warnings):
+    rows = [i for i in items if i["kind"] in ("tank", "box")]
+    md = [f"# {plan['title']}", "", f"Plan: `{plan['name']}`" + (f" (extends `{plan['extends']}`)" if plan["extends"] else ""), ""]
+    md += ["## Notes"] + [f"- {n}" for n in plan["notes"]] + [""]
+    if base_items is not None:
+        b = {i["id"]: i for i in base_items}
+        md += ["## Changes vs baseline"]
+        for i in items:
+            if i["kind"] in ("line",):
+                continue
+            o = b.get(i["id"])
+            if o is None:
+                md.append(f"- ADD {i['id']} ({i.get('label', i.get('size',''))})")
+            elif i["status"] == "remove":
+                md.append(f"- REMOVE/RELOCATE {i['id']}")
+            elif bbox(i) != bbox(o):
+                md.append(f"- MOVE {i['id']}: {fmt_pos(o)} -> {fmt_pos(i)}")
+        md.append("")
+    md += ["## Equipment schedule",
+           "| ID | Type | Size / footprint | Position (ft) | Status | Confidence | Volts | Phase | FLA/MCA | Notes |",
+           "|---|---|---|---|---|---|---|---|---|---|"]
+    for i in rows:
+        size = i.get("size") or f'{i["w"]}x{i["h"]} ft'
+        dims = f'{size}, Ø{i["d"]} ft' if i["kind"] == "tank" else size
+        md.append(f"| {i['id']} | {i.get('type','')} | {dims} | {fmt_pos(i)} | {i['status']} | "
+                  f"{i.get('confidence','confirmed')} | {i.get('volts','TBD')} | {i.get('phase','TBD')} | {i.get('amps','TBD')} | {i.get('label','')} |")
+    md += ["", "## Auto checks"] + [f"- {w}" for w in warnings or ["none"]]
+    return "\n".join(md) + "\n"
+
+
+def fmt_pos(i):
+    if i["kind"] == "tank":
+        return f'({i["cx"]:g}, {i["cy"]:g})'
+    return f'({i["x"]:g}, {i["y"]:g})'
+
+
+# ---------------------------------------------------------------- main
+def git_stamp():
+    try:
+        h = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+        dirty = subprocess.run(["git", "-C", str(ROOT), "status", "--porcelain", "plans", "data"], capture_output=True, text=True).stdout.strip()
+        return (h or "uncommitted") + ("+edits" if dirty else "")
+    except Exception:
+        return "no-git"
+
+
+def main(paths):
+    OUT.mkdir(exist_ok=True)
+    if not paths:
+        paths = [ROOT / "plans/baseline.yaml"] + sorted((ROOT / "plans/options").glob("[!_]*.yaml"))
+    base_items = flatten(load_plan(ROOT / "plans/baseline.yaml"))
+    stamp = f"rendered {datetime.date.today()} from {git_stamp()} - ROUGH PLANNING DRAWING, NOT FOR CONSTRUCTION"
+    gallery = []
+    for p in paths:
+        plan = load_plan(p)
+        items = flatten(plan)
+        warnings = checks(items)
+        svg = render_svg(plan, items, warnings, stamp)
+        name = plan["name"]
+        (OUT / f"{name}.svg").write_text(svg)
+        try:
+            import cairosvg
+            cairosvg.svg2png(bytestring=svg.encode(), write_to=str(OUT / f"{name}.png"), scale=1.5)
+        except ImportError:
+            pass
+        render_dxf(items, OUT / f"{name}.dxf")
+        (OUT / f"{name}.md").write_text(schedule(plan, items, None if name == "baseline" else base_items, warnings))
+        gallery.append((name, plan["title"]))
+        print(f"{name}: {len(warnings)} check warnings")
+    idx = ["<!doctype html><meta charset=utf-8><title>Brewery plan options</title>",
+           "<style>body{font-family:sans-serif;margin:20px}img{max-width:100%;border:1px solid #ccc}</style>"]
+    for name, title in gallery:
+        idx.append(f'<h2>{esc(title)}</h2><p><a href="{name}.md">schedule</a> · <a href="{name}.dxf">DXF</a></p><img src="{name}.svg">')
+    (OUT / "index.html").write_text("\n".join(idx))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

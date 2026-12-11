@@ -1,0 +1,36 @@
+name: baseline
+title: "Current interior tank layout (as-is)"
+notes:
+  - "Tank positions traced from Bill's sketch (Dec 2026), snapped to an ~11 ft grid. ROUGH."
+  - "Tank diameters are estimates by size class (data/catalog.yaml)."
+  - "Building walls, canning line, chiller and RO tank positions are ASSUMED placeholders."
+  - "Coordinates: feet. x to the right, y down, same orientation as the sketch."
+
+items:
+  # ---- building (ASSUMED until real dimensions are in) ----
+  - {id: bldg, kind: wall, x: -4, y: -3, w: 76, h: 56, confidence: assumed,
+     label: "Existing building (28 ft metal shell) - extents TBD"}
+
+  # ---- brite tanks ----
+  - {id: BT1, kind: tank, type: fv90,  at: [6, 7]}
+  - {id: BT2, kind: tank, type: fv60,  at: [17, 7]}
+  - {id: BT3, kind: tank, type: fv120, at: [6, 29]}
+
+  # ---- fermenters ----
+  - {id: FV1,  kind: tank, type: fv60,  at: [61, 18]}
+  - {id: FV2,  kind: tank, type: fv60,  at: [50, 18]}
+  - {id: FV3,  kind: tank, type: fv60,  at: [39, 18]}
+  - {id: FV4,  kind: tank, type: fv60,  at: [28, 7]}
+  - {id: FV5,  kind: tank, type: fv30,  at: [61, 40]}
+  - {id: FV6,  kind: tank, type: fv30,  at: [50, 40]}
+  - {id: FV7,  kind: tank, type: fv100, at: [39, 40]}
+  - {id: FV8,  kind: tank, type: fv100, at: [28, 40]}
+  - {id: FV9,  kind: tank, type: fv90,  at: [17, 29]}
+  - {id: FV10, kind: tank, type: fv120, at: [28, 18]}
+  - {id: FV11, kind: tank, type: fv60,  at: [6, 40]}
+
+  # ---- other fixed equipment (ASSUMED positions, to be replaced with real ones) ----
+  - {id: canning, kind: box, type: canning_line, x: 6, y: 47, confidence: assumed}
+  - {id: chiller_existing, kind: box, type: chiller, x: 75, y: 2, confidence: assumed,
+     label: "Existing chiller (outside)"}
+  - {id: ro, kind: box, type: ro_tank, x: 75, y: 10, confidence: assumed}

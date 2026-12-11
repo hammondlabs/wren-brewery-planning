@@ -1,0 +1,14 @@
+name: p1-c-exterior-manifold
+extends: baseline
+include: [options/_phase1_common.yaml]
+title: "Phase 1 / C - Manifold outdoors on the pad"
+notes:
+  - "Manifold on the cellar pad under a canopy; only CIP/utility lines enter the building."
+  - "Canning line stays. Downside: operators work outside; freeze protection needed in Prescott winters."
+items:
+  - {id: manifold, kind: box, type: manifold, x: 29, y: 57, status: new, label: "Manifold (outdoor, under canopy)"}
+  - {id: canopy, kind: wall, x: 25, y: 54, w: 22, h: 9, status: new, label: "Canopy (TBD)"}
+  - {id: product, kind: line, status: new, style: product, label: "Product lines",
+     points: [[36, 60], [36, 65]]}
+  - {id: cellar, at: [6, 70]}
+  - {id: glycol, points: [[79, 14], [79, 62], [70, 62], [70, 66]]}

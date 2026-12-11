@@ -1,0 +1,12 @@
+name: p1-a-interior-manifold
+extends: baseline
+include: [options/_phase1_common.yaml]
+title: "Phase 1 / A - Manifold inside, along south wall"
+notes:
+  - "Manifold sits inside the existing south wall; product lines penetrate the wall to the pad."
+  - "Canning line must relocate BEFORE the cellar can go live (production disruption)."
+items:
+  - {id: manifold, kind: box, type: manifold, x: 30, y: 49, status: new, label: "Manifold (inside)"}
+  - {id: product, kind: line, status: new, style: product, label: "Product lines",
+     points: [[37, 52], [37, 66]]}
+remove: [canning]
