@@ -59,6 +59,8 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | wrapper |  | 6.7x9 ft | (16.2, 37.5) | existing | confirmed | TBD | TBD | TBD | Pallet wrapper |
 | can_north |  | 17x4.5 ft | (4, 1) | existing | confirmed | TBD | TBD | TBD | Depal + conveyor (over cold box door) |
 | can_west |  | 5x26 ft | (2, 6) | remove | confirmed | TBD | TBD | TBD | Canning line - relocate first |
+| subpanel_w |  | 0.8x2 ft | (0.2, 10) | existing | confirmed | TBD | TBD | TBD | Sub panel (canning/depal/cartoner) |
+| column_w |  | 1x0.67 ft | (0, 25) | existing | confirmed | TBD | TBD | TBD | Bldg column |
 | pallet_rack |  | 3.6x9.5 ft | (84, 11.3) | existing | confirmed | TBD | TBD | TBD | Rack |
 | air_dryer |  | 3x2.5 ft | (39.5, 0.5) | existing | estimate | TBD | TBD | TBD | Air dryer |
 | ro_filtration |  | 6.5x3 ft | (47, 0.5) | existing | estimate | TBD | TBD | TBD | RO/filtration |
@@ -92,6 +94,7 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | hop_skid |  | 4x5 ft | (8, 12.5) | new | assumed | TBD | TBD | TBD | Dry hop skid |
 
 ## Auto checks
+- OVERLAP: subpanel_w and manifold1 overlap by 0.5 ft
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)
 - TIGHT: cellar_pad to co2_vap clear gap 0.3 ft (< 3.0 ft wanted)
 - SETBACK: cellar_pad to property line: 29.6 ft (closest pad corner)

@@ -60,6 +60,8 @@ Plan: `p1-b-bumpout` (extends `baseline`)
 | wrapper |  | 6.7x9 ft | (16.2, 37.5) | existing | confirmed | TBD | TBD | TBD | Pallet wrapper |
 | can_north |  | 17x4.5 ft | (4, 1) | existing | confirmed | TBD | TBD | TBD | Depal + conveyor (over cold box door) |
 | can_west |  | 5x26 ft | (2, 6) | existing | confirmed | TBD | TBD | TBD | Rinse>filler>PakTech>packout |
+| subpanel_w |  | 0.8x2 ft | (0.2, 10) | existing | confirmed | TBD | TBD | TBD | Sub panel (canning/depal/cartoner) |
+| column_w |  | 1x0.67 ft | (0, 25) | existing | confirmed | TBD | TBD | TBD | Bldg column |
 | pallet_rack |  | 3.6x9.5 ft | (84, 11.3) | existing | confirmed | TBD | TBD | TBD | Rack |
 | air_dryer |  | 3x2.5 ft | (39.5, 0.5) | existing | estimate | TBD | TBD | TBD | Air dryer |
 | ro_filtration |  | 6.5x3 ft | (47, 0.5) | existing | estimate | TBD | TBD | TBD | RO/filtration |

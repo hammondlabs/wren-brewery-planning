@@ -1,0 +1,26 @@
+name: p1-e-bumpout-fit
+extends: baseline
+include: [options/_phase1_common.yaml]
+title: "Phase 1 / E - Bump-out with real equipment sizes, fitted around panel + column"
+notes:
+  - "Equipment in the prior brewery's order, south to north: south (beer) manifold 8x2, CIP skid 7x4, north (CIP/hop) manifold 4x2, hop skid 6x3."
+  - "Wall cuts avoid the canning sub panel (Y 10-12) and the building column (Y 25-25.7), so there are three openings: hop skid north of the panel; CIP skid + north manifold between panel and column; south manifold south of the column."
+  - "The south opening stops ~3 ft short of the CO2 vaporizer. One continuous ~4.5 ft deep lean-to outside covers all three openings (~35 ft long)."
+  - "Pad as in D (south edge flush with the building, ~8.5 ft off the wall for CO2 clearance). Its center aisle lands on the south manifold and the CIP row gap on the north manifold, so the pipe runs are straight across a ~4 ft pipe bridge."
+  - "Operators work from inside behind the canning line (2 ft strip, narrows to ~1 ft at the column)."
+items:
+  - {id: cellar, at: [-40.0, 4.3]}
+  - {id: glycol, points: [[25.5, -15], [-24, -15], [-24, 4.3]]}
+  - {id: leanto, kind: wall, x: -4.5, y: 0.5, w: 4.5, h: 34.8, status: new, label: "Lean-to ~4.5 x 35"}
+  - {id: open_n, kind: opening, x: -0.5, y: 0.7, w: 1, h: 9.1, status: new, label: "Wall cut"}
+  - {id: open_m, kind: opening, x: -0.5, y: 12.2, w: 1, h: 12.6, status: new, label: "Wall cut"}
+  - {id: open_s, kind: opening, x: -0.5, y: 25.9, w: 1, h: 9.2, status: new, label: "Wall cut"}
+  - {id: hop_skid,  kind: box, x: -3, y: 3, w: 3, h: 6, status: new, label: "Hop skid 6x3"}
+  - {id: manifold2, kind: box, type: manifold, x: -2, y: 12.5, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
+  - {id: cip_cart,  kind: box, x: -4, y: 17.3, w: 4, h: 7, status: new, label: "CIP skid 7x4"}
+  - {id: manifold1, kind: box, type: manifold, x: -2, y: 26.5, w: 2, h: 8, status: new, confidence: confirmed, label: "S manifold 8x2"}
+  - {id: pipe_bridge, kind: area, x: -8.5, y: 4.3, w: 4, h: 31, label: "Pipe bridge ~4 ft"}
+  - {id: work_strip, kind: area, x: 0, y: 1, w: 2, h: 34, label: "2 ft work strip"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-8.5, 5.05], [-3, 5.05]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-8.5, 14.88], [-2, 14.88]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-8.5, 27.22], [-2, 27.22]]}

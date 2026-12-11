@@ -65,6 +65,9 @@ items:
   - {id: wrapper, kind: box, x: 16.2, y: 37.5, w: 6.7, h: 9, label: "Pallet wrapper"}
   - {id: can_north, kind: box, x: 4, y: 1, w: 17, h: 4.5, label: "Depal + conveyor (over cold box door)"}
   - {id: can_west,  kind: box, x: 2, y: 6, w: 5, h: 26, label: "Rinse>filler>PakTech>packout"}   # Bill: 2 ft to the wall at the closest point
+  # fixed objects on the inside face of the west wall (Bill, Dec 11): measured from the NW / SW inside corners
+  - {id: subpanel_w, kind: box, x: 0.2, y: 10, w: 0.8, h: 2, clearance: 0, label: "Sub panel (canning/depal/cartoner)"}
+  - {id: column_w, kind: box, x: 0, y: 25, w: 1, h: 0.67, label: "Bldg column"}
   - {id: pallet_rack, kind: box, x: 84, y: 11.3, w: 3.6, h: 9.5, label: "Rack"}
   - {id: air_dryer, kind: box, x: 39.5, y: 0.5, w: 3, h: 2.5, confidence: estimate, label: "Air dryer"}
   - {id: ro_filtration, kind: box, x: 47, y: 0.5, w: 6.5, h: 3, confidence: estimate, label: "RO/filtration"}
