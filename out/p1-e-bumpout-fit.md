@@ -7,6 +7,7 @@ Plan: `p1-e-bumpout-fit` (extends `baseline`)
 - Wall cuts avoid the canning sub panel (Y 10-12) and the building column (Y 25-25.7), so there are three openings: hop skid north of the panel; CIP skid + north manifold between panel and column; south manifold south of the column.
 - The south opening stops ~3 ft short of the CO2 vaporizer. One continuous ~4.5 ft deep lean-to outside covers all three openings (~35 ft long).
 - Pad as in D (south edge flush with the building, ~8.5 ft off the wall for CO2 clearance). Its center aisle lands on the south manifold and the CIP row gap on the north manifold, so the pipe runs are straight across a ~4 ft pipe bridge.
+- Manifolds sit flush against the lean-to's west (outside) wall, per Bill. About 2.5 ft of open floor stays between them and the building wall line.
 - Operators work from inside behind the canning line (2 ft strip, narrows to ~1 ft at the column).
 
 ## Changes vs baseline
@@ -94,9 +95,9 @@ Plan: `p1-e-bumpout-fit` (extends `baseline`)
 | chiller_new | chiller | 16.5x6.5 ft | (25.5, -18.1) | new | assumed | TBD | TBD | TBD | New chiller (assumed same size as current) |
 | panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
 | hop_skid |  | 3x6 ft | (-3, 3) | new | confirmed | TBD | TBD | TBD | Hop skid 6x3 |
-| manifold2 | manifold | 2x4 ft | (-2, 12.5) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
+| manifold2 | manifold | 2x4 ft | (-4.5, 12.5) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
 | cip_cart |  | 4x7 ft | (-4, 17.3) | new | confirmed | TBD | TBD | TBD | CIP skid 7x4 |
-| manifold1 | manifold | 2x8 ft | (-2, 26.5) | new | confirmed | TBD | TBD | TBD | S manifold 8x2 |
+| manifold1 | manifold | 2x8 ft | (-4.5, 26.5) | new | confirmed | TBD | TBD | TBD | S manifold 8x2 |
 
 ## Auto checks
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)

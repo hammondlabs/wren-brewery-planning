@@ -197,10 +197,10 @@
 <text x="712.0" y="380.0" font-size="10" fill="#00897b">New glycol S/R (route TBD)</text>
 <polyline points="632.0,540.4 676,540.4" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="660.0" y="540.4" font-size="10" fill="#2e7d32"></text>
-<polyline points="632.0,619.04 684,619.04" fill="none" stroke="#f9a825" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="664.0" y="619.04" font-size="10" fill="#f9a825"></text>
-<polyline points="632.0,717.76 684,717.76" fill="none" stroke="#8e24aa" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="664.0" y="717.76" font-size="10" fill="#8e24aa"></text>
+<polyline points="632.0,619.04 664.0,619.04" fill="none" stroke="#f9a825" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="654.0" y="619.04" font-size="10" fill="#f9a825"></text>
+<polyline points="632.0,717.76 664.0,717.76" fill="none" stroke="#8e24aa" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="654.0" y="717.76" font-size="10" fill="#8e24aa"></text>
 <rect x="1000.0" y="720.0" width="96" height="143.2" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1100.0" y="795.6" font-size="10" fill="#333">30 BBL 3-vessel brewhouse</text>
 <rect x="936.0" y="789.6" width="64" height="73.6" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -252,12 +252,12 @@
 <text x="1400" y="488.0" font-size="10" fill="#1f6fd1">New panel (or SES spaces?) ?</text>
 <rect x="676" y="524" width="24" height="48" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
 <text x="704" y="552.0" font-size="10" fill="#1f6fd1">Hop skid 6x3</text>
-<rect x="684" y="600.0" width="16" height="32" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
-<text x="704" y="620.0" font-size="10" fill="#1f6fd1">N manifold 4x2</text>
+<rect x="664.0" y="600.0" width="16" height="32" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
+<text x="684.0" y="620.0" font-size="10" fill="#1f6fd1">N manifold 4x2</text>
 <rect x="668" y="638.4" width="32" height="56" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
 <text x="704" y="670.4" font-size="10" fill="#1f6fd1">CIP skid 7x4</text>
-<rect x="684" y="712.0" width="16" height="64" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
-<text x="704" y="748.0" font-size="10" fill="#1f6fd1">S manifold 8x2</text>
+<rect x="664.0" y="712.0" width="16" height="64" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
+<text x="684.0" y="748.0" font-size="10" fill="#1f6fd1">S manifold 8x2</text>
 <circle cx="900.8" cy="570.4" r="32.8" fill="#333" fill-opacity="0.07" stroke="#333" stroke-width="2"/>
 <text x="900.8" y="570.4" font-size="12" font-weight="bold" text-anchor="middle" fill="#333">BT1</text>
 <text x="900.8" y="582.4" font-size="9" text-anchor="middle" fill="#333">90 BBL BT</text>
@@ -376,17 +376,20 @@
 <text x="1980" y="426" font-size="10" fill="#333">aisle lands on the south manifold and the CIP row</text>
 <text x="1980" y="440" font-size="10" fill="#333">gap on the north manifold, so the pipe runs are</text>
 <text x="1980" y="454" font-size="10" fill="#333">straight across a ~4 ft pipe bridge.</text>
-<text x="1980" y="468" font-size="10" fill="#333">• Operators work from inside behind the canning line</text>
-<text x="1980" y="482" font-size="10" fill="#333">(2 ft strip, narrows to ~1 ft at the column).</text>
-<text x="1980" y="506" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
-<text x="1980" y="522" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.8 ft (&lt;</text>
-<text x="1980" y="536" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="550" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 19.1 ft</text>
-<text x="1980" y="564" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="578" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 8.7 ft</text>
-<text x="1980" y="592" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="606" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
-<text x="1980" y="620" font-size="10" fill="#333">setback): 4.0 ft (closest pad corner)</text>
-<text x="1980" y="644" font-size="9" fill="#888">rendered 2026-12-11 from 39534c7 - ROUGH PLANNING</text>
-<text x="1980" y="657" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
+<text x="1980" y="468" font-size="10" fill="#333">• Manifolds sit flush against the lean-to&#x27;s west</text>
+<text x="1980" y="482" font-size="10" fill="#333">(outside) wall, per Bill. About 2.5 ft of open floor</text>
+<text x="1980" y="496" font-size="10" fill="#333">stays between them and the building wall line.</text>
+<text x="1980" y="510" font-size="10" fill="#333">• Operators work from inside behind the canning line</text>
+<text x="1980" y="524" font-size="10" fill="#333">(2 ft strip, narrows to ~1 ft at the column).</text>
+<text x="1980" y="548" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
+<text x="1980" y="564" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.8 ft (&lt;</text>
+<text x="1980" y="578" font-size="10" fill="#333">4.0 ft wanted)</text>
+<text x="1980" y="592" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 19.1 ft</text>
+<text x="1980" y="606" font-size="10" fill="#333">(closest pad corner)</text>
+<text x="1980" y="620" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 8.7 ft</text>
+<text x="1980" y="634" font-size="10" fill="#333">(closest pad corner)</text>
+<text x="1980" y="648" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
+<text x="1980" y="662" font-size="10" fill="#333">setback): 4.0 ft (closest pad corner)</text>
+<text x="1980" y="686" font-size="9" fill="#888">rendered 2026-12-11 from 26796c1 - ROUGH PLANNING</text>
+<text x="1980" y="699" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>
