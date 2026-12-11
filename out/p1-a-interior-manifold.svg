@@ -91,8 +91,8 @@
 <text x="1050.4" y="915.2" font-size="10" fill="#777">Dumpster enclosure</text>
 <rect x="300" y="460" width="396.0" height="480" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="304" y="472" font-size="10" fill="#777">West side: asphalt today</text>
-<rect x="308" y="503.2" width="159.2" height="360" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="312" y="515.2" font-size="10" fill="#777">Parking per arch draft</text>
+<rect x="308" y="503.2" width="140.0" height="360" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="312" y="515.2" font-size="10" fill="#777">Parking stalls per arch draft (approx)</text>
 <rect x="728.0" y="504.0" width="32" height="148.8" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="732.0" y="516.0" font-size="10" fill="#777">4 ft aisle</text>
 <rect x="700" y="500" width="714.4" height="400" fill="none" stroke="#333" stroke-width="4"/>
@@ -347,6 +347,6 @@
 <text x="1980" y="408" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
 <text x="1980" y="424" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.8 ft (&lt;</text>
 <text x="1980" y="438" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="462" font-size="9" fill="#888">rendered 2026-12-11 from e99dbe9+edits - ROUGH</text>
-<text x="1980" y="475" font-size="9" fill="#888">PLANNING DRAWING, NOT FOR CONSTRUCTION</text>
+<text x="1980" y="462" font-size="9" fill="#888">rendered 2026-12-11 from d32bcfb - ROUGH PLANNING</text>
+<text x="1980" y="475" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>
