@@ -1,30 +1,35 @@
 # Shared Phase 1 scope, included by every Phase 1 option.
-# The outdoor cellar is a FIXED layout (bought used, re-welded as-is), so it is one group:
-# move the whole cellar by changing its `at`. Tank spacing inside it is ASSUMED until measured.
-# SITING: south side is still an assumption - Bill has not picked a side yet.
+# Outdoor cellar = the prior brewery's layout (12 x 120 BBL, 31'-6" x 45'-10" pad), turned 90 deg CCW and
+# placed on the WEST side. Its wall side (bright tanks, pipe exits) faces the building. Fixed layout: move the
+# whole thing with the group's `at`. Tank OD 8'-4", 1'-6" between tanks, 6'-6" center aisle (beer pipe rack).
+# Manifold 1 (beer in/out) lines up with the center aisle; manifold 2 (CIP + hop lines) lines up with the gap
+# between the two northern tank rows, with the hop lines wrapping around the pad's north edge.
 items:
   - id: cellar
     kind: group
     status: new
-    at: [6, 63]
-    label: "Outdoor cellar pad (architect designs pad)"
-    pad_margin: 3
-    confidence: assumed
+    pad: false
+    at: [-31.5, 2]          # NW corner of pad. Pad east edge on the west wall. Move the whole cellar by changing this.
+    label: "Outdoor cellar"
     items:
-      - {id: OFV1, kind: tank, type: fv120, at: [0, 0]}
-      - {id: OFV2, kind: tank, type: fv120, at: [11.5, 0]}
-      - {id: OFV3, kind: tank, type: fv120, at: [23, 0]}
-      - {id: OFV4, kind: tank, type: fv120, at: [34.5, 0]}
-      - {id: OFV5, kind: tank, type: fv120, at: [46, 0]}
-      - {id: OFV6, kind: tank, type: fv120, at: [57.5, 0]}
-      - {id: OFV7, kind: tank, type: fv120, at: [0, 11.5]}
-      - {id: OFV8, kind: tank, type: fv120, at: [11.5, 11.5]}
-      - {id: OBT1, kind: tank, type: fv120, at: [23, 11.5]}
-      - {id: OBT2, kind: tank, type: fv120, at: [34.5, 11.5]}
-      - {id: OBT3, kind: tank, type: fv120, at: [46, 11.5]}
-      - {id: OBT4, kind: tank, type: fv120, at: [57.5, 11.5]}
+      - {id: cellar_pad, kind: pad, x: 0, y: 0, w: 31.5, h: 45.83, label: "Cellar pad 31'-6\" x 45'-10\" (architect designs)"}
+      - {id: OFV1, kind: tank, type: ofv120, at: [5.67, 40.17]}
+      - {id: OFV2, kind: tank, type: ofv120, at: [5.67, 30.33]}
+      - {id: OFV3, kind: tank, type: ofv120, at: [5.67, 15.5]}
+      - {id: OFV4, kind: tank, type: ofv120, at: [5.67, 5.67]}
+      - {id: OFV5, kind: tank, type: ofv120, at: [15.5, 40.17]}
+      - {id: OFV6, kind: tank, type: ofv120, at: [15.5, 30.33]}
+      - {id: OFV7, kind: tank, type: ofv120, at: [15.5, 15.5]}
+      - {id: OFV8, kind: tank, type: ofv120, at: [15.5, 5.67]}
+      - {id: OBT1, kind: tank, type: ofv120, at: [25.33, 40.17]}
+      - {id: OBT2, kind: tank, type: ofv120, at: [25.33, 30.33]}
+      - {id: OBT3, kind: tank, type: ofv120, at: [25.33, 15.5]}
+      - {id: OBT4, kind: tank, type: ofv120, at: [25.33, 5.67]}
+      - {id: beer_lines, kind: line, style: product, label: "Beer in/out (aisle pipe rack)", points: [[5, 22.92], [31.5, 22.92]]}
+      - {id: cip_lines, kind: line, style: cip, label: "CIP supply/return", points: [[5, 10.58], [31.5, 10.58]]}
+      - {id: hop_lines, kind: line, style: hop, label: "Hop addition lines (around north edge)", points: [[3, 0.75], [31.5, 0.75]]}
   - {id: chiller_new, kind: box, type: chiller, x: 25.5, y: -18.1, w: 16.5, h: 6.5, status: new, label: "New chiller (assumed same size as current)"}
-  - {id: ro, status: move, x: 10, y: -34, label: "RO tank relocated (destination TBD)"}
+  - {id: ro, status: move, x: 4, y: -34, label: "RO tank relocated (destination TBD)"}
   - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}
-  - {id: glycol, kind: line, status: new, style: glycol, label: "Glycol supply/return (route TBD)",
-     points: [[42, -15], [92, -22], [92, 56], [70, 56], [70, 58]]}
+  - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (route TBD)",
+     points: [[25.5, -15], [-20, -15], [-20, 2]]}

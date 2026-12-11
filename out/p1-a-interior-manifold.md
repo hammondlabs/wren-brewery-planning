@@ -1,15 +1,17 @@
-# Phase 1 / A - Manifold inside, along south wall
+# Phase 1 / A - Manifolds inside the west wall (as at prior brewery)
 
 Plan: `p1-a-interior-manifold` (extends `baseline`)
 
 ## Notes
-- Siting is a placeholder (south wall) until we pick the cellar side; see auto checks for conflicts with current equipment.
-- Manifold sits inside the existing south wall; product lines penetrate the wall to the pad.
-- Canning line must relocate BEFORE the cellar can go live (production disruption).
+- Pad against the west wall. Both manifolds on the inside face of the west wall, like the prior install.
+- Manifold 1 (beer in/out) lines up with the center aisle; manifold 2 (CIP + hop) with the gap between the north tank rows.
+- Conflict: the canning line (rinse > filler > packout) runs along this wall. It must move BEFORE the cellar can go live.
+- Manifold size 3x8 ft each + 4 ft working clearance: assumed.
 
 ## Changes vs baseline
-- MOVE ro: (23.7, -18.5) -> (10, -34)
-- ADD cellar_pad (Outdoor cellar pad (architect designs pad))
+- REMOVE/RELOCATE can_west
+- MOVE ro: (23.7, -18.5) -> (4, -34)
+- ADD cellar_pad (Cellar pad 31'-6" x 45'-10" (architect designs))
 - ADD OFV1 (120 BBL)
 - ADD OFV2 (120 BBL)
 - ADD OFV3 (120 BBL)
@@ -24,7 +26,11 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 - ADD OBT4 (120 BBL)
 - ADD chiller_new (New chiller (assumed same size as current))
 - ADD panel_new (New panel (or SES spaces?))
-- ADD manifold (Manifold (inside))
+- ADD manifold1 (Manifold 1 beer)
+- ADD manifold2 (Manifold 2 CIP/hop)
+- ADD aisle_m (4 ft operator aisle)
+- ADD cip_cart (CIP cart)
+- ADD hop_skid (Dry hop skid)
 
 ## Equipment schedule
 | ID | Type | Size / footprint | Position (ft) | Status | Confidence | Volts | Phase | FLA/MCA | Notes |
@@ -51,7 +57,7 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | boiler |  | 4x9 ft | (23.5, 35.4) | existing | confirmed | TBD | TBD | TBD | Boiler |
 | wrapper |  | 6.7x9 ft | (16.2, 37.5) | existing | confirmed | TBD | TBD | TBD | Pallet wrapper |
 | can_north |  | 17x4.5 ft | (4, 1) | existing | confirmed | TBD | TBD | TBD | Depal + conveyor (over cold box door) |
-| can_west |  | 6x26 ft | (1, 6) | existing | confirmed | TBD | TBD | TBD | Rinse>filler>PakTech>packout |
+| can_west |  | 6x26 ft | (1, 6) | remove | confirmed | TBD | TBD | TBD | Canning line - relocate first |
 | pallet_rack |  | 3.6x9.5 ft | (84, 11.3) | existing | confirmed | TBD | TBD | TBD | Rack |
 | air_dryer |  | 3x2.5 ft | (39.5, 0.5) | existing | estimate | TBD | TBD | TBD | Air dryer |
 | ro_filtration |  | 6.5x3 ft | (47, 0.5) | existing | estimate | TBD | TBD | TBD | RO/filtration |
@@ -59,25 +65,28 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | chiller |  | 16.5x6.5 ft | (46.3, -18.1) | existing | confirmed | TBD | TBD | TBD | Glycol chiller (current) |
 | swamp_cooler |  | 4.2x7.8 ft | (50.3, -7.8) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
 | air_comp |  | 7.8x4.1 ft | (38.7, -4.1) | existing | confirmed | TBD | TBD | TBD | Air compressor encl. |
-| ro |  | 8x8 ft | (10, -34) | move | confirmed | TBD | TBD | TBD | RO tank relocated (destination TBD) |
+| ro |  | 8x8 ft | (4, -34) | move | confirmed | TBD | TBD | TBD | RO tank relocated (destination TBD) |
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
-| OFV1 | fv120 | 120 BBL, Ø8.5 ft | (6, 63) | new | estimate | TBD | TBD | TBD |  |
-| OFV2 | fv120 | 120 BBL, Ø8.5 ft | (17.5, 63) | new | estimate | TBD | TBD | TBD |  |
-| OFV3 | fv120 | 120 BBL, Ø8.5 ft | (29, 63) | new | estimate | TBD | TBD | TBD |  |
-| OFV4 | fv120 | 120 BBL, Ø8.5 ft | (40.5, 63) | new | estimate | TBD | TBD | TBD |  |
-| OFV5 | fv120 | 120 BBL, Ø8.5 ft | (52, 63) | new | estimate | TBD | TBD | TBD |  |
-| OFV6 | fv120 | 120 BBL, Ø8.5 ft | (63.5, 63) | new | estimate | TBD | TBD | TBD |  |
-| OFV7 | fv120 | 120 BBL, Ø8.5 ft | (6, 74.5) | new | estimate | TBD | TBD | TBD |  |
-| OFV8 | fv120 | 120 BBL, Ø8.5 ft | (17.5, 74.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT1 | fv120 | 120 BBL, Ø8.5 ft | (29, 74.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT2 | fv120 | 120 BBL, Ø8.5 ft | (40.5, 74.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT3 | fv120 | 120 BBL, Ø8.5 ft | (52, 74.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT4 | fv120 | 120 BBL, Ø8.5 ft | (63.5, 74.5) | new | estimate | TBD | TBD | TBD |  |
+| OFV1 | ofv120 | 120 BBL, Ø8.33 ft | (-25.83, 42.17) | new | confirmed | TBD | TBD | TBD |  |
+| OFV2 | ofv120 | 120 BBL, Ø8.33 ft | (-25.83, 32.33) | new | confirmed | TBD | TBD | TBD |  |
+| OFV3 | ofv120 | 120 BBL, Ø8.33 ft | (-25.83, 17.5) | new | confirmed | TBD | TBD | TBD |  |
+| OFV4 | ofv120 | 120 BBL, Ø8.33 ft | (-25.83, 7.67) | new | confirmed | TBD | TBD | TBD |  |
+| OFV5 | ofv120 | 120 BBL, Ø8.33 ft | (-16, 42.17) | new | confirmed | TBD | TBD | TBD |  |
+| OFV6 | ofv120 | 120 BBL, Ø8.33 ft | (-16, 32.33) | new | confirmed | TBD | TBD | TBD |  |
+| OFV7 | ofv120 | 120 BBL, Ø8.33 ft | (-16, 17.5) | new | confirmed | TBD | TBD | TBD |  |
+| OFV8 | ofv120 | 120 BBL, Ø8.33 ft | (-16, 7.67) | new | confirmed | TBD | TBD | TBD |  |
+| OBT1 | ofv120 | 120 BBL, Ø8.33 ft | (-6.17, 42.17) | new | confirmed | TBD | TBD | TBD |  |
+| OBT2 | ofv120 | 120 BBL, Ø8.33 ft | (-6.17, 32.33) | new | confirmed | TBD | TBD | TBD |  |
+| OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-6.17, 17.5) | new | confirmed | TBD | TBD | TBD |  |
+| OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-6.17, 7.67) | new | confirmed | TBD | TBD | TBD |  |
 | chiller_new | chiller | 16.5x6.5 ft | (25.5, -18.1) | new | assumed | TBD | TBD | TBD | New chiller (assumed same size as current) |
 | panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
-| manifold | manifold | 14x3 ft | (30, 45.5) | new | assumed | TBD | TBD | TBD | Manifold (inside) |
+| manifold1 | manifold | 3x8 ft | (0.5, 21) | new | assumed | TBD | TBD | TBD | Manifold 1 beer |
+| manifold2 | manifold | 3x8 ft | (0.5, 8.6) | new | assumed | TBD | TBD | TBD | Manifold 2 CIP/hop |
+| cip_cart |  | 3x4.5 ft | (8, 9) | new | assumed | TBD | TBD | TBD | CIP cart |
+| hop_skid |  | 4x5 ft | (8, 14.5) | new | assumed | TBD | TBD | TBD | Dry hop skid |
 
 ## Auto checks
 - TIGHT: BT1 to BT2 clear gap 0.1 ft (< 0.5 ft wanted)
@@ -88,7 +97,4 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 - TIGHT: FV8 to FV7 clear gap 0.2 ft (< 0.5 ft wanted)
 - TIGHT: FV7 to FV6 clear gap 0.3 ft (< 0.5 ft wanted)
 - TIGHT: FV6 to FV5 clear gap 0.3 ft (< 0.5 ft wanted)
-- TIGHT: brewhouse to manifold clear gap 0.1 ft (< 4.0 ft wanted)
-- TIGHT: brewhouse2 to manifold clear gap 0.1 ft (< 4.0 ft wanted)
-- TIGHT: boiler to manifold clear gap 2.7 ft (< 4.0 ft wanted)
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)

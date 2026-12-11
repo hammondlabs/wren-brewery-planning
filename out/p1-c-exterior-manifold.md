@@ -1,15 +1,15 @@
-# Phase 1 / C - Manifold outdoors on the pad
+# Phase 1 / C - Manifolds outdoors under a canopy
 
 Plan: `p1-c-exterior-manifold` (extends `baseline`)
 
 ## Notes
-- Siting is a placeholder (south wall) until we pick the cellar side; see auto checks for conflicts with current equipment.
-- Manifold on the cellar pad under a canopy; only CIP/utility lines enter the building.
-- Canning line stays. Downside: operators work outside; freeze protection needed in Prescott winters.
+- Same footprint as B but open-sided: manifolds, CIP cart and hop skid sit on the pad's east strip under a canopy.
+- Canning line stays. Only pipe penetrations through the wall.
+- Downsides: operators work outdoors; freeze protection/heat trace for Prescott winters; CIP cart and hop skid exposed.
 
 ## Changes vs baseline
-- MOVE ro: (23.7, -18.5) -> (10, -34)
-- ADD cellar_pad (Outdoor cellar pad (architect designs pad))
+- MOVE ro: (23.7, -18.5) -> (4, -34)
+- ADD cellar_pad (Cellar pad 31'-6" x 45'-10" (architect designs))
 - ADD OFV1 (120 BBL)
 - ADD OFV2 (120 BBL)
 - ADD OFV3 (120 BBL)
@@ -24,8 +24,12 @@ Plan: `p1-c-exterior-manifold` (extends `baseline`)
 - ADD OBT4 (120 BBL)
 - ADD chiller_new (New chiller (assumed same size as current))
 - ADD panel_new (New panel (or SES spaces?))
-- ADD manifold (Manifold (outdoor, under canopy))
 - ADD canopy (Canopy (TBD))
+- ADD manifold1 (Manifold 1 beer)
+- ADD manifold2 (Manifold 2 CIP/hop)
+- ADD aisle_m (4 ft aisle)
+- ADD cip_cart (CIP cart)
+- ADD hop_skid (Dry hop skid)
 
 ## Equipment schedule
 | ID | Type | Size / footprint | Position (ft) | Status | Confidence | Volts | Phase | FLA/MCA | Notes |
@@ -60,25 +64,28 @@ Plan: `p1-c-exterior-manifold` (extends `baseline`)
 | chiller |  | 16.5x6.5 ft | (46.3, -18.1) | existing | confirmed | TBD | TBD | TBD | Glycol chiller (current) |
 | swamp_cooler |  | 4.2x7.8 ft | (50.3, -7.8) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
 | air_comp |  | 7.8x4.1 ft | (38.7, -4.1) | existing | confirmed | TBD | TBD | TBD | Air compressor encl. |
-| ro |  | 8x8 ft | (10, -34) | move | confirmed | TBD | TBD | TBD | RO tank relocated (destination TBD) |
+| ro |  | 8x8 ft | (4, -34) | move | confirmed | TBD | TBD | TBD | RO tank relocated (destination TBD) |
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
-| OFV1 | fv120 | 120 BBL, Ø8.5 ft | (6, 67) | new | estimate | TBD | TBD | TBD |  |
-| OFV2 | fv120 | 120 BBL, Ø8.5 ft | (17.5, 67) | new | estimate | TBD | TBD | TBD |  |
-| OFV3 | fv120 | 120 BBL, Ø8.5 ft | (29, 67) | new | estimate | TBD | TBD | TBD |  |
-| OFV4 | fv120 | 120 BBL, Ø8.5 ft | (40.5, 67) | new | estimate | TBD | TBD | TBD |  |
-| OFV5 | fv120 | 120 BBL, Ø8.5 ft | (52, 67) | new | estimate | TBD | TBD | TBD |  |
-| OFV6 | fv120 | 120 BBL, Ø8.5 ft | (63.5, 67) | new | estimate | TBD | TBD | TBD |  |
-| OFV7 | fv120 | 120 BBL, Ø8.5 ft | (6, 78.5) | new | estimate | TBD | TBD | TBD |  |
-| OFV8 | fv120 | 120 BBL, Ø8.5 ft | (17.5, 78.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT1 | fv120 | 120 BBL, Ø8.5 ft | (29, 78.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT2 | fv120 | 120 BBL, Ø8.5 ft | (40.5, 78.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT3 | fv120 | 120 BBL, Ø8.5 ft | (52, 78.5) | new | estimate | TBD | TBD | TBD |  |
-| OBT4 | fv120 | 120 BBL, Ø8.5 ft | (63.5, 78.5) | new | estimate | TBD | TBD | TBD |  |
+| OFV1 | ofv120 | 120 BBL, Ø8.33 ft | (-37.83, 42.17) | new | confirmed | TBD | TBD | TBD |  |
+| OFV2 | ofv120 | 120 BBL, Ø8.33 ft | (-37.83, 32.33) | new | confirmed | TBD | TBD | TBD |  |
+| OFV3 | ofv120 | 120 BBL, Ø8.33 ft | (-37.83, 17.5) | new | confirmed | TBD | TBD | TBD |  |
+| OFV4 | ofv120 | 120 BBL, Ø8.33 ft | (-37.83, 7.67) | new | confirmed | TBD | TBD | TBD |  |
+| OFV5 | ofv120 | 120 BBL, Ø8.33 ft | (-28, 42.17) | new | confirmed | TBD | TBD | TBD |  |
+| OFV6 | ofv120 | 120 BBL, Ø8.33 ft | (-28, 32.33) | new | confirmed | TBD | TBD | TBD |  |
+| OFV7 | ofv120 | 120 BBL, Ø8.33 ft | (-28, 17.5) | new | confirmed | TBD | TBD | TBD |  |
+| OFV8 | ofv120 | 120 BBL, Ø8.33 ft | (-28, 7.67) | new | confirmed | TBD | TBD | TBD |  |
+| OBT1 | ofv120 | 120 BBL, Ø8.33 ft | (-18.17, 42.17) | new | confirmed | TBD | TBD | TBD |  |
+| OBT2 | ofv120 | 120 BBL, Ø8.33 ft | (-18.17, 32.33) | new | confirmed | TBD | TBD | TBD |  |
+| OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-18.17, 17.5) | new | confirmed | TBD | TBD | TBD |  |
+| OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-18.17, 7.67) | new | confirmed | TBD | TBD | TBD |  |
 | chiller_new | chiller | 16.5x6.5 ft | (25.5, -18.1) | new | assumed | TBD | TBD | TBD | New chiller (assumed same size as current) |
 | panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
-| manifold | manifold | 14x3 ft | (29, 54) | new | assumed | TBD | TBD | TBD | Manifold (outdoor, under canopy) |
+| manifold1 | manifold | 3x8 ft | (-11.5, 21) | new | assumed | TBD | TBD | TBD | Manifold 1 beer |
+| manifold2 | manifold | 3x8 ft | (-11.5, 8.6) | new | assumed | TBD | TBD | TBD | Manifold 2 CIP/hop |
+| cip_cart |  | 3x4.5 ft | (-4, 6) | new | assumed | TBD | TBD | TBD | CIP cart |
+| hop_skid |  | 4x4.5 ft | (-4.5, 12) | new | assumed | TBD | TBD | TBD | Dry hop skid |
 
 ## Auto checks
 - TIGHT: BT1 to BT2 clear gap 0.1 ft (< 0.5 ft wanted)

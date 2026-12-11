@@ -87,3 +87,5 @@ items:
   - {id: dumpster, kind: area, x: 43.3, y: 50.4, w: 13.5, h: 21.5, label: "Dumpster enclosure"}
   - {id: prop_east, kind: line, style: boundary, label: "Property line (approx, 2010)", points: [[145, -44], [145, 60]]}
   - {id: prop_north, kind: line, style: boundary, label: "", points: [[-10, -44], [145, -44]]}
+  - {id: prop_west, kind: line, style: boundary, label: "West property line (approx, 2010 site plan)", points: [[-53, -44], [-53, 60]]}
+  - {id: west_asphalt, kind: area, x: -50, y: -5, w: 49.5, h: 60, label: "West side: asphalt today"}

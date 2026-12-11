@@ -1,17 +1,20 @@
 name: p1-b-bumpout
 extends: baseline
 include: [options/_phase1_common.yaml]
-title: "Phase 1 / B - Bump-out lean-to houses the manifold"
+title: "Phase 1 / B - Bump-out lean-to on the west wall houses both manifolds"
 notes:
-  - "Siting is a placeholder (south wall) until we pick the cellar side; see auto checks for conflicts with current equipment."
-  - "Cut a section of south wall, add a lean-to; manifold lives in the lean-to."
-  - "Canning line stays put during the transition; it can move later on its own schedule."
-  - "Cellar pad shifts south by the lean-to depth. Needs architect/structural review of the 28 ft shell opening."
+  - "Lean-to (~12 x 25 ft) off the west wall; manifolds, CIP cart and dry hop skid live in it. Pad shifts 12 ft west."
+  - "Canning line stays running during the transition: only pipe penetrations through the existing wall, routed high over the line."
+  - "When the canning line moves later, the wall section can open up fully."
+  - "Needs architect/structural review of the wall cut in the 22-27 ft metal shell, and pad + lean-to vs. west setback."
 items:
-  - {id: leanto, kind: wall, x: 44, y: 50, w: 22, h: 12, status: new, label: "Bump-out lean-to (~22x12, TBD)"}
-  - {id: wall_opening, kind: opening, x: 44, y: 49, w: 22, h: 2, status: new, label: "Wall cut"}
-  - {id: manifold, kind: box, type: manifold, x: 48, y: 55, status: new, label: "Manifold (in lean-to)"}
-  - {id: product, kind: line, status: new, style: product, label: "Product lines",
-     points: [[55, 58], [55, 69]]}
-  - {id: cellar, at: [6, 75]}
-  - {id: glycol, points: [[42, -15], [92, -22], [92, 68], [70, 68], [70, 70]]}
+  - {id: cellar, at: [-43.5, 2]}
+  - {id: glycol, points: [[25.5, -15], [-32, -15], [-32, 2]]}
+  - {id: leanto, kind: wall, x: -12, y: 5, w: 12, h: 25, status: new, label: "Lean-to ~12x25 (TBD)"}
+  - {id: manifold1, kind: box, type: manifold, x: -11.5, y: 21, w: 3, h: 8, status: new, label: "Manifold 1 beer"}
+  - {id: manifold2, kind: box, type: manifold, x: -11.5, y: 8.6, w: 3, h: 8, status: new, label: "Manifold 2 CIP/hop"}
+  - {id: aisle_m, kind: area, x: -8.5, y: 8.6, w: 4, h: 20.4, label: "4 ft aisle"}
+  - {id: cip_cart, kind: box, x: -4, y: 6, w: 3, h: 4.5, status: new, confidence: assumed, label: "CIP cart"}
+  - {id: hop_skid, kind: box, x: -4.5, y: 12, w: 4, h: 4.5, status: new, confidence: assumed, label: "Dry hop skid"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-12, 2.75], [-11, 2.75], [-11, 8.6]]}
+  - {id: through_wall, kind: line, status: new, style: product, label: "Beer lines through wall (high)", points: [[-8.5, 25], [10, 25]]}

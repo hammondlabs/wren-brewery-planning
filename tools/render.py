@@ -16,7 +16,7 @@ CATALOG = yaml.safe_load((ROOT / "data/catalog.yaml").read_text())
 PX = 8          # pixels per foot in the SVG
 MARGIN = 60     # px
 STATUS_COLOR = {"existing": "#333", "new": "#1f6fd1", "move": "#e07b00", "remove": "#c62828"}
-LINE_COLOR = {"glycol": "#00897b", "product": "#8e24aa", "drain": "#6d4c41", "boundary": "#999"}
+LINE_COLOR = {"glycol": "#00897b", "product": "#8e24aa", "cip": "#f9a825", "hop": "#2e7d32", "drain": "#6d4c41", "boundary": "#999"}
 
 
 # ---------------------------------------------------------------- loading
@@ -69,7 +69,7 @@ def resolve(item, offset=(0, 0)):
         for k in ("w", "h", "clearance", "confidence"):
             if k in spec: it.setdefault(k, spec[k])
         it.setdefault("label", spec.get("label", it["id"]))
-    if kind in ("box", "wall", "opening", "area", "door"):
+    if kind in ("box", "wall", "opening", "area", "door", "pad"):
         it["x"] += ox; it["y"] += oy
         it.setdefault("confidence", "confirmed")
         return [it]
@@ -82,10 +82,11 @@ def resolve(item, offset=(0, 0)):
         for ch in it["items"]:
             ch = dict(ch); ch.setdefault("status", it["status"]); ch["group"] = it["id"]
             kids += resolve(ch, (gx, gy))
-        xs0 = [k["cx"] - k["d"] / 2 for k in kids]; xs1 = [k["cx"] + k["d"] / 2 for k in kids]
-        ys0 = [k["cy"] - k["d"] / 2 for k in kids]; ys1 = [k["cy"] + k["d"] / 2 for k in kids]
         if not it.get("pad", True):
             return kids
+        kids_t = [k for k in kids if k["kind"] == "tank"]
+        xs0 = [k["cx"] - k["d"] / 2 for k in kids_t]; xs1 = [k["cx"] + k["d"] / 2 for k in kids_t]
+        ys0 = [k["cy"] - k["d"] / 2 for k in kids_t]; ys1 = [k["cy"] + k["d"] / 2 for k in kids_t]
         m = it.get("pad_margin", 0)
         pad = {"id": it["id"] + "_pad", "kind": "pad", "status": it["status"], "label": it.get("label", ""),
                "x": min(xs0) - m, "y": min(ys0) - m, "w": max(xs1) - min(xs0) + 2 * m,
