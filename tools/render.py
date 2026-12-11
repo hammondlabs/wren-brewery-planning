@@ -16,7 +16,7 @@ CATALOG = yaml.safe_load((ROOT / "data/catalog.yaml").read_text())
 PX = 8          # pixels per foot in the SVG
 MARGIN = 60     # px
 STATUS_COLOR = {"existing": "#333", "new": "#1f6fd1", "move": "#e07b00", "remove": "#c62828"}
-LINE_COLOR = {"glycol": "#00897b", "product": "#8e24aa"}
+LINE_COLOR = {"glycol": "#00897b", "product": "#8e24aa", "drain": "#6d4c41", "boundary": "#999"}
 
 
 # ---------------------------------------------------------------- loading
@@ -65,11 +65,11 @@ def resolve(item, offset=(0, 0)):
         it["cx"], it["cy"] = it["at"][0] + ox, it["at"][1] + oy
         return [it]
     if kind == "box":
-        spec = CATALOG["boxes"][it["type"]]
+        spec = CATALOG["boxes"].get(it.get("type"), {})
         for k in ("w", "h", "clearance", "confidence"):
             if k in spec: it.setdefault(k, spec[k])
-        it.setdefault("label", spec["label"])
-    if kind in ("box", "wall", "opening"):
+        it.setdefault("label", spec.get("label", it["id"]))
+    if kind in ("box", "wall", "opening", "area", "door"):
         it["x"] += ox; it["y"] += oy
         it.setdefault("confidence", "confirmed")
         return [it]
@@ -84,6 +84,8 @@ def resolve(item, offset=(0, 0)):
             kids += resolve(ch, (gx, gy))
         xs0 = [k["cx"] - k["d"] / 2 for k in kids]; xs1 = [k["cx"] + k["d"] / 2 for k in kids]
         ys0 = [k["cy"] - k["d"] / 2 for k in kids]; ys1 = [k["cy"] + k["d"] / 2 for k in kids]
+        if not it.get("pad", True):
+            return kids
         m = it.get("pad_margin", 0)
         pad = {"id": it["id"] + "_pad", "kind": "pad", "status": it["status"], "label": it.get("label", ""),
                "x": min(xs0) - m, "y": min(ys0) - m, "w": max(xs1) - min(xs0) + 2 * m,
@@ -173,7 +175,7 @@ def render_svg(plan, items, warnings, stamp):
         a(f'<line x1="{X(minx)}" y1="{Y(gy)}" x2="{X(maxx)}" y2="{Y(gy)}" stroke="#eee"/>')
         a(f'<text x="{X(minx)+2}" y="{Y(gy)-2}" font-size="9" fill="#aaa">{gy}\'</text>')
 
-    order = {"wall": 0, "pad": 1, "opening": 2, "line": 3, "box": 4, "tank": 5}
+    order = {"area": 0, "wall": 1, "pad": 2, "opening": 3, "door": 3, "line": 4, "box": 5, "tank": 6}
     for it in sorted(items, key=lambda i: order[i["kind"]]):
         c = STATUS_COLOR[it["status"]]
         unsure = it.get("confidence", "confirmed") != "confirmed"
@@ -189,6 +191,14 @@ def render_svg(plan, items, warnings, stamp):
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
               f'fill="url(#hatch)" stroke="{c}" stroke-width="1.5"{dash}/>')
             a(f'<text x="{X(it["x"])+4}" y="{Y(it["y"]+it["h"])+13}" font-size="11" fill="{c}">{esc(it["label"])}</text>')
+        elif k == "area":
+            a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
+              f'fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>')
+            a(f'<text x="{X(it["x"])+4}" y="{Y(it["y"])+12}" font-size="10" fill="#777">{esc(it.get("label", it["id"]))}</text>')
+        elif k == "door":
+            a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{max(it["w"],0.6)*PX}" height="{max(it["h"],0.6)*PX}" fill="white" stroke="{c}" stroke-width="2"/>')
+            if it.get("label"):
+                a(f'<text x="{X(it["x"]+it["w"]/2)}" y="{Y(it["y"]+it["h"]/2)+3}" font-size="8" text-anchor="middle" fill="{c}">{esc(it["label"])}</text>')
         elif k == "opening":
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="white" stroke="none"/>')
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="none" stroke="{c}" stroke-dasharray="2 3"/>')
@@ -278,7 +288,7 @@ def render_dxf(items, path):
         if k == "tank":
             msp.add_circle((it["cx"], -it["cy"]), it["d"] / 2, dxfattribs={"layer": layer})
             msp.add_text(it["id"], height=1, dxfattribs={"layer": layer}).set_placement((it["cx"], -it["cy"]))
-        elif k in ("box", "wall", "pad", "opening"):
+        elif k in ("box", "wall", "pad", "opening", "area", "door"):
             x, y, w, h = it["x"], -it["y"], it["w"], it["h"]
             msp.add_lwpolyline([(x, y), (x + w, y), (x + w, y - h), (x, y - h)], close=True, dxfattribs={"layer": layer})
             msp.add_text(it.get("label", it["id"]), height=0.8, dxfattribs={"layer": layer}).set_placement((x + 0.5, y - 1.2))

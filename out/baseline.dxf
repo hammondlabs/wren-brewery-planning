@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461386.6901041665
+2461386.7032291666
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461386.6901041665
+2461386.7032291666
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-5A
+86
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{45C8AF60-6BFD-4773-B450-E6046AD18E27}
+{E5F7FEE0-7468-48B8-8334-D933F7B1E13A}
   9
 $VERSIONGUID
   2
-{F220DE2D-BADC-448F-B102-8392DB2B304D}
+{C6CB9496-D93D-4719-B8E5-C3F87BF17AED}
   9
 $EXTNAMES
 290
@@ -1801,7 +1801,7 @@ ACAD
   0
 APPID
   5
-57
+83
 330
 3
 100
@@ -1815,7 +1815,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-58
+84
 330
 3
 100
@@ -2139,21 +2139,21 @@ AcDbPolyline
  70
 1
  10
--4.0
+0.0
  20
-3.0
+0.0
  10
-72.0
+90.0
  20
-3.0
+0.0
  10
-72.0
+90.0
  20
--53.0
+-50.0
  10
--4.0
+0.0
  20
--53.0
+-50.0
   0
 TEXT
   5
@@ -2167,27 +2167,729 @@ EXISTING
 100
 AcDbText
  10
--3.5
+0.5
  20
-1.8
+-1.2
  30
 0.0
  40
 0.8
   1
-Existing building (28 ft metal shell) - extents TBD
+Existing building 90'x50' (pre-eng. metal, 6in slab, FF 4996.40)
  11
--3.5
+0.5
  21
-1.8
+-1.2
  31
 0.0
 100
 AcDbText
   0
-CIRCLE
+LWPOLYLINE
   5
 35
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+54.5
+ 20
+-0.5
+ 10
+67.5
+ 20
+-0.5
+ 10
+67.5
+ 20
+-10.0
+ 10
+54.5
+ 20
+-10.0
+  0
+TEXT
+  5
+36
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+55.0
+ 20
+-1.7
+ 30
+0.0
+ 40
+0.8
+  1
+Mill room
+ 11
+55.0
+ 21
+-1.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+37
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+69.0
+ 20
+-26.5
+ 10
+76.0
+ 20
+-26.5
+ 10
+76.0
+ 20
+-37.5
+ 10
+69.0
+ 20
+-37.5
+  0
+TEXT
+  5
+38
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+69.5
+ 20
+-27.7
+ 30
+0.0
+ 40
+0.8
+  1
+Restroom
+ 11
+69.5
+ 21
+-27.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+39
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+76.0
+ 20
+-26.5
+ 10
+90.0
+ 20
+-26.5
+ 10
+90.0
+ 20
+-50.0
+ 10
+76.0
+ 20
+-50.0
+  0
+TEXT
+  5
+3A
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+76.5
+ 20
+-27.7
+ 30
+0.0
+ 40
+0.8
+  1
+Office
+ 11
+76.5
+ 21
+-27.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+3B
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+27.0
+ 20
+0.5
+ 10
+39.0
+ 20
+0.5
+ 10
+39.0
+ 20
+-0.5
+ 10
+27.0
+ 20
+-0.5
+  0
+TEXT
+  5
+3C
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+27.5
+ 20
+-0.7
+ 30
+0.0
+ 40
+0.8
+  1
+12x12 OH
+ 11
+27.5
+ 21
+-0.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+3D
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+4.5
+ 20
+-49.5
+ 10
+16.5
+ 20
+-49.5
+ 10
+16.5
+ 20
+-50.5
+ 10
+4.5
+ 20
+-50.5
+  0
+TEXT
+  5
+3E
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+5.0
+ 20
+-50.7
+ 30
+0.0
+ 40
+0.8
+  1
+12x22 OH
+ 11
+5.0
+ 21
+-50.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+3F
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+18.5
+ 20
+-49.5
+ 10
+21.5
+ 20
+-49.5
+ 10
+21.5
+ 20
+-50.5
+ 10
+18.5
+ 20
+-50.5
+  0
+TEXT
+  5
+40
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+19.0
+ 20
+-50.7
+ 30
+0.0
+ 40
+0.8
+  1
+door_south_man
+ 11
+19.0
+ 21
+-50.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+41
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+83.5
+ 20
+0.5
+ 10
+86.5
+ 20
+0.5
+ 10
+86.5
+ 20
+-0.5
+ 10
+83.5
+ 20
+-0.5
+  0
+TEXT
+  5
+42
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+84.0
+ 20
+-0.7
+ 30
+0.0
+ 40
+0.8
+  1
+door_north_man
+ 11
+84.0
+ 21
+-0.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+43
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+89.5
+ 20
+-20.0
+ 10
+90.5
+ 20
+-20.0
+ 10
+90.5
+ 20
+-23.0
+ 10
+89.5
+ 20
+-23.0
+  0
+TEXT
+  5
+44
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+90.0
+ 20
+-21.2
+ 30
+0.0
+ 40
+0.8
+  1
+door_east_man
+ 11
+90.0
+ 21
+-21.2
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+45
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+89.5
+ 20
+-46.0
+ 10
+90.5
+ 20
+-46.0
+ 10
+90.5
+ 20
+-49.0
+ 10
+89.5
+ 20
+-49.0
+  0
+TEXT
+  5
+46
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+90.0
+ 20
+-47.2
+ 30
+0.0
+ 40
+0.8
+  1
+door_se_man
+ 11
+90.0
+ 21
+-47.2
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+47
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+8.7
+ 20
+-12.0
+ 10
+8.7
+ 20
+-23.0
+  0
+LWPOLYLINE
+  5
+48
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+8.7
+ 20
+-31.0
+ 10
+8.7
+ 20
+-34.5
+  0
+LWPOLYLINE
+  5
+49
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+34.5
+ 20
+-27.0
+ 10
+38.5
+ 20
+-27.0
+  0
+LWPOLYLINE
+  5
+4A
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+29.7
+ 20
+-30.0
+ 10
+29.7
+ 20
+-44.5
+  0
+LWPOLYLINE
+  5
+4B
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+60.5
+ 20
+-18.5
+ 10
+60.5
+ 20
+-24.0
+  0
+LWPOLYLINE
+  5
+4C
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+58.0
+ 20
+-38.5
+ 10
+65.0
+ 20
+-38.5
+  0
+CIRCLE
+  5
+4D
 330
 17
 100
@@ -2207,7 +2909,7 @@ AcDbCircle
   0
 TEXT
   5
-36
+4E
 330
 17
 100
@@ -2237,7 +2939,7 @@ AcDbText
   0
 CIRCLE
   5
-37
+4F
 330
 17
 100
@@ -2257,7 +2959,7 @@ AcDbCircle
   0
 TEXT
   5
-38
+50
 330
 17
 100
@@ -2287,207 +2989,7 @@ AcDbText
   0
 CIRCLE
   5
-39
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-6.0
- 20
--29.0
- 30
-0.0
- 40
-4.75
-  0
-TEXT
-  5
-3A
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-6.0
- 20
--29.0
- 30
-0.0
- 40
-1.0
-  1
-BT3
- 11
-6.0
- 21
--29.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-3B
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-61.0
- 20
--18.0
- 30
-0.0
- 40
-3.75
-  0
-TEXT
-  5
-3C
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-61.0
- 20
--18.0
- 30
-0.0
- 40
-1.0
-  1
-FV1
- 11
-61.0
- 21
--18.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-3D
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-50.0
- 20
--18.0
- 30
-0.0
- 40
-3.75
-  0
-TEXT
-  5
-3E
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-50.0
- 20
--18.0
- 30
-0.0
- 40
-1.0
-  1
-FV2
- 11
-50.0
- 21
--18.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-3F
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-39.0
- 20
--18.0
- 30
-0.0
- 40
-3.75
-  0
-TEXT
-  5
-40
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-39.0
- 20
--18.0
- 30
-0.0
- 40
-1.0
-  1
-FV3
- 11
-39.0
- 21
--18.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-41
+51
 330
 17
 100
@@ -2507,7 +3009,7 @@ AcDbCircle
   0
 TEXT
   5
-42
+52
 330
 17
 100
@@ -2537,257 +3039,7 @@ AcDbText
   0
 CIRCLE
   5
-43
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-61.0
- 20
--40.0
- 30
-0.0
- 40
-3.0
-  0
-TEXT
-  5
-44
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-61.0
- 20
--40.0
- 30
-0.0
- 40
-1.0
-  1
-FV5
- 11
-61.0
- 21
--40.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-45
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-50.0
- 20
--40.0
- 30
-0.0
- 40
-3.0
-  0
-TEXT
-  5
-46
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-50.0
- 20
--40.0
- 30
-0.0
- 40
-1.0
-  1
-FV6
- 11
-50.0
- 21
--40.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-47
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-39.0
- 20
--40.0
- 30
-0.0
- 40
-4.5
-  0
-TEXT
-  5
-48
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-39.0
- 20
--40.0
- 30
-0.0
- 40
-1.0
-  1
-FV7
- 11
-39.0
- 21
--40.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-49
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-28.0
- 20
--40.0
- 30
-0.0
- 40
-4.5
-  0
-TEXT
-  5
-4A
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-28.0
- 20
--40.0
- 30
-0.0
- 40
-1.0
-  1
-FV8
- 11
-28.0
- 21
--40.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-4B
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbCircle
- 10
-17.0
- 20
--29.0
- 30
-0.0
- 40
-4.25
-  0
-TEXT
-  5
-4C
-330
-17
-100
-AcDbEntity
-  8
-EXISTING
-100
-AcDbText
- 10
-17.0
- 20
--29.0
- 30
-0.0
- 40
-1.0
-  1
-FV9
- 11
-17.0
- 21
--29.0
- 31
-0.0
-100
-AcDbText
-  0
-CIRCLE
-  5
-4D
+53
 330
 17
 100
@@ -2807,7 +3059,7 @@ AcDbCircle
   0
 TEXT
   5
-4E
+54
 330
 17
 100
@@ -2837,7 +3089,257 @@ AcDbText
   0
 CIRCLE
   5
-4F
+55
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+39.0
+ 20
+-18.0
+ 30
+0.0
+ 40
+3.75
+  0
+TEXT
+  5
+56
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+39.0
+ 20
+-18.0
+ 30
+0.0
+ 40
+1.0
+  1
+FV3
+ 11
+39.0
+ 21
+-18.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+57
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+50.0
+ 20
+-18.0
+ 30
+0.0
+ 40
+3.75
+  0
+TEXT
+  5
+58
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+50.0
+ 20
+-18.0
+ 30
+0.0
+ 40
+1.0
+  1
+FV2
+ 11
+50.0
+ 21
+-18.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+59
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+61.0
+ 20
+-18.0
+ 30
+0.0
+ 40
+3.75
+  0
+TEXT
+  5
+5A
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+61.0
+ 20
+-18.0
+ 30
+0.0
+ 40
+1.0
+  1
+FV1
+ 11
+61.0
+ 21
+-18.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+5B
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+6.0
+ 20
+-29.0
+ 30
+0.0
+ 40
+4.75
+  0
+TEXT
+  5
+5C
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+6.0
+ 20
+-29.0
+ 30
+0.0
+ 40
+1.0
+  1
+BT3
+ 11
+6.0
+ 21
+-29.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+5D
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+17.0
+ 20
+-29.0
+ 30
+0.0
+ 40
+4.25
+  0
+TEXT
+  5
+5E
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+17.0
+ 20
+-29.0
+ 30
+0.0
+ 40
+1.0
+  1
+FV9
+ 11
+17.0
+ 21
+-29.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+5F
 330
 17
 100
@@ -2857,7 +3359,7 @@ AcDbCircle
   0
 TEXT
   5
-50
+60
 330
 17
 100
@@ -2885,9 +3387,9 @@ FV11
 100
 AcDbText
   0
-LWPOLYLINE
+CIRCLE
   5
-51
+61
 330
 17
 100
@@ -2895,31 +3397,19 @@ AcDbEntity
   8
 EXISTING
 100
-AcDbPolyline
- 90
-4
- 70
-1
+AcDbCircle
  10
-6.0
+28.0
  20
--47.0
- 10
-46.0
- 20
--47.0
- 10
-46.0
- 20
--53.0
- 10
-6.0
- 20
--53.0
+-40.0
+ 30
+0.0
+ 40
+4.5
   0
 TEXT
   5
-52
+62
 330
 17
 100
@@ -2929,19 +3419,169 @@ EXISTING
 100
 AcDbText
  10
-6.5
+28.0
  20
--48.2
+-40.0
  30
 0.0
  40
-0.8
+1.0
   1
-Canning line
+FV8
  11
-6.5
+28.0
  21
--48.2
+-40.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+63
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+39.0
+ 20
+-40.0
+ 30
+0.0
+ 40
+4.5
+  0
+TEXT
+  5
+64
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+39.0
+ 20
+-40.0
+ 30
+0.0
+ 40
+1.0
+  1
+FV7
+ 11
+39.0
+ 21
+-40.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+65
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+50.0
+ 20
+-40.0
+ 30
+0.0
+ 40
+3.0
+  0
+TEXT
+  5
+66
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+50.0
+ 20
+-40.0
+ 30
+0.0
+ 40
+1.0
+  1
+FV6
+ 11
+50.0
+ 21
+-40.0
+ 31
+0.0
+100
+AcDbText
+  0
+CIRCLE
+  5
+67
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbCircle
+ 10
+61.0
+ 20
+-40.0
+ 30
+0.0
+ 40
+3.0
+  0
+TEXT
+  5
+68
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+61.0
+ 20
+-40.0
+ 30
+0.0
+ 40
+1.0
+  1
+FV5
+ 11
+61.0
+ 21
+-40.0
  31
 0.0
 100
@@ -2949,7 +3589,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-53
+69
 330
 17
 100
@@ -2963,25 +3603,25 @@ AcDbPolyline
  70
 1
  10
-75.0
+56.0
  20
--2.0
+6.5
  10
-83.0
+65.0
  20
--2.0
+6.5
  10
-83.0
+65.0
  20
--6.0
+2.0
  10
-75.0
+56.0
  20
--6.0
+2.0
   0
 TEXT
   5
-54
+6A
 330
 17
 100
@@ -2991,19 +3631,19 @@ EXISTING
 100
 AcDbText
  10
-75.5
+56.5
  20
--3.2
+5.3
  30
 0.0
  40
 0.8
   1
-Existing chiller (outside)
+Chiller (2010)
  11
-75.5
+56.5
  21
--3.2
+5.3
  31
 0.0
 100
@@ -3011,7 +3651,193 @@ AcDbText
   0
 LWPOLYLINE
   5
-55
+6B
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+68.5
+ 20
+4.0
+ 10
+73.5
+ 20
+4.0
+ 10
+73.5
+ 20
+2.0
+ 10
+68.5
+ 20
+2.0
+  0
+TEXT
+  5
+6C
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+69.0
+ 20
+2.8
+ 30
+0.0
+ 40
+0.8
+  1
+SES 800A
+ 11
+69.0
+ 21
+2.8
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+6D
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+79.5
+ 20
+5.0
+ 10
+82.5
+ 20
+5.0
+ 10
+82.5
+ 20
+2.0
+ 10
+79.5
+ 20
+2.0
+  0
+TEXT
+  5
+6E
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+80.0
+ 20
+3.8
+ 30
+0.0
+ 40
+0.8
+  1
+Xfmr
+ 11
+80.0
+ 21
+3.8
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+6F
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+88.0
+ 20
+2.5
+ 10
+89.5
+ 20
+2.5
+ 10
+89.5
+ 20
+1.0
+ 10
+88.0
+ 20
+1.0
+  0
+TEXT
+  5
+70
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+88.5
+ 20
+1.3
+ 30
+0.0
+ 40
+0.8
+  1
+Gas meter
+ 11
+88.5
+ 21
+1.3
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+71
 330
 17
 100
@@ -3027,23 +3853,23 @@ AcDbPolyline
  10
 75.0
  20
--10.0
+-0.5
  10
-81.0
+78.0
  20
--10.0
+-0.5
  10
-81.0
+78.0
  20
--16.0
+-1.5
  10
 75.0
  20
--16.0
+-1.5
   0
 TEXT
   5
-56
+72
 330
 17
 100
@@ -3055,17 +3881,499 @@ AcDbText
  10
 75.5
  20
--11.2
+-1.7
  30
 0.0
  40
 0.8
   1
-RO holding tank
+
  11
 75.5
  21
--11.2
+-1.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+73
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+78.5
+ 20
+-0.5
+ 10
+81.5
+ 20
+-0.5
+ 10
+81.5
+ 20
+-1.5
+ 10
+78.5
+ 20
+-1.5
+  0
+TEXT
+  5
+74
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+79.0
+ 20
+-1.7
+ 30
+0.0
+ 40
+0.8
+  1
+Panels HA/LA/LB
+ 11
+79.0
+ 21
+-1.7
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+75
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+48.0
+ 20
+8.0
+ 10
+54.0
+ 20
+8.0
+ 10
+54.0
+ 20
+2.0
+ 10
+48.0
+ 20
+2.0
+  0
+TEXT
+  5
+76
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+48.5
+ 20
+6.8
+ 30
+0.0
+ 40
+0.8
+  1
+RO?
+ 11
+48.5
+ 21
+6.8
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+77
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+12.5
+ 10
+15.0
+ 20
+12.5
+ 10
+15.0
+ 20
+0.0
+ 10
+0.0
+ 20
+0.0
+  0
+TEXT
+  5
+78
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+0.5
+ 20
+11.3
+ 30
+0.0
+ 40
+0.8
+  1
+Walk-in cooler (2010 plans)
+ 11
+0.5
+ 21
+11.3
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+79
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+45.0
+ 20
+32.0
+ 10
+73.5
+ 20
+32.0
+ 10
+73.5
+ 20
+24.0
+ 10
+45.0
+ 20
+24.0
+  0
+TEXT
+  5
+7A
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+45.5
+ 20
+30.8
+ 30
+0.0
+ 40
+0.8
+  1
+25,000 gal settling tank (buried) + flow meter/sample pad
+ 11
+45.5
+ 21
+30.8
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+7B
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+89.0
+ 20
+21.5
+ 10
+101.0
+ 20
+21.5
+ 10
+101.0
+ 20
+9.5
+ 10
+89.0
+ 20
+9.5
+  0
+TEXT
+  5
+7C
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+89.5
+ 20
+20.3
+ 30
+0.0
+ 40
+0.8
+  1
+Grain silo pad (12' dia)
+ 11
+89.5
+ 21
+20.3
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+7D
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+111.0
+ 20
+23.5
+ 10
+123.0
+ 20
+23.5
+ 10
+123.0
+ 20
+11.5
+ 10
+111.0
+ 20
+11.5
+  0
+TEXT
+  5
+7E
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+111.5
+ 20
+22.3
+ 30
+0.0
+ 40
+0.8
+  1
+'Future tank' pad (2010)
+ 11
+111.5
+ 21
+22.3
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+7F
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+145.0
+ 20
+44.0
+ 10
+145.0
+ 20
+-60.0
+  0
+LWPOLYLINE
+  5
+80
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+2
+ 70
+0
+ 10
+-10.0
+ 20
+44.0
+ 10
+145.0
+ 20
+44.0
+  0
+LWPOLYLINE
+  5
+81
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+48.0
+ 20
+-50.0
+ 10
+65.0
+ 20
+-50.0
+ 10
+65.0
+ 20
+-60.0
+ 10
+48.0
+ 20
+-60.0
+  0
+TEXT
+  5
+82
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+48.5
+ 20
+-51.2
+ 30
+0.0
+ 40
+0.8
+  1
+6' CMU enclosure (2010)
+ 11
+48.5
+ 21
+-51.2
  31
 0.0
 100
@@ -4061,7 +5369,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-59
+85
   0
 DICTIONARYVAR
   5
@@ -4073,11 +5381,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T16:33:45.697496+00:00
+1.4.5 @ 2026-12-11T16:52:39.291914+00:00
   0
 DICTIONARYVAR
   5
-59
+85
 330
 2D
 100
@@ -4085,7 +5393,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-11T16:33:45.699344+00:00
+1.4.5 @ 2026-12-11T16:52:39.294669+00:00
   0
 ENDSEC
   0

@@ -6,7 +6,6 @@ notes:
   - "Manifold sits inside the existing south wall; product lines penetrate the wall to the pad."
   - "Canning line must relocate BEFORE the cellar can go live (production disruption)."
 items:
-  - {id: manifold, kind: box, type: manifold, x: 30, y: 49, status: new, label: "Manifold (inside)"}
+  - {id: manifold, kind: box, type: manifold, x: 30, y: 45.5, status: new, label: "Manifold (inside)"}
   - {id: product, kind: line, status: new, style: product, label: "Product lines",
-     points: [[37, 52], [37, 66]]}
-remove: [canning]
+     points: [[37, 48.5], [37, 63]]}

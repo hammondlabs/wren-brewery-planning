@@ -5,7 +5,7 @@ items:
   - id: cellar
     kind: group
     status: new
-    at: [6, 66]
+    at: [6, 63]
     label: "Outdoor cellar pad (architect designs pad)"
     pad_margin: 3
     confidence: assumed
@@ -22,8 +22,8 @@ items:
       - {id: OBT2, kind: tank, type: fv120, at: [34.5, 11.5]}
       - {id: OBT3, kind: tank, type: fv120, at: [46, 11.5]}
       - {id: OBT4, kind: tank, type: fv120, at: [57.5, 11.5]}
-  - {id: chiller_new, kind: box, type: chiller, x: 75, y: 10, status: new, label: "New chiller"}
-  - {id: ro, status: move, x: 84, y: 28, label: "RO tank - relocated (destination TBD)"}
-  - {id: panel_new, kind: box, type: panel, x: 75, y: 20, status: new, label: "New 200-400A panel"}
-  - {id: glycol, kind: line, status: new, style: glycol, label: "Glycol supply/return",
-     points: [[79, 14], [79, 58], [70, 58], [70, 62]]}
+  - {id: chiller_new, kind: box, type: chiller, x: 43, y: -6.5, w: 9, h: 4.5, status: new, label: "New chiller"}
+  - {id: ro, status: move, x: 28, y: -8, label: "RO moved?"}
+  - {id: panel_new, kind: box, type: panel, x: 36, y: -2, status: new, label: "New panel"}
+  - {id: glycol, kind: line, status: new, style: glycol, label: "Glycol supply/return (route TBD)",
+     points: [[47, -6.5], [47, -10], [93, -10], [93, 56], [70, 56], [70, 58]]}
