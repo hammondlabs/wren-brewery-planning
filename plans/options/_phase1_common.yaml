@@ -9,7 +9,7 @@ items:
     kind: group
     status: new
     pad: false
-    at: [-31.5, 2]          # NW corner of pad. Pad east edge on the west wall. Move the whole cellar by changing this.
+    at: [-31.5, -7.84]      # NW corner of pad, per architect draft WHB-CEL-A1.1 (pad starts ~7.8 ft north of the building line). Move the whole cellar by changing this.
     label: "Outdoor cellar"
     items:
       - {id: cellar_pad, kind: pad, x: 0, y: 0, w: 31.5, h: 45.83, label: "Cellar pad 31'-6\" x 45'-10\" (architect designs)"}
@@ -32,4 +32,5 @@ items:
   - {id: ro, status: move, x: 4, y: -34, label: "RO tank relocated (destination TBD)"}
   - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}
   - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (route TBD)",
-     points: [[25.5, -15], [-20, -15], [-20, 2]]}
+     points: [[25.5, -15], [-15, -15], [-15, -7.84]]}
+  - {id: arch_parking, kind: area, x: -49, y: 0.4, w: 17.5, h: 45, label: "Parking stalls per arch draft (approx)"}

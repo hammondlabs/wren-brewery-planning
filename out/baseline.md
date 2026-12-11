@@ -13,22 +13,22 @@ Plan: `baseline`
 | ID | Type | Size / footprint | Position (ft) | Status | Confidence | Volts | Phase | FLA/MCA | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | BT1 | bt90 | 90 BBL BT, Ø8.2 ft | (25.1, 8.8) | existing | confirmed | TBD | TBD | TBD |  |
-| BT2 | bt60 | 60 BBL BT, Ø6.8 ft | (32.7, 8.9) | existing | confirmed | TBD | TBD | TBD |  |
-| FV4 | fv60 | 60 BBL, Ø5.8 ft | (39.8, 8.9) | existing | estimate | TBD | TBD | TBD |  |
-| grist | grist | Malt grist, Ø8.0 ft | (45.1, 11.3) | existing | confirmed | TBD | TBD | TBD |  |
-| FV10 | fv120 | 120 BBL, Ø8.5 ft | (58, 22.5) | existing | estimate | TBD | TBD | TBD |  |
-| FV3 | fv60 | 60 BBL, Ø5.8 ft | (64, 22.5) | existing | confirmed | TBD | TBD | TBD |  |
+| BT2 | bt60 | 60 BBL BT, Ø6.8 ft | (33.2, 8.9) | existing | confirmed | TBD | TBD | TBD |  |
+| FV4 | fv60 | 60 BBL, Ø5.8 ft | (40.1, 8.9) | existing | estimate | TBD | TBD | TBD |  |
+| grist | grist | Malt grist, Ø8.0 ft | (47.6, 11.3) | existing | confirmed | TBD | TBD | TBD |  |
+| FV10 | fv120 | 120 BBL, Ø8.33 ft | (55.7, 22.5) | existing | estimate | TBD | TBD | TBD |  |
+| FV3 | fv60 | 60 BBL, Ø5.8 ft | (63.5, 22.5) | existing | confirmed | TBD | TBD | TBD |  |
 | FV2 | fv60 | 60 BBL, Ø5.8 ft | (69.9, 22.8) | existing | confirmed | TBD | TBD | TBD |  |
-| FV1 | fv60 | 60 BBL, Ø5.8 ft | (75.7, 22.8) | existing | confirmed | TBD | TBD | TBD |  |
-| FV8 | fv30 | 30 BBL, Ø5.4 ft | (56.8, 33.1) | existing | estimate | TBD | TBD | TBD |  |
-| FV7 | fv100 | 100 BBL, Ø7.1 ft | (63.2, 32.7) | existing | estimate | TBD | TBD | TBD |  |
-| FV6 | fv30 | 30 BBL, Ø5.4 ft | (69.7, 33.2) | existing | confirmed | TBD | TBD | TBD |  |
+| FV1 | fv60 | 60 BBL, Ø5.8 ft | (76.3, 22.8) | existing | confirmed | TBD | TBD | TBD |  |
+| FV8 | fv100 | 100 BBL, Ø7.1 ft | (54.85, 33) | existing | confirmed | TBD | TBD | TBD |  |
+| FV7 | fv100 | 100 BBL, Ø7.1 ft | (62.55, 33) | existing | confirmed | TBD | TBD | TBD |  |
+| FV6 | fv30 | 30 BBL, Ø5.4 ft | (69.4, 33.2) | existing | confirmed | TBD | TBD | TBD |  |
 | FV5 | fv30 | 30 BBL, Ø5.4 ft | (75.4, 33.2) | existing | confirmed | TBD | TBD | TBD |  |
 | FV9 | fv90 | 90 BBL, Ø7.6 ft | (33.5, 30.9) | existing | confirmed | TBD | TBD | TBD |  |
-| BT3 | fv120 | 120 BBL, Ø8.5 ft | (25.8, 21.3) | existing | estimate | TBD | TBD | TBD |  |
+| BT3 | fv120 | 120 BBL, Ø8.33 ft | (25.8, 21.3) | existing | estimate | TBD | TBD | TBD |  |
 | FV11 | fv60 | 60 BBL, Ø5.8 ft | (25.5, 29.5) | existing | estimate | TBD | TBD | TBD |  |
 | HLT | liquor | HLT/CLT, Ø6.8 ft | (55.8, 43) | existing | confirmed | TBD | TBD | TBD | HLT/CLT |
-| CLT | liquor | HLT/CLT, Ø6.8 ft | (63.1, 43) | existing | confirmed | TBD | TBD | TBD | HLT/CLT |
+| CLT | liquor | HLT/CLT, Ø6.8 ft | (63.3, 43) | existing | confirmed | TBD | TBD | TBD | HLT/CLT |
 | brewhouse |  | 12x17.9 ft | (37.5, 27.5) | existing | confirmed | TBD | TBD | TBD | 30 BBL 3-vessel brewhouse |
 | brewhouse2 |  | 8x9.2 ft | (29.5, 36.2) | existing | confirmed | TBD | TBD | TBD |  |
 | boiler |  | 4x9 ft | (23.5, 35.4) | existing | confirmed | TBD | TBD | TBD | Boiler |
@@ -48,12 +48,4 @@ Plan: `baseline`
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
 
 ## Auto checks
-- TIGHT: BT1 to BT2 clear gap 0.1 ft (< 0.5 ft wanted)
-- OVERLAP: FV4 and grist overlap by 1.1 ft
-- OVERLAP: FV10 and FV3 overlap by 1.2 ft
-- TIGHT: FV3 to FV2 clear gap 0.1 ft (< 0.5 ft wanted)
-- OVERLAP: FV2 and FV1 overlap by 0.0 ft
-- TIGHT: FV8 to FV7 clear gap 0.2 ft (< 0.5 ft wanted)
-- TIGHT: FV7 to FV6 clear gap 0.3 ft (< 0.5 ft wanted)
-- TIGHT: FV6 to FV5 clear gap 0.3 ft (< 0.5 ft wanted)
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)

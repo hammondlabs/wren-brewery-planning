@@ -48,7 +48,8 @@ def load_plan(path):
         if it["id"] in removes:
             it["status"] = "remove"
     notes = doc.get("notes", [])
-    return {"name": doc.get("name", path.stem), "title": doc.get("title", path.stem),
+    view = doc.get("view") or (parent["view"] if doc.get("extends") else None)
+    return {"view": view, "name": doc.get("name", path.stem), "title": doc.get("title", path.stem),
             "extends": doc.get("extends"), "notes": notes, "items": items, "source": path}
 
 
@@ -151,8 +152,10 @@ def esc(s):
 
 
 def render_svg(plan, items, warnings, stamp):
-    xs0, ys0, xs1, ys1 = zip(*[bbox(i) for i in items])
+    xs0, ys0, xs1, ys1 = zip(*[bbox(i) for i in items if i.get("extent", True)])
     minx, miny, maxx, maxy = min(xs0) - 3, min(ys0) - 3, max(xs1) + 22, max(ys1) + 3  # +22: room for side labels
+    if plan.get("view"):
+        minx, miny, maxx, maxy = plan["view"]
     draw_w = (maxx - minx) * PX
     side = 330
     W = draw_w + 2 * MARGIN + side
@@ -176,6 +179,7 @@ def render_svg(plan, items, warnings, stamp):
         a(f'<line x1="{X(minx)}" y1="{Y(gy)}" x2="{X(maxx)}" y2="{Y(gy)}" stroke="#eee"/>')
         a(f'<text x="{X(minx)+2}" y="{Y(gy)-2}" font-size="9" fill="#aaa">{gy}\'</text>')
 
+    a(f'<clipPath id="plan"><rect x="{X(minx)}" y="{Y(miny)}" width="{(maxx-minx)*PX}" height="{(maxy-miny)*PX}"/></clipPath><g clip-path="url(#plan)">')
     order = {"area": 0, "wall": 1, "pad": 2, "opening": 3, "door": 3, "line": 4, "box": 5, "tank": 6}
     for it in sorted(items, key=lambda i: order[i["kind"]]):
         c = STATUS_COLOR[it["status"]]
@@ -230,6 +234,7 @@ def render_svg(plan, items, warnings, stamp):
             a(f'<text x="{X(it["cx"])}" y="{Y(it["cy"])}" font-size="12" font-weight="bold" text-anchor="middle" fill="{c}">{esc(it["id"])}</text>')
             a(f'<text x="{X(it["cx"])}" y="{Y(it["cy"])+12}" font-size="9" text-anchor="middle" fill="{c}">{esc(it["size"])}</text>')
 
+    a('</g>')
     # scale bar
     sx, sy = MARGIN, H - 22
     a(f'<rect x="{sx}" y="{sy}" width="{10*PX}" height="6" fill="#333"/><rect x="{sx+10*PX}" y="{sy}" width="{10*PX}" height="6" fill="white" stroke="#333"/>')

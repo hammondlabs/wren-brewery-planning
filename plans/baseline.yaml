@@ -8,6 +8,7 @@ notes:
   - "Trench drain locations are from 2010 plans: verify."
 
 include: [_existing_glycol.yaml]
+view: [-80, -50, 155, 75]     # drawing window in plan feet [xmin, ymin, xmax, ymax]
 
 items:
   # ================= building shell =================
@@ -39,23 +40,23 @@ items:
 
   # ================= tanks =================
   - {id: BT1,  kind: tank, type: bt90,  at: [25.1, 8.8]}
-  - {id: BT2,  kind: tank, type: bt60,  at: [32.7, 8.9]}
-  - {id: FV4,  kind: tank, type: fv60,  at: [39.8, 8.9], confidence: estimate}     # moved here since the model
-  - {id: grist, kind: tank, type: grist, at: [45.1, 11.3]}
-  - {id: FV10, kind: tank, type: fv120, at: [58.0, 22.5], confidence: estimate}    # 120 BBL in FV4's old spot
-  - {id: FV3,  kind: tank, type: fv60,  at: [64.0, 22.5]}
+  - {id: BT2,  kind: tank, type: bt60,  at: [33.2, 8.9]}
+  - {id: FV4,  kind: tank, type: fv60,  at: [40.1, 8.9], confidence: estimate}     # moved here since the model
+  - {id: grist, kind: tank, type: grist, at: [47.6, 11.3]}               # nudged east ~2.5 ft so FV4 fits
+  - {id: FV10, kind: tank, type: fv120, at: [55.7, 22.5], confidence: estimate}    # 120 BBL, nudged west to clear FV3
+  - {id: FV3,  kind: tank, type: fv60,  at: [63.5, 22.5]}
   - {id: FV2,  kind: tank, type: fv60,  at: [69.9, 22.8]}
-  - {id: FV1,  kind: tank, type: fv60,  at: [75.7, 22.8]}
-  # south row: ERP says FV8/FV7 = 100 BBL, FV6/FV5 = 30 BBL; the model shows 30 / big / 30 / 30. IDs here need Bill's check.
-  - {id: FV8,  kind: tank, type: fv30,  at: [56.8, 33.1], confidence: estimate}
-  - {id: FV7,  kind: tank, type: fv100, at: [63.2, 32.7]}
-  - {id: FV6,  kind: tank, type: fv30,  at: [69.7, 33.2]}
+  - {id: FV1,  kind: tank, type: fv60,  at: [76.3, 22.8]}
+  # south row per ERP (Bill confirmed): FV8/FV7 = 100 BBL, FV6/FV5 = 30 BBL, packed west from FV5 with 0.6 ft gaps
+  - {id: FV8,  kind: tank, type: fv100, at: [54.85, 33.0]}
+  - {id: FV7,  kind: tank, type: fv100, at: [62.55, 33.0]}
+  - {id: FV6,  kind: tank, type: fv30,  at: [69.4, 33.2]}
   - {id: FV5,  kind: tank, type: fv30,  at: [75.4, 33.2]}
   - {id: FV9,  kind: tank, type: fv90,  at: [33.5, 30.9]}                           # brewhouse 4th-vessel carve-out
   - {id: BT3,  kind: tank, type: fv120, at: [25.8, 21.3], confidence: estimate}
   - {id: FV11, kind: tank, type: fv60,  at: [25.5, 29.5], confidence: estimate}
   - {id: HLT,  kind: tank, type: liquor, at: [55.8, 43.0], label: "HLT/CLT"}
-  - {id: CLT,  kind: tank, type: liquor, at: [63.1, 43.0], label: "HLT/CLT"}
+  - {id: CLT,  kind: tank, type: liquor, at: [63.3, 43.0], label: "HLT/CLT"}
 
   # ================= process equipment (SketchUp) =================
   - {id: brewhouse,  kind: box, x: 37.5, y: 27.5, w: 12, h: 17.9, label: "30 BBL 3-vessel brewhouse"}
@@ -85,7 +86,11 @@ items:
   # ================= site =================
   - {id: patio, kind: area, x: 89.5, y: 2, w: 40, h: 48, label: "Patio (tables, shade sail, fence)"}
   - {id: dumpster, kind: area, x: 43.3, y: 50.4, w: 13.5, h: 21.5, label: "Dumpster enclosure"}
-  - {id: prop_east, kind: line, style: boundary, label: "Property line (approx, 2010)", points: [[145, -44], [145, 60]]}
-  - {id: prop_north, kind: line, style: boundary, label: "", points: [[-10, -44], [145, -44]]}
-  - {id: prop_west, kind: line, style: boundary, label: "West property line (approx, 2010 site plan)", points: [[-53, -44], [-53, 60]]}
+  # Property lines: W + N lines from the architect's draft sheet WHB-CEL-A1.1 (12-01-2026, vector, accurate);
+  # E + S corners from the 2010 cover sheet (scan, +/- ~3 ft). Not a survey.
+  - {id: property, kind: line, style: boundary, extent: false, label: "Property line (approx)",
+     points: [[-75.0, -35.9], [147, -45.5], [142, 277], [-17.5, 281], [-75.0, -35.9]]}
+  - {id: west_dash1, kind: line, style: boundary, extent: false, label: "Dashed line on arch draft (easement/setback? unlabeled)",
+     points: [[-63.6, -30], [-39.7, 100]]}
+  - {id: west_dash2, kind: line, style: boundary, extent: false, label: "", points: [[-58.8, -30], [-34.9, 100]]}
   - {id: west_asphalt, kind: area, x: -50, y: -5, w: 49.5, h: 60, label: "West side: asphalt today"}

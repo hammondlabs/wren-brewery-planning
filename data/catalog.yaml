@@ -9,8 +9,8 @@ tanks:
   bt60:  {label: "60 BBL BT", d: 6.8, confidence: confirmed}
   fv90:  {label: "90 BBL",  d: 7.6, confidence: confirmed}
   bt90:  {label: "90 BBL BT", d: 8.2, confidence: confirmed}
-  fv100: {label: "100 BBL", d: 7.1, confidence: estimate}   # the one larger FV in the south row of the model
-  fv120: {label: "120 BBL", d: 8.5, confidence: estimate}   # no 120 in the model yet
+  fv100: {label: "100 BBL", d: 7.1, confidence: confirmed}  # the larger FV in the south row of the model
+  fv120: {label: "120 BBL", d: 8.33, confidence: estimate}  # assumed same as the outdoor-cellar 120s (8'-4")
   ofv120: {label: "120 BBL", d: 8.33, confidence: confirmed}   # outdoor cellar tanks, 8'-4" from prior-brewery layout drawing
   liquor: {label: "HLT/CLT", d: 6.8, confidence: confirmed}
   grist: {label: "Malt grist", d: 8.0, confidence: confirmed}

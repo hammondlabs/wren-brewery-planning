@@ -52,3 +52,11 @@ These are scans, so dimensions read from them are good to about 1 to 2 ft. **Any
 - North is up on all sheets. The building has paved drives on the north and east sides and parking to the south, with a detention basin at the SW.
 - The east property line is about 55 ft east of the east wall. The north property line and fence are about 40-44 ft north of the north wall.
 - There is a "future tank" pad location NE of the silo (2010).
+
+## Property lines (Dec 2026)
+- **West and north lines** come from the architect's early draft sheet WHB-CEL-A1.1 (12-01-2026). That sheet is vector, so these lines are accurate to the draft.
+  - The west line is slanted. It runs from about (-75, -36) at the NW corner, passing about 68 ft west of the building at the north wall and about 59 ft west at the south wall.
+  - The north line runs from (-75, -36) to about (147, -46).
+- **East and south corners** come from the 2010 cover sheet scan (+/- ~3 ft): NE about (147, -45), SE about (142, 277), SW about (-17, 281). Lear Lane runs along the east side.
+- The architect's sheet also shows two dashed lines parallel to the west property line, about 10 and 15 ft inside it. They are unlabeled and may be a drainage easement or setback. The 2010 plans show a drainage swale along the west line.
+- None of this is a survey. The architect/civil should confirm the boundaries and setbacks.
