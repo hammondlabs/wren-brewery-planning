@@ -25,6 +25,7 @@ items:
 
   # doors
   - {id: door_north_man, kind: door, x: 81.3, y: -0.5, w: 3, h: 1}
+  - {id: door_oh_north, kind: door, x: 27, y: -0.5, w: 10, h: 1, confidence: estimate, label: "Rollup 10 ft"}   # Bill Dec 11: position read from his pin on the E drawing
   - {id: door_east_man,  kind: door, x: 88.8, y: 22, w: 1, h: 3}
   - {id: door_south_man, kind: door, x: 18.5, y: 49.5, w: 3.3, h: 1}
   - {id: door_oh_south, kind: door, x: 4.5, y: 49.5, w: 12, h: 1, confidence: estimate, label: "OH (2010)"}
