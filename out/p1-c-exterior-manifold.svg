@@ -112,6 +112,8 @@
 <rect x="1350.4" y="496.0" width="24" height="8" fill="white" stroke="#333" stroke-width="2"/>
 <rect x="916" y="496.0" width="80" height="8" fill="white" stroke="#333" stroke-width="2"/>
 <text x="956.0" y="503.0" font-size="8" text-anchor="middle" fill="#333">Rollup 10 ft</text>
+<rect x="724" y="496.0" width="64" height="8" fill="white" stroke="#333" stroke-width="2"/>
+<text x="756.0" y="503.0" font-size="8" text-anchor="middle" fill="#333">Cold box rollup 8w x 10h</text>
 <rect x="1410.4" y="676" width="8" height="24" fill="white" stroke="#333" stroke-width="2"/>
 <rect x="848.0" y="896.0" width="26.4" height="8" fill="white" stroke="#333" stroke-width="2"/>
 <rect x="736.0" y="896.0" width="96" height="8" fill="white" stroke="#333" stroke-width="2"/>
@@ -365,6 +367,6 @@
 <text x="1980" y="452" font-size="10" fill="#333">(closest pad corner)</text>
 <text x="1980" y="466" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
 <text x="1980" y="480" font-size="10" fill="#333">setback): 2.8 ft (closest pad corner)</text>
-<text x="1980" y="504" font-size="9" fill="#888">rendered 2026-12-11 from f5182e4 - ROUGH PLANNING</text>
+<text x="1980" y="504" font-size="9" fill="#888">rendered 2026-12-11 from 39534c7 - ROUGH PLANNING</text>
 <text x="1980" y="517" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>
