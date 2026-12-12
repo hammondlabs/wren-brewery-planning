@@ -1,6 +1,6 @@
 name: p1-i-cip-between
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml, options/archive/p1-g-manifold-at-beam.yaml]
 title: "Phase 1 / I - Prior-brewery order: N manifold, CIP cart, S manifold, automation panel (both manifolds centered)"
 notes:
   - "Same pad as G/H (centered on the S manifold, on today's asphalt)."

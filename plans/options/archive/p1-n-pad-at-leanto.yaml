@@ -1,6 +1,6 @@
 name: p1-n-pad-at-leanto
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml, options/p1-m-leanto-6ft.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml, options/archive/p1-g-manifold-at-beam.yaml, options/archive/p1-i-cip-between.yaml, options/archive/p1-m-leanto-6ft.yaml]
 title: "Phase 1 / N - Option M with the cellar pad tight to the lean-to (existing piping lengths)"
 notes:
   - "Bill: the pad goes right up against the 6 ft lean-to, matching the prior brewery's arrangement, so the existing hard piping fits without extensions. Same order along the wall as M."

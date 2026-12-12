@@ -18,6 +18,13 @@ These are scans, so dimensions read from them are good to about 1 to 2 ft. **Any
 - A 6 ft high 8" CMU enclosure projects south from the south wall between about grid 3 and grid 4 (x 48-65).
 - Grain silo: 12'-0" dia, 12" thick pad footing outside the NE corner. The top of the silo is at +32'-2".
 
+## Field-verified by Bill (Dec 2026)
+- West wall, inside face: canning/depal/cartoner sub panel, 2 ft wide, with its north edge 10 ft from the NW inside corner. Building column ~8" wide x 12" deep, with its south edge 25 ft from the SW inside corner.
+- North wall: cold box rollup 8w x 10h at 3-11 ft from the NW corner; another 10 ft rollup at ~27-37 ft (approximate).
+- 4 ft concrete sidewalk around the building (it might be a slab extension; not confirmed).
+- Existing SES is ~8 ft wide (x 72-80).
+- Swamp cooler 4x6. Both chillers are drawn 2 ft further south than the SketchUp model.
+
 ## Rooms and doors (A-2.2.1, M-2.1.2, A-5.2.1)
 - Mill room at the north wall, x 54.5-67.5, about 13 x 9.5 ft.
 - Restroom at x 69-76, y 26.5-37.5. Office in the SE corner, x 76-90, y 26.5-50.

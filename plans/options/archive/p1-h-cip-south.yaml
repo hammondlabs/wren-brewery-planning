@@ -1,6 +1,6 @@
 name: p1-h-cip-south
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml, options/archive/p1-g-manifold-at-beam.yaml]
 title: "Phase 1 / H - G with the CIP skid moved south and both manifolds centered on the cellar pipes"
 notes:
   - "Same pad as G (centered on the S manifold, on today's asphalt)."

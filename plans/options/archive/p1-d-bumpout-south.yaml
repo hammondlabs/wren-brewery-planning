@@ -1,6 +1,6 @@
 name: p1-d-bumpout-south
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-b-bumpout.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-b-bumpout.yaml]
 title: "Phase 1 / D - Option B with the pad shifted south, clearing the CO2 tank"
 notes:
   - "Same shallow equipment-only bump-out as B, but the pad slides ~12 ft south (south edge in line with the building's south wall)."

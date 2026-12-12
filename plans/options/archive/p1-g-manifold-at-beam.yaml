@@ -1,6 +1,6 @@
 name: p1-g-manifold-at-beam
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml]
 title: "Phase 1 / G - S manifold centered behind the column, CIP skid moved north (recommended)"
 notes:
   - "Bill: the cellar is centered on the main (S) manifold. Here the manifold slides ~5 ft north to center on the building column (outside it, flush on the lean-to wall), and the pad slides ~1.9 ft north to match."

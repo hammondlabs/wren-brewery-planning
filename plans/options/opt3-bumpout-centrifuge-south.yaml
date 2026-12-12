@@ -1,6 +1,6 @@
 name: opt3-bumpout-centrifuge-south
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml, options/p1-m-leanto-6ft.yaml, options/p1-n-pad-at-leanto.yaml, options/p1-o-hopskid-north.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml, options/archive/p1-g-manifold-at-beam.yaml, options/archive/p1-i-cip-between.yaml, options/archive/p1-m-leanto-6ft.yaml, options/archive/p1-n-pad-at-leanto.yaml, options/archive/p1-o-hopskid-north.yaml]
 title: "Option 3 - Bump-out, centrifuge on south end"
 pros:
   - "Best copy of the original design."

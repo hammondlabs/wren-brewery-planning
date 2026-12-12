@@ -7,8 +7,10 @@ drawings, so every option is a small, reviewable text diff and git keeps the his
 data/catalog.yaml          equipment types: tank diameters, footprints, clearances
 plans/baseline.yaml        the building as it is today (shell from 2010 permit set + current tanks)
 docs/existing-conditions.md what was pulled from the 2010 drawings, and what to verify
+docs/phase1-decisions.md    Phase 1 decisions, equipment notes, code notes, open questions
 plans/options/*.yaml       each option = baseline + changes (add / move / remove)
 plans/options/_*.yaml      shared chunks included by several options (e.g. Phase 1 scope)
+plans/options/archive/      superseded Phase 1 working options (A-O); not rendered by default
 tools/render.py            renders everything into out/
 out/                       generated: <plan>.svg/.png drawing, .dxf (CAD/SketchUp import), .md schedule + diff + checks
 ```

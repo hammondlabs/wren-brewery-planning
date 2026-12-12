@@ -1,6 +1,6 @@
 name: p1-f-centered-south
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml]
 title: "Phase 1 / F - E with the cellar centered on the S manifold (pad shifted south)"
 notes:
   - "Bill: the cellar piping and tanks must be centered on the main (S) manifold. E's manifold stays put, so the pad slides ~3.3 ft south."

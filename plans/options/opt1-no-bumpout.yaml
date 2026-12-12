@@ -1,6 +1,6 @@
 name: opt1-no-bumpout
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-j-no-bumpout.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-j-no-bumpout.yaml]
 title: "Option 1 - No bump-out, move canning line out 2 ft"
 pros:
   - "Only option if we can't bump out."

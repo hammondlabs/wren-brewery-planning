@@ -1,6 +1,6 @@
 name: p1-o-hopskid-north
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml, options/p1-m-leanto-6ft.yaml, options/p1-n-pad-at-leanto.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml, options/archive/p1-g-manifold-at-beam.yaml, options/archive/p1-i-cip-between.yaml, options/archive/p1-m-leanto-6ft.yaml, options/archive/p1-n-pad-at-leanto.yaml]
 title: "Phase 1 / O - Option N with hop skid and centrifuge swapped; manifolds and pad shifted ~6.8 ft north"
 notes:
   - "Order along the wall, north to south: hop skid (turned), N manifold, CIP cart, S manifold, automation panel, centrifuge. Everything sits tight to the lean-to's 6 ft outer wall."

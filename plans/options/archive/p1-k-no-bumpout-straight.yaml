@@ -1,6 +1,6 @@
 name: p1-k-no-bumpout-straight
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-j-no-bumpout.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-j-no-bumpout.yaml]
 title: "Phase 1 / K - No bump-out, straight pipes: pad shifted north to the S manifold, N manifold on the CIP row"
 notes:
   - "Same S manifold as J (inside the west wall, just north of the column). The pad slides ~4.6 ft north so its center aisle lands on the S manifold and the beer lines run straight."

@@ -1,6 +1,6 @@
 name: p1-m-leanto-6ft
 extends: baseline
-include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml]
+include: [options/_phase1_common.yaml, options/archive/p1-e-bumpout-fit.yaml, options/archive/p1-g-manifold-at-beam.yaml, options/archive/p1-i-cip-between.yaml]
 title: "Phase 1 / M - 6 ft deep lean-to with the centrifuge at the north end, hop skid at the south end"
 notes:
   - "Same pad as G/H/I. The lean-to is now ~6 ft deep and runs ~3 ft further south (~36 ft long), leaving a ~2.5 ft pipe bridge to the pad."
