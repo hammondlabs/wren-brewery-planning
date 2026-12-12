@@ -221,14 +221,22 @@
 <text x="532.0" y="645.28" font-size="10" fill="#f9a825">CIP supply/return</text>
 <polyline points="404.0,566.64 632.0,566.64" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="524.0" y="566.64" font-size="10" fill="#2e7d32">Hop addition lines (around north edge)</text>
-<polyline points="904.0,380 508,380 508,560.64" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="712.0" y="380.0" font-size="10" fill="#00897b">New glycol S/R (route TBD)</text>
+<polyline points="904.0,423.2 904.0,476 910.4,482.4 910.4,496.8 648.0,496.8 648.0,568.8 632.0,568.8" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="910.0" y="449.6" font-size="10" fill="#00897b">New glycol S/R (along N wall, over cold box)</text>
+<polyline points="904.0,440.0 1127.2,440.0" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="1021.6" y="440.0" font-size="10" fill="#00897b"></text>
 <polyline points="632.0,566.64 676,566.64" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="660.0" y="566.64" font-size="10" fill="#2e7d32"></text>
 <polyline points="632.0,645.28 648.0,645.28 648.0,616.0 664.0,616.0" fill="none" stroke="#f9a825" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="646.0" y="645.28" font-size="10" fill="#f9a825"></text>
 <polyline points="632.0,744.0 664.0,744.0" fill="none" stroke="#8e24aa" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="654.0" y="744.0" font-size="10" fill="#8e24aa"></text>
+<polygon points="1124.0,426.4 1133.6,426.4 1124.0,436.0 1133.6,436.0" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="1136.6" y="434.2" font-size="9" fill="#333">Existing isolation valves</text>
+<polygon points="899.2,426.4 908.8,426.4 899.2,436.0 908.8,436.0" fill="white" stroke="#1f6fd1" stroke-width="1.5"/>
+<text x="911.8" y="434.2" font-size="9" fill="#1f6fd1">Isolation valves (S+R)</text>
+<polygon points="1075.2,435.2 1084.8,444.8 1084.8,435.2 1075.2,444.8" fill="white" stroke="#1f6fd1" stroke-width="1.5"/>
+<text x="1087.8" y="443.0" font-size="9" fill="#1f6fd1">Crossover valves</text>
 <rect x="1000.0" y="720.0" width="96" height="143.2" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1100.0" y="795.6" font-size="10" fill="#333">30 BBL 3-vessel brewhouse</text>
 <rect x="936.0" y="789.6" width="64" height="73.6" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -413,6 +421,6 @@
 <text x="1980" y="564" font-size="10" fill="#333">(closest pad corner)</text>
 <text x="1980" y="578" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
 <text x="1980" y="592" font-size="10" fill="#333">setback): 3.4 ft (closest pad corner)</text>
-<text x="1980" y="616" font-size="9" fill="#888">rendered 2026-12-12 from 0967720 - ROUGH PLANNING</text>
+<text x="1980" y="616" font-size="9" fill="#888">rendered 2026-12-12 from 1e8eb97 - ROUGH PLANNING</text>
 <text x="1980" y="629" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

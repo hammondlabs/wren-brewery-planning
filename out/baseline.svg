@@ -199,6 +199,8 @@
 <text x="292.79999999999995" y="780.0" font-size="10" fill="#999">Assumed easement/setback (unlabeled dashed lines, arch draft)</text>
 <polyline points="229.60000000000002,260 420.8,1300" fill="none" stroke="#999" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="331.20000000000005" y="780.0" font-size="10" fill="#999"></text>
+<polygon points="1124.0,426.4 1133.6,426.4 1124.0,436.0 1133.6,436.0" fill="white" stroke="#333" stroke-width="1.5"/>
+<text x="1136.6" y="434.2" font-size="9" fill="#333">Existing isolation valves</text>
 <rect x="1000.0" y="720.0" width="96" height="143.2" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1100.0" y="795.6" font-size="10" fill="#333">30 BBL 3-vessel brewhouse</text>
 <rect x="936.0" y="789.6" width="64" height="73.6" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -326,6 +328,6 @@
 <text x="1980" y="464" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
 <text x="1980" y="480" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.6 ft (&lt;</text>
 <text x="1980" y="494" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="518" font-size="9" fill="#888">rendered 2026-12-12 from 0967720 - ROUGH PLANNING</text>
+<text x="1980" y="518" font-size="9" fill="#888">rendered 2026-12-12 from 1e8eb97 - ROUGH PLANNING</text>
 <text x="1980" y="531" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>
