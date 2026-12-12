@@ -191,6 +191,86 @@ def esc(s):
     return html.escape(str(s))
 
 
+# ---------------------------------------------------------------- label placement
+def text_w(t, size, bold=False):
+    return len(t) * size * (0.60 if bold else 0.54)
+
+
+def text_box(x, y, t, size, anchor, bold=False):
+    w = text_w(t, size, bold)
+    x0 = x if anchor == "start" else x - w / 2 if anchor == "middle" else x - w
+    return (x0 - 1, y - size * 0.82, x0 + w + 1, y + size * 0.22)
+
+
+def ov(a, b):
+    w = min(a[2], b[2]) - max(a[0], b[0]); h = min(a[3], b[3]) - max(a[1], b[1])
+    return w * h if w > 0 and h > 0 else 0.0
+
+
+class Labels:
+    """Collects labels with candidate spots, then places them greedily so they don't collide."""
+    def __init__(self, view):
+        self.items, self.view, self.obst = [], view, []
+
+    def add(self, text, size, color, cands, prio, anchor_box=None, bold=False, fixed=False, extra="", lines=None):
+        if text:
+            self.items.append(dict(text=text, size=size, color=color, cands=cands, prio=prio, abox=anchor_box,
+                                   bold=bold, fixed=fixed, extra=extra, lines=lines))
+
+    def place(self):
+        out, placed = [], []
+        vx0, vy0, vx1, vy1 = self.view
+        for L in sorted(self.items, key=lambda l: l["prio"]):
+            best = None
+            sizes = [L["size"]] if L["fixed"] else [L["size"], max(7, L["size"] - 2)]
+            for si, size in enumerate(sizes):
+                cands = list(L["cands"])
+                if not L["fixed"] and L["abox"]:
+                    cands += leader_cands(L["abox"], L["text"], size, L["bold"])
+                for ci, (x, y, anchor, leader) in enumerate(cands):
+                    bb = text_box(x, y, L["text"], size, anchor, L["bold"])
+                    if L["lines"]:  # multi-line block (tanks): grow box downward
+                        bb = (bb[0], bb[1], bb[2], bb[3] + 12 * (len(L["lines"]) - 1))
+                    lab = sum(ov(bb, q) for q in placed)
+                    shp = sum(ov(bb, q) for q in self.obst if q is not L["abox"])
+                    outv = 0 if (bb[0] >= vx0 and bb[2] <= vx1 and bb[1] >= vy0 and bb[3] <= vy1) else 1e6
+                    score = lab * 20 + shp * 0.15 + outv + ci * 3 + si * 60 + (40 if leader else 0)
+                    if best is None or score < best[0]:
+                        best = (score, x, y, anchor, leader, bb, size)
+                    if L["fixed"]:
+                        break
+                if best and best[0] < 60 * (si + 1):
+                    break
+            _, x, y, anchor, leader, bb, size = best
+            placed.append(bb)
+            if leader and L["abox"]:
+                ab = L["abox"]
+                lx = min(max((bb[0] + bb[2]) / 2, ab[0]), ab[2]); ly = min(max((bb[1] + bb[3]) / 2, ab[1]), ab[3])
+                tx = min(max(lx, bb[0]), bb[2]); ty = min(max(ly, bb[1]), bb[3])
+                out.append(f'<line x1="{lx:.1f}" y1="{ly:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{L["color"]}" stroke-width="0.7" opacity="0.7"/>')
+            texts = L["lines"] or [(L["text"], size, L["bold"])]
+            for k, (t, sz, bold) in enumerate(texts):
+                yy = y + 12 * k
+                fw = ' font-weight="bold"' if bold else ""
+                common = f'x="{x:.1f}" y="{yy:.1f}" font-size="{sz}" text-anchor="{anchor}"{fw}'
+                halo_extra = L["extra"].replace(' opacity="0.6"', '')
+                out.append(f'<text {common}{halo_extra} fill="white" stroke="white" stroke-width="3" stroke-linejoin="round" opacity="0.85">{esc(t)}</text>')
+                out.append(f'<text {common}{L["extra"]} fill="{L["color"]}">{esc(t)}</text>')
+        return out
+
+
+def leader_cands(ab, text, size, bold):
+    cx, cy = (ab[0] + ab[2]) / 2, (ab[1] + ab[3]) / 2
+    out = []
+    for r in (18, 34, 55, 80):
+        for dx, dy, anc in ((1, 0, "start"), (-1, 0, "end"), (0, -1, "middle"), (0, 1, "middle"),
+                            (1, -1, "start"), (1, 1, "start"), (-1, -1, "end"), (-1, 1, "end")):
+            x = (ab[2] + r) if dx > 0 else (ab[0] - r) if dx < 0 else cx
+            y = (ab[1] - r * 0.6) if dy < 0 else (ab[3] + r * 0.6 + size) if dy > 0 else cy + size * 0.35
+            out.append((x, y, anc, True))
+    return out
+
+
 def render_svg(plan, items, warnings, stamp):
     xs0, ys0, xs1, ys1 = zip(*[bbox(i) for i in items if i.get("extent", True)])
     minx, miny, maxx, maxy = min(xs0) - 3, min(ys0) - 3, max(xs1) + 22, max(ys1) + 3  # +22: room for side labels
@@ -203,6 +283,10 @@ def render_svg(plan, items, warnings, stamp):
     X = lambda x: MARGIN + (x - minx) * PX
     Y = lambda y: MARGIN + 40 + (y - miny) * PX
     s = []
+    LB = Labels((X(minx), Y(miny), X(maxx), Y(maxy)))
+    for it in items:  # shapes that labels should avoid covering
+        if it['kind'] in ('box', 'tank'):
+            b = bbox(it); LB.obst.append((X(b[0]), Y(b[1]), X(b[2]), Y(b[3])))
     a = s.append
     a(f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" '
       f'viewBox="0 0 {W:.0f} {H:.0f}" font-family="Helvetica, Arial, sans-serif">')
@@ -231,19 +315,26 @@ def render_svg(plan, items, warnings, stamp):
             fill = "#f3f7fd" if it["status"] == "new" else "none"
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
               f'fill="{fill}" stroke="{c}" stroke-width="4"{dash}{op}/>')
-            a(f'<text x="{X(it["x"])+6}" y="{Y(it["y"])+14}" font-size="11" fill="{c}">{esc(it.get("label", it["id"]))}</text>')
+            x0, y0, x1, y1 = X(it["x"]), Y(it["y"]), X(it["x"] + it["w"]), Y(it["y"] + it["h"])
+            LB.add(it.get("label", it["id"]), 11, c, [(x0 + 6, y0 + 14, "start", False), (x0 + 6, y0 - 4, "start", False),
+                   (x0 + 6, y1 + 13, "start", False), (x1 - 6, y0 + 14, "end", False)], 2)
         elif k == "pad":
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
               f'fill="url(#hatch)" stroke="{c}" stroke-width="1.5"{dash}/>')
-            a(f'<text x="{X(it["x"])+4}" y="{Y(it["y"]+it["h"])+13}" font-size="11" fill="{c}">{esc(it["label"])}</text>')
+            x0, y0, x1, y1 = X(it["x"]), Y(it["y"]), X(it["x"] + it["w"]), Y(it["y"] + it["h"])
+            LB.add(it["label"], 11, c, [(x0 + 4, y1 + 13, "start", False), (x0 + 4, y0 - 4, "start", False),
+                   (x0 + 4, y1 - 5, "start", False)], 3)
         elif k == "area":
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
               f'fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>')
-            a(f'<text x="{X(it["x"])+4}" y="{Y(it["y"])+12}" font-size="10" fill="#777">{esc(it.get("label", it["id"]))}</text>')
+            x0, y0, x1, y1 = X(it["x"]), Y(it["y"]), X(it["x"] + it["w"]), Y(it["y"] + it["h"])
+            LB.add(it.get("label", it["id"]), 9, "#777", [(x0 + 3, y0 + 11, "start", False), (x1 - 3, y0 + 11, "end", False),
+                   (x0 + 3, y1 - 4, "start", False), (x1 - 3, y1 - 4, "end", False), ((x0 + x1) / 2, (y0 + y1) / 2, "middle", False)], 6,
+                   extra=' font-style="italic"')
         elif k == "door":
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{max(it["w"],0.6)*PX}" height="{max(it["h"],0.6)*PX}" fill="white" stroke="{c}" stroke-width="2"/>')
             if it.get("label"):
-                a(f'<text x="{X(it["x"]+it["w"]/2)}" y="{Y(it["y"]+it["h"]/2)+3}" font-size="8" text-anchor="middle" fill="{c}">{esc(it["label"])}</text>')
+                LB.add(it["label"], 8, c, [(X(it["x"] + it["w"] / 2), Y(it["y"] + it["h"] / 2) + 3, "middle", False)], 0, fixed=True)
         elif k == "opening":
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="white" stroke="none"/>')
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="none" stroke="{c}" stroke-dasharray="2 3"/>')
@@ -251,7 +342,8 @@ def render_svg(plan, items, warnings, stamp):
             pts = " ".join(f"{X(x)},{Y(y)}" for x, y in it["points"])
             a(f'<polygon points="{pts}" fill="{it.get('fill', '#b0b0b0')}" fill-opacity="0.25" stroke="#8a8a8a" stroke-width="1"/>')
             lx, ly = it.get("label_at", it["points"][0])
-            a(f'<text x="{X(lx)}" y="{Y(ly)}" font-size="10" fill="#666">{esc(it.get("label", it["id"]))}</text>')
+            LB.add(it.get("label", it["id"]), 9, "#666", [(X(lx), Y(ly), "start", False), (X(lx), Y(ly) + 14, "start", False),
+                   (X(lx), Y(ly) - 14, "start", False)], 5, extra=' font-style="italic"')
         elif k == "valve":  # bowtie at x,y; dir h (flow E-W) or v (flow N-S)
             cx, cy, r = X(it["x"]), Y(it["y"]), 0.6 * PX
             if it.get("dir", "h") == "h":
@@ -260,14 +352,23 @@ def render_svg(plan, items, warnings, stamp):
                 pts = f"{cx-r},{cy-r} {cx+r},{cy-r} {cx-r},{cy+r} {cx+r},{cy+r}"
             a(f'<polygon points="{pts}" fill="white" stroke="{c}" stroke-width="1.5"/>')
             if it.get("label"):
-                a(f'<text x="{cx+r+3}" y="{cy+3}" font-size="9" fill="{c}">{esc(it["label"])}</text>')
+                LB.add(it["label"], 9, c, [(cx + r + 3, cy + 3, "start", False), (cx - r - 3, cy + 3, "end", False),
+                       (cx, cy - r - 3, "middle", False), (cx, cy + r + 10, "middle", False)], 2, anchor_box=(cx - r, cy - r, cx + r, cy + r))
         elif k == "line":
             col = LINE_COLOR.get(it.get("style"), c)
             pts = " ".join(f"{X(x)},{Y(y)}" for x, y in it["points"])
             a(f'<polyline points="{pts}" fill="none" stroke="{col}" stroke-width="3" stroke-dasharray="10 4"/>')
-            (x0, y0), (x1, y1) = it["points"][:2]
-            x, y = (x0 + x1) / 2, (y0 + y1) / 2
-            a(f'<text x="{X(x)+6}" y="{Y(y)}" font-size="10" fill="{col}">{esc(it.get("label",""))}</text>')
+            cands = []
+            segs = list(zip(it["points"][:-1], it["points"][1:]))
+            segs.sort(key=lambda sg: -math.dist(*sg))
+            for (x0, y0), (x1, y1) in segs:
+                for f in (0.5, 0.3, 0.7):
+                    mx, my = X(x0 + (x1 - x0) * f), Y(y0 + (y1 - y0) * f)
+                    if abs(x1 - x0) >= abs(y1 - y0):   # horizontal-ish: above / below
+                        cands += [(mx, my - 5, "middle", False), (mx, my + 13, "middle", False)]
+                    else:                               # vertical-ish: right / left
+                        cands += [(mx + 6, my + 3, "start", False), (mx - 6, my + 3, "end", False)]
+            LB.add(it.get("label", ""), 9, col, cands, 4)
         elif k == "box":
             cl = it.get("clearance", 0)
             if cl and it["status"] != "remove":
@@ -276,18 +377,26 @@ def render_svg(plan, items, warnings, stamp):
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" '
               f'fill="{c}" fill-opacity="0.12" stroke="{c}" stroke-width="2"{dash}{op}/>')
             lbl = it.get("label", it["id"]) + (" ?" if unsure else "")
-            if len(lbl) * 5.0 < it["w"] * PX:
-                a(f'<text x="{X(it["x"]+it["w"]/2)}" y="{Y(it["y"]+it["h"]/2)+4}" font-size="10" text-anchor="middle" fill="{c}"{op}>{esc(lbl)}</text>')
-            else:  # too small: label to the right of the box
-                a(f'<text x="{X(it["x"]+it["w"])+4}" y="{Y(it["y"]+it["h"]/2)+4}" font-size="10" fill="{c}"{op}>{esc(lbl)}</text>')
+            x0, y0, x1, y1 = X(it["x"]), Y(it["y"]), X(it["x"] + it["w"]), Y(it["y"] + it["h"])
+            cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+            cands = []
+            if text_w(lbl, 10) + 4 < x1 - x0 and y1 - y0 > 12:
+                cands.append((cx, cy + 4, "middle", False))
+            cands += [(x1 + 4, cy + 4, "start", False), (x0 - 4, cy + 4, "end", False),
+                      (cx, y0 - 4, "middle", False), (cx, y1 + 12, "middle", False),
+                      (x1 + 4, y0 + 8, "start", False), (x1 + 4, y1 - 2, "start", False),
+                      (x0 - 4, y0 + 8, "end", False), (x0 - 4, y1 - 2, "end", False)]
+            LB.add(lbl, 10, c, cands, 1 if it["status"] != "existing" else 1.5, anchor_box=(x0, y0, x1, y1),
+                   extra=' opacity="0.6"' if it["status"] == "remove" else "")
             if it["status"] == "remove":
                 a(f'<line x1="{X(it["x"])}" y1="{Y(it["y"])}" x2="{X(it["x"]+it["w"])}" y2="{Y(it["y"]+it["h"])}" stroke="{c}" stroke-width="2"/>')
         elif k == "tank":
             a(f'<circle cx="{X(it["cx"])}" cy="{Y(it["cy"])}" r="{it["d"]/2*PX}" fill="{c}" fill-opacity="0.07" '
               f'stroke="{c}" stroke-width="2"{dash}{op}/>')
-            a(f'<text x="{X(it["cx"])}" y="{Y(it["cy"])}" font-size="12" font-weight="bold" text-anchor="middle" fill="{c}">{esc(it["id"])}</text>')
-            a(f'<text x="{X(it["cx"])}" y="{Y(it["cy"])+12}" font-size="9" text-anchor="middle" fill="{c}">{esc(it["size"])}</text>')
+            LB.add(it["id"], 12, c, [(X(it["cx"]), Y(it["cy"]), "middle", False)], 0, bold=True, fixed=True,
+                   lines=[(it["id"], 12, True), (it["size"], 9, False)])
 
+    s.extend(LB.place())
     a('</g>')
     # scale bar
     sx, sy = MARGIN, H - 22
