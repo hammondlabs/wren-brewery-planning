@@ -95,7 +95,7 @@
 <line x1="60" y1="1780" x2="1940" y2="1780" stroke="#eee"/>
 <text x="62" y="1778" font-size="9" fill="#aaa">160'</text>
 <clipPath id="plan"><rect x="60" y="100" width="1880" height="1680"/></clipPath><g clip-path="url(#plan)">
-<polygon points="467.2,296.8 1422.4,251.2 1741.6,236.0 1741.6,901.6 1901.6,901.6 1902.4,1312.0 1888.0,1325.6 1586.4,1325.6 1546.4,1365.6 1546.4,1469.6 1258.4,1469.6 1258.4,1721.6 1066.4,1721.6 1066.4,1444 1048.0,1384.0 1000.0,1342.4 940,1326.4 544.0,1327.2 543.2,903.2 316.0,896.8 315.2,500 467.2,500 467.2,296.8" fill="#b0b0b0" fill-opacity="0.25" stroke="#8a8a8a" stroke-width="1"/>
+<polygon points="467.2,339.2 1422.4,293.6 1741.6,278.4 1741.6,901.6 1901.6,901.6 1902.4,1312.0 1888.0,1325.6 1586.4,1325.6 1546.4,1365.6 1546.4,1469.6 1258.4,1469.6 1258.4,1721.6 1066.4,1721.6 1066.4,1444 1048.0,1384.0 1000.0,1342.4 940,1326.4 544.0,1327.2 543.2,903.2 316.0,896.8 315.2,500 467.2,500 467.2,339.2" fill="#b0b0b0" fill-opacity="0.25" stroke="#8a8a8a" stroke-width="1"/>
 <text x="324" y="484" font-size="10" fill="#666">Asphalt (2010 grading plan)</text>
 <rect x="1244.8" y="800.8" width="56" height="89.6" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1248.8" y="812.8" font-size="10" fill="#777">Lab (open)</text>
@@ -103,8 +103,8 @@
 <text x="1240" y="520" font-size="10" fill="#777">Conference area</text>
 <rect x="1164" y="439.2" width="78.4" height="35.2" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1168" y="451.2" font-size="10" fill="#777">Old chiller pad (empty)</text>
-<rect x="1060" y="244" width="228.0" height="64" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="1064" y="256" font-size="10" fill="#777">25,000 gal settling tank (buried, 2010)</text>
+<rect x="1060" y="286.4" width="228.0" height="64" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1064" y="298.4" font-size="10" fill="#777">25,000 gal settling tank (buried, 2010)</text>
 <rect x="668" y="468" width="32" height="464" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="672" y="480" font-size="10" fill="#777">4 ft sidewalk</text>
 <rect x="700" y="900" width="714.4" height="32" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
@@ -133,8 +133,8 @@
 <text x="1306.8" y="814.8" font-size="11" fill="#333">Bath</text>
 <rect x="1357.6" y="718.4" width="50.4" height="172.0" fill="none" stroke="#333" stroke-width="4"/>
 <text x="1363.6" y="732.4" font-size="11" fill="#333">Office (open)</text>
-<rect x="715.2" y="276.8" width="168.8" height="219.2" fill="none" stroke="#333" stroke-width="4" stroke-dasharray="6 4"/>
-<text x="721.2" y="290.8" font-size="11" fill="#333">Cold box</text>
+<rect x="715.2" y="319.2" width="168.8" height="176.8" fill="none" stroke="#333" stroke-width="4" stroke-dasharray="6 4"/>
+<text x="721.2" y="333.2" font-size="11" fill="#333">Cold box</text>
 <rect x="664.0" y="504.0" width="36.0" height="290.4" fill="#f3f7fd" stroke="#1f6fd1" stroke-width="4"/>
 <text x="670.0" y="518.0" font-size="11" fill="#1f6fd1">Lean-to ~4.5 x 36</text>
 <rect x="380.0" y="519.28" width="252.0" height="366.64" fill="url(#hatch)" stroke="#1f6fd1" stroke-width="1.5"/>
@@ -260,8 +260,8 @@
 <text x="1138.4" y="480.0" font-size="10" fill="#333">Swamp cooler</text>
 <rect x="1009.6" y="467.2" width="62.4" height="32.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1076.0" y="487.6" font-size="10" fill="#333">Air compressor encl.</text>
-<rect x="888.0" y="276.8" width="64" height="64" fill="#e07b00" fill-opacity="0.12" stroke="#e07b00" stroke-width="2"/>
-<text x="956.0" y="312.8" font-size="10" fill="#e07b00">RO tank relocated (behind new chiller)</text>
+<rect x="888.0" y="319.2" width="64" height="64" fill="#e07b00" fill-opacity="0.12" stroke="#e07b00" stroke-width="2"/>
+<text x="956.0" y="355.2" font-size="10" fill="#e07b00">RO tank relocated (behind new chiller)</text>
 <rect x="1236" y="483.2" width="104" height="16.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1344" y="495.6" font-size="10" fill="#333">Ext. elec panels / SES</text>
 <rect x="1242.4" y="348.8" width="56.8" height="50.4" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -404,14 +404,16 @@
 <text x="1980" y="438" font-size="10" fill="#333">4.0 ft wanted)</text>
 <text x="1980" y="452" font-size="10" fill="#333">• TIGHT: chiller to chiller_new clear gap 4.0 ft (&lt;</text>
 <text x="1980" y="466" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="480" font-size="10" fill="#333">• TIGHT: co2_vap to cip_cart clear gap 2.0 ft (&lt; 3.0</text>
+<text x="1980" y="480" font-size="10" fill="#333">• TIGHT: ro to chiller_new clear gap 1.3 ft (&lt; 4.0</text>
 <text x="1980" y="494" font-size="10" fill="#333">ft wanted)</text>
-<text x="1980" y="508" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 19.4 ft</text>
-<text x="1980" y="522" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="536" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 9.1 ft</text>
+<text x="1980" y="508" font-size="10" fill="#333">• TIGHT: co2_vap to cip_cart clear gap 2.0 ft (&lt; 3.0</text>
+<text x="1980" y="522" font-size="10" fill="#333">ft wanted)</text>
+<text x="1980" y="536" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 19.4 ft</text>
 <text x="1980" y="550" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="564" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
-<text x="1980" y="578" font-size="10" fill="#333">setback): 4.3 ft (closest pad corner)</text>
-<text x="1980" y="602" font-size="9" fill="#888">rendered 2026-12-12 from 28a3932 - ROUGH PLANNING</text>
-<text x="1980" y="615" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
+<text x="1980" y="564" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 9.1 ft</text>
+<text x="1980" y="578" font-size="10" fill="#333">(closest pad corner)</text>
+<text x="1980" y="592" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
+<text x="1980" y="606" font-size="10" fill="#333">setback): 4.3 ft (closest pad corner)</text>
+<text x="1980" y="630" font-size="9" fill="#888">rendered 2026-12-12 from 0967720 - ROUGH PLANNING</text>
+<text x="1980" y="643" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

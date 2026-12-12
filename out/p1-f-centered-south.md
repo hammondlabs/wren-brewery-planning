@@ -9,7 +9,7 @@ Plan: `p1-f-centered-south` (extends `baseline`)
 - Equipment in the lean-to is unchanged from E (hop skid, N manifold, CIP skid, S manifold south of the column).
 
 ## Changes vs baseline
-- MOVE ro: (23.7, -18.5) -> (23.5, -27.9)
+- MOVE ro: (23.7, -18.5) -> (23.5, -22.6)
 - ADD cellar_pad (Cellar pad 31'-6" x 45'-10" (architect designs))
 - ADD OFV1 (120 BBL)
 - ADD OFV2 (120 BBL)
@@ -72,7 +72,7 @@ Plan: `p1-f-centered-south` (extends `baseline`)
 | chiller |  | 16.5x6.5 ft | (46.3, -16.1) | existing | confirmed | TBD | TBD | TBD | Glycol chiller (current) |
 | swamp_cooler |  | 4x6 ft | (50.3, -6) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
 | air_comp |  | 7.8x4.1 ft | (38.7, -4.1) | existing | confirmed | TBD | TBD | TBD | Air compressor encl. |
-| ro |  | 8x8 ft | (23.5, -27.9) | move | confirmed | TBD | TBD | TBD | RO tank relocated (behind new chiller) |
+| ro |  | 8x8 ft | (23.5, -22.6) | move | confirmed | TBD | TBD | TBD | RO tank relocated (behind new chiller) |
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
@@ -100,6 +100,7 @@ Plan: `p1-f-centered-south` (extends `baseline`)
 ## Auto checks
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
+- TIGHT: ro to chiller_new clear gap 1.3 ft (< 4.0 ft wanted)
 - SETBACK: cellar_pad to property line: 18.5 ft (closest pad corner)
 - SETBACK: cellar_pad to outer dashed line: 8.1 ft (closest pad corner)
 - SETBACK: cellar_pad to inner dashed line (assumed setback): 3.4 ft (closest pad corner)
