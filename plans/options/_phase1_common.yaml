@@ -32,7 +32,7 @@ items:
   # Footprint 45" x 215" x 102" H per G&D 2019 general catalog (GD-50H-2C). South edge in line with the current chiller (Bill).
   - {id: chiller_new, kind: box, type: chiller, x: 24.4, y: -15.35, w: 17.92, h: 3.75, status: new, confidence: confirmed,
      label: "New chiller GD-50H 17.9x3.75", volts: 230, phase: 3, amps: "MCA 214.8 / MOC 299.6"}
-  - {id: ro, status: move, x: 15, y: -31.6, label: "RO tank relocated (NW of new chiller)"}
+  - {id: ro, status: move, x: 23.5, y: -27.9, label: "RO tank relocated (corner of cold box + asphalt edge)"}
   - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}
   - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (route TBD)",
      points: [[25.5, -15], [-15, -15], [-15, -7.84]]}

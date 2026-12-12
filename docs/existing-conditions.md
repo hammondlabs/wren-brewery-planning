@@ -60,3 +60,10 @@ These are scans, so dimensions read from them are good to about 1 to 2 ft. **Any
 - **East and south corners** come from the 2010 cover sheet scan (+/- ~3 ft): NE about (147, -45), SE about (142, 277), SW about (-17, 281). Lear Lane runs along the east side.
 - The architect's sheet also shows two dashed lines parallel to the west property line, about 10 and 15 ft inside it. They are unlabeled and may be a drainage easement or setback. The 2010 plans show a drainage swale along the west line.
 - None of this is a survey. The architect/civil should confirm the boundaries and setbacks.
+
+## Paving (asphalt) outline
+- Source: the 2010 J&K Engineering grading sheet (civil set page 6). Bill says it is still accurate (Dec 2026).
+- The sheet labels points by station and offset from a N-S site layout baseline. Plan coordinates are X = 145.2 - OS(R) and Y = STA - 43.3. These come from the building corners (STA 0+43.3 / 0+93.6, OS 145.2R / 54.85R).
+- The outline is drawn as the `asphalt` surface in `plans/baseline.yaml`, with curb returns approximated.
+- A separate 2010 concrete mechanical pad sits at X 0-23, Y -12.7-0. The cold box is on top of it now.
+- The east paving edge reaches X ~150, a few feet past the approximate east property line taken from the cover sheet. That line is +/- 3 ft.

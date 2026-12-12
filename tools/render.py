@@ -74,7 +74,8 @@ def resolve(item, offset=(0, 0)):
         it["x"] += ox; it["y"] += oy
         it.setdefault("confidence", "confirmed")
         return [it]
-    if kind == "line":
+    if kind in ("line", "surface"):
+        it.setdefault("confidence", "confirmed")
         it["points"] = [[x + ox, y + oy] for x, y in it["points"]]
         return [it]
     if kind == "group":
@@ -215,7 +216,7 @@ def render_svg(plan, items, warnings, stamp):
         a(f'<text x="{X(minx)+2}" y="{Y(gy)-2}" font-size="9" fill="#aaa">{gy}\'</text>')
 
     a(f'<clipPath id="plan"><rect x="{X(minx)}" y="{Y(miny)}" width="{(maxx-minx)*PX}" height="{(maxy-miny)*PX}"/></clipPath><g clip-path="url(#plan)">')
-    order = {"area": 0, "wall": 1, "pad": 2, "opening": 3, "door": 3, "line": 4, "box": 5, "tank": 6}
+    order = {"surface": -1, "area": 0, "wall": 1, "pad": 2, "opening": 3, "door": 3, "line": 4, "box": 5, "tank": 6}
     for it in sorted(items, key=lambda i: order[i["kind"]]):
         c = STATUS_COLOR[it["status"]]
         unsure = it.get("confidence", "confirmed") != "confirmed"
@@ -242,6 +243,11 @@ def render_svg(plan, items, warnings, stamp):
         elif k == "opening":
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="white" stroke="none"/>')
             a(f'<rect x="{X(it["x"])}" y="{Y(it["y"])}" width="{it["w"]*PX}" height="{it["h"]*PX}" fill="none" stroke="{c}" stroke-dasharray="2 3"/>')
+        elif k == "surface":  # filled site polygon (paving, slab)
+            pts = " ".join(f"{X(x)},{Y(y)}" for x, y in it["points"])
+            a(f'<polygon points="{pts}" fill="{it.get('fill', '#b0b0b0')}" fill-opacity="0.25" stroke="#8a8a8a" stroke-width="1"/>')
+            lx, ly = it.get("label_at", it["points"][0])
+            a(f'<text x="{X(lx)}" y="{Y(ly)}" font-size="10" fill="#666">{esc(it.get("label", it["id"]))}</text>')
         elif k == "line":
             col = LINE_COLOR.get(it.get("style"), c)
             pts = " ".join(f"{X(x)},{Y(y)}" for x, y in it["points"])
@@ -333,8 +339,8 @@ def render_dxf(items, path):
             x, y, w, h = it["x"], -it["y"], it["w"], it["h"]
             msp.add_lwpolyline([(x, y), (x + w, y), (x + w, y - h), (x, y - h)], close=True, dxfattribs={"layer": layer})
             msp.add_text(it.get("label", it["id"]), height=0.8, dxfattribs={"layer": layer}).set_placement((x + 0.5, y - 1.2))
-        elif k == "line":
-            msp.add_lwpolyline([(x, -y) for x, y in it["points"]], dxfattribs={"layer": layer})
+        elif k in ("line", "surface"):
+            msp.add_lwpolyline([(x, -y) for x, y in it["points"]], close=(k == "surface"), dxfattribs={"layer": layer})
     doc.saveas(path)
     return True
 
@@ -348,7 +354,7 @@ def schedule(plan, items, base_items, warnings):
         b = {i["id"]: i for i in base_items}
         md += ["## Changes vs baseline"]
         for i in items:
-            if i["kind"] in ("line",):
+            if i["kind"] in ("line", "surface"):
                 continue
             o = b.get(i["id"])
             if o is None:
