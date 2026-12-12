@@ -90,8 +90,13 @@ items:
 
   # liquid CO2 bulk tank on skid + ambient vaporizer, outside the west wall at the SW corner (Bill's photos, Dec 2026).
   # Sizes estimated from photos (kegs for scale): tank ~4.5 ft dia on a ~5x5 skid, vaporizer ~5 ft along the wall x 1.5 ft.
-  - {id: co2_tank, kind: box, x: -5.5, y: 43.5, w: 5, h: 5, confidence: estimate, clearance: 3, cluster: co2, label: "Liquid CO2 tank (skid)"}
-  - {id: co2_vap, kind: box, x: -4.3, y: 38.5, w: 4, h: 4, clearance: 3, cluster: co2, label: "CO2 vaporizer"}   # Bill Dec 11: ~4 ft square, like the tank
+  - {id: co2_tank, kind: box, x: -5.5, y: 43.5, w: 5.5, h: 5.5, clearance: 3, cluster: co2, label: "Liquid CO2 tank (skid 5.5x5.5)"}   # Bill Dec 11: skid runs 18 in past the 4 ft sidewalk
+  - {id: co2_vap, kind: box, x: -4, y: 38.5, w: 4, h: 4, clearance: 3, cluster: co2, label: "CO2 vaporizer 4x4"}
+  # 4 ft concrete sidewalk around the building (Bill Dec 11; may be a pad extension, not confirmed)
+  - {id: walk_w, kind: area, x: -4, y: -4, w: 4, h: 58, label: "4 ft sidewalk"}
+  - {id: walk_s, kind: area, x: 0, y: 50, w: 89.3, h: 4, label: ""}
+  - {id: walk_e, kind: area, x: 89.3, y: -4, w: 4, h: 58, label: ""}
+  - {id: walk_n, kind: area, x: 0, y: -4, w: 89.3, h: 4, label: ""}
 
   # ================= site =================
   - {id: patio, kind: area, x: 89.5, y: 2, w: 40, h: 48, label: "Patio (tables, shade sail, fence)"}
