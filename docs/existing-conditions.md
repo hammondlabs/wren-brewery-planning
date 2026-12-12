@@ -64,6 +64,7 @@ These are scans, so dimensions read from them are good to about 1 to 2 ft. **Any
 ## Paving (asphalt) outline
 - Source: the 2010 J&K Engineering grading sheet (civil set page 6). Bill says it is still accurate (Dec 2026).
 - The sheet labels points by station and offset from a N-S site layout baseline. Plan coordinates are X = 145.2 - OS(R) and Y = STA - 43.3. These come from the building corners (STA 0+43.3 / 0+93.6, OS 145.2R / 54.85R).
+- Per Bill (Dec 2026), the north edge is pulled 5.3 ft south of the sheet so it meets the cold box NE corner, and the settling tank moves with it.
 - The outline is drawn as the `asphalt` surface in `plans/baseline.yaml`, with curb returns approximated.
 - A separate 2010 concrete mechanical pad sits at X 0-23, Y -12.7-0. The cold box is on top of it now.
 - The east paving edge reaches X ~150, a few feet past the approximate east property line taken from the cover sheet. That line is +/- 3 ft.
