@@ -100,11 +100,9 @@ Plan: `p1-h-cip-south` (extends `baseline`)
 | manifold1 | manifold | 2x8 ft | (-4.5, 21.33) | new | confirmed | TBD | TBD | TBD | S manifold 8x2 |
 
 ## Auto checks
-- TIGHT: panels_inside to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - TIGHT: ro to chiller_new clear gap 1.3 ft (< 4.0 ft wanted)
-- TIGHT: ext_panels to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: co2_vap to cip_cart clear gap 2.0 ft (< 3.0 ft wanted)
 - SETBACK: cellar_pad to property line: 19.4 ft (closest pad corner)
 - SETBACK: cellar_pad to outer dashed line: 9.1 ft (closest pad corner)

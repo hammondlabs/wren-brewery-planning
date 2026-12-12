@@ -97,11 +97,9 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 
 ## Auto checks
 - OVERLAP: subpanel_w and manifold1 overlap by 0.5 ft
-- TIGHT: panels_inside to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - TIGHT: ro to chiller_new clear gap 1.3 ft (< 4.0 ft wanted)
-- TIGHT: ext_panels to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: co2_vap to OBT1 clear gap 2.4 ft (< 3.0 ft wanted)
 - TIGHT: cellar_pad to co2_vap clear gap 0.5 ft (< 3.0 ft wanted)
 - SETBACK: cellar_pad to property line: 29.6 ft (closest pad corner)

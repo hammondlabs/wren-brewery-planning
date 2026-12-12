@@ -95,11 +95,9 @@ Plan: `p1-c-exterior-manifold` (extends `baseline`)
 | hop_skid |  | 3.5x4.5 ft | (-4, 1) | new | assumed | TBD | TBD | TBD | Dry hop skid |
 
 ## Auto checks
-- TIGHT: panels_inside to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - TIGHT: ro to chiller_new clear gap 1.3 ft (< 4.0 ft wanted)
-- TIGHT: ext_panels to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - SETBACK: cellar_pad to property line: 17.8 ft (closest pad corner)
 - SETBACK: cellar_pad to outer dashed line: 7.5 ft (closest pad corner)
 - SETBACK: cellar_pad to inner dashed line (assumed setback): 2.8 ft (closest pad corner)

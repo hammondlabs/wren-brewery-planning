@@ -283,7 +283,6 @@
 <rect x="863.2" y="361.2" width="207.36" height="94.0" fill="none" stroke="#1f6fd1" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
 <rect x="895.2" y="393.2" width="143.36" height="30.0" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
 <text x="966.88" y="412.2" font-size="10" text-anchor="middle" fill="#1f6fd1">New chiller GD-50H 17.9x3.75</text>
-<rect x="1224.0" y="468" width="72" height="56" fill="none" stroke="#1f6fd1" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
 <rect x="1248.0" y="492" width="24" height="8" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="1276.0" y="500.0" font-size="10" fill="#1f6fd1">New panel (or SES spaces?) ?</text>
 <rect x="676" y="524" width="24" height="48" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
@@ -418,22 +417,18 @@
 <text x="1980" y="510" font-size="10" fill="#333">• Operators work from inside behind the canning line</text>
 <text x="1980" y="524" font-size="10" fill="#333">(2 ft strip, narrows to ~1 ft at the column).</text>
 <text x="1980" y="548" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
-<text x="1980" y="564" font-size="10" fill="#333">• TIGHT: panels_inside to panel_new clear gap 0.5 ft</text>
-<text x="1980" y="578" font-size="10" fill="#333">(&lt; 3.0 ft wanted)</text>
-<text x="1980" y="592" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.6 ft (&lt;</text>
+<text x="1980" y="564" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.6 ft (&lt;</text>
+<text x="1980" y="578" font-size="10" fill="#333">4.0 ft wanted)</text>
+<text x="1980" y="592" font-size="10" fill="#333">• TIGHT: chiller to chiller_new clear gap 4.0 ft (&lt;</text>
 <text x="1980" y="606" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="620" font-size="10" fill="#333">• TIGHT: chiller to chiller_new clear gap 4.0 ft (&lt;</text>
-<text x="1980" y="634" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="648" font-size="10" fill="#333">• TIGHT: ro to chiller_new clear gap 1.3 ft (&lt; 4.0</text>
-<text x="1980" y="662" font-size="10" fill="#333">ft wanted)</text>
-<text x="1980" y="676" font-size="10" fill="#333">• TIGHT: ext_panels to panel_new clear gap 0.5 ft (&lt;</text>
-<text x="1980" y="690" font-size="10" fill="#333">3.0 ft wanted)</text>
-<text x="1980" y="704" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 19.1 ft</text>
-<text x="1980" y="718" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="732" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 8.7 ft</text>
-<text x="1980" y="746" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="760" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
-<text x="1980" y="774" font-size="10" fill="#333">setback): 4.0 ft (closest pad corner)</text>
-<text x="1980" y="798" font-size="9" fill="#888">rendered 2026-12-12 from b466389 - ROUGH PLANNING</text>
-<text x="1980" y="811" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
+<text x="1980" y="620" font-size="10" fill="#333">• TIGHT: ro to chiller_new clear gap 1.3 ft (&lt; 4.0</text>
+<text x="1980" y="634" font-size="10" fill="#333">ft wanted)</text>
+<text x="1980" y="648" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 19.1 ft</text>
+<text x="1980" y="662" font-size="10" fill="#333">(closest pad corner)</text>
+<text x="1980" y="676" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 8.7 ft</text>
+<text x="1980" y="690" font-size="10" fill="#333">(closest pad corner)</text>
+<text x="1980" y="704" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
+<text x="1980" y="718" font-size="10" fill="#333">setback): 4.0 ft (closest pad corner)</text>
+<text x="1980" y="742" font-size="9" fill="#888">rendered 2026-12-12 from 0d5215a - ROUGH PLANNING</text>
+<text x="1980" y="755" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

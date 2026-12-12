@@ -97,11 +97,9 @@ Plan: `p1-b-bumpout` (extends `baseline`)
 | hop_skid |  | 2.6x4.5 ft | (-0.8, -7) | new | assumed | TBD | TBD | TBD | Dry hop skid |
 
 ## Auto checks
-- TIGHT: panels_inside to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - TIGHT: ro to chiller_new clear gap 1.3 ft (< 4.0 ft wanted)
-- TIGHT: ext_panels to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: cellar_pad to co2_vap clear gap 0.5 ft (< 3.0 ft wanted)
 - SETBACK: cellar_pad to property line: 25.7 ft (closest pad corner)
 - SETBACK: cellar_pad to outer dashed line: 15.3 ft (closest pad corner)
