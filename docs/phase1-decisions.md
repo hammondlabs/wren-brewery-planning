@@ -20,7 +20,7 @@ Rules shared by all options:
 
 ## Lean-to approach (Options 2 and 3)
 - Self-supporting. A high-side beam sits on new posts behind the sub panel and behind the building column, with one more post at each end. The lean-to's roof is flashed and sealed to the existing siding, but it doesn't bear on it.
-- Keep wall cuts clear of the end-wall bracing and the column.
+- Keep wall cuts clear of the end-wall bracing and the column. Keep them below the ~8 ft west-wall girt, which stays in place (see existing-conditions.md).
 - Goal: the permit scope must not open the city's review of the existing 2010 building and operations. Prescott is on the 2024 I-codes, including the IEBC. Raise this at a pre-application meeting.
 
 ## Code notes

@@ -20,6 +20,7 @@ These are scans, so dimensions read from them are good to about 1 to 2 ft. **Any
 
 ## Field-verified by Bill (Dec 2026)
 - West wall, inside face: canning/depal/cartoner sub panel, 2 ft wide, with its north edge 10 ft from the NW inside corner. Building column ~8" wide x 12" deep, with its south edge 25 ft from the SW inside corner.
+- West wall girt: a horizontal girt (wall beam) on the inside face at ~8 ft above the floor (approx.). From Bill's Dec 12 photos it appears to run the full length of the west wall. Insulation and metal siding are behind it. A lean-to opening would sit below it, and the girt and its column connections should stay intact unless the engineer says otherwise.
 - North wall: cold box rollup 8w x 10h at 3-11 ft from the NW corner; another 10 ft rollup at ~27-37 ft (approximate).
 - 4 ft concrete sidewalk around the building (it might be a slab extension; not confirmed).
 - Existing SES is ~8 ft wide (x 72-80).
