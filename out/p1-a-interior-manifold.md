@@ -65,8 +65,8 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | air_dryer |  | 3x2.5 ft | (39.5, 0.5) | existing | estimate | TBD | TBD | TBD | Air dryer |
 | ro_filtration |  | 6.5x3 ft | (47, 0.5) | existing | estimate | TBD | TBD | TBD | RO/filtration |
 | panels_inside |  | 9x1 ft | (70, 0.5) | existing | estimate | 480 / 208 | 3 | TBD | Interior panels (HA/LA/LB?) |
-| chiller |  | 16.5x6.5 ft | (46.3, -18.1) | existing | confirmed | TBD | TBD | TBD | Glycol chiller (current) |
-| swamp_cooler |  | 4.2x7.8 ft | (50.3, -7.8) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
+| chiller |  | 16.5x6.5 ft | (46.3, -16.1) | existing | confirmed | TBD | TBD | TBD | Glycol chiller (current) |
+| swamp_cooler |  | 4x6 ft | (50.3, -6) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
 | air_comp |  | 7.8x4.1 ft | (38.7, -4.1) | existing | confirmed | TBD | TBD | TBD | Air compressor encl. |
 | ro |  | 8x8 ft | (23.5, -27.9) | move | confirmed | TBD | TBD | TBD | RO tank relocated (behind new chiller) |
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
@@ -86,7 +86,7 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | OBT2 | ofv120 | 120 BBL, Ø8.33 ft | (-6.17, 22.49) | new | confirmed | TBD | TBD | TBD |  |
 | OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-6.17, 7.66) | new | confirmed | TBD | TBD | TBD |  |
 | OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-6.17, -2.17) | new | confirmed | TBD | TBD | TBD |  |
-| chiller_new | chiller | 17.92x3.75 ft | (24.4, -15.35) | new | confirmed | 230 | 3 | MCA 214.8 / MOC 299.6 | New chiller GD-50H 17.9x3.75 |
+| chiller_new | chiller | 17.92x3.75 ft | (24.4, -13.35) | new | confirmed | 230 | 3 | MCA 214.8 / MOC 299.6 | New chiller GD-50H 17.9x3.75 |
 | panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
 | manifold1 | manifold | 3x8 ft | (0.5, 11.1) | new | assumed | TBD | TBD | TBD | M1 beer |
 | manifold2 | manifold | 3x8 ft | (0.5, 0.5) | new | assumed | TBD | TBD | TBD | M2 CIP/hop |
@@ -95,7 +95,7 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 
 ## Auto checks
 - OVERLAP: subpanel_w and manifold1 overlap by 0.5 ft
-- TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)
+- TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - TIGHT: co2_vap to OBT1 clear gap 2.4 ft (< 3.0 ft wanted)
 - TIGHT: cellar_pad to co2_vap clear gap 0.5 ft (< 3.0 ft wanted)
