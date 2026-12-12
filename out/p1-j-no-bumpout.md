@@ -13,10 +13,10 @@ Plan: `p1-j-no-bumpout` (extends `baseline`)
 ## Changes vs baseline
 - MOVE cl_turn: (2, 2) -> (4, 2)
 - MOVE cl_twist: (3, 5.5) -> (5, 5.5)
-- MOVE cl_filler: (2, 21.5) -> (4, 21.5)
-- MOVE cl_paktec: (2.8, 29.5) -> (4.8, 29.5)
-- MOVE cl_swap: (2, 36.5) -> (4, 36.5)
-- MOVE cl_packout: (2, 42.5) -> (4, 42.5)
+- MOVE cl_filler: (2, 15.5) -> (4, 15.5)
+- MOVE cl_paktec: (2.8, 23.5) -> (4.8, 23.5)
+- MOVE cl_swap: (2, 30.5) -> (4, 30.5)
+- MOVE cl_packout: (2, 36.5) -> (4, 36.5)
 - MOVE ro: (23.7, -18.5) -> (23.5, -22.6)
 - ADD cellar_pad (Cellar pad 31'-6" x 45'-10" (architect designs))
 - ADD OFV1 (120 BBL)
@@ -71,10 +71,10 @@ Plan: `p1-j-no-bumpout` (extends `baseline`)
 | cl_depal |  | 6x4.25 ft | (15, 1) | existing | confirmed | TBD | TBD | TBD | CAN-I-BUS depal (base trim) |
 | cl_overhead |  | 9.5x0.6 ft | (5.5, 2.6) | existing | estimate | TBD | TBD | TBD | Single-file conveyor, overhead ~10 ft |
 | cl_turn |  | 3.5x3.5 ft | (4, 2) | move | estimate | TBD | TBD | TBD | 90 deg turn, ~3.5 ft radius |
-| cl_twist |  | 1.5x16 ft | (5, 5.5) | move | estimate | TBD | TBD | TBD | Twist rinser (drops ~10 ft to filler) |
-| cl_filler |  | 4x8 ft | (4, 21.5) | move | estimate | TBD | TBD | TBD | Filler (at column) |
-| cl_paktec |  | 2.4x7 ft | (4.8, 29.5) | move | estimate | TBD | TBD | TBD | Conveyor + PakTech |
-| cl_packout |  | 4x4 ft | (4, 42.5) | move | estimate | TBD | TBD | TBD | Packout table |
+| cl_twist |  | 1.5x10 ft | (5, 5.5) | move | estimate | TBD | TBD | TBD | Twist rinser (drops ~10 ft to filler) |
+| cl_filler |  | 4x8 ft | (4, 15.5) | move | estimate | TBD | TBD | TBD | Filler |
+| cl_paktec |  | 2.4x7 ft | (4.8, 23.5) | move | estimate | TBD | TBD | TBD | Conveyor + PakTech |
+| cl_packout |  | 4x4 ft | (4, 36.5) | move | estimate | TBD | TBD | TBD | Packout table |
 | centrifuge |  | 6.6x5.8 ft | (11, 15) | new | confirmed | TBD | TBD | 21 kW + 4 kW (TBD) | Centrifuge (Brew 250) |
 | subpanel_w |  | 0.8x2 ft | (0.2, 10) | existing | confirmed | TBD | TBD | TBD | Sub panel (canning/depal/cartoner) |
 | column_w |  | 1x0.67 ft | (0, 25) | existing | confirmed | TBD | TBD | TBD | Bldg column |
