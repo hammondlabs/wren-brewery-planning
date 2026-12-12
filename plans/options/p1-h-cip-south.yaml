@@ -1,0 +1,16 @@
+name: p1-h-cip-south
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml]
+title: "Phase 1 / H - G with the CIP skid moved south and both manifolds centered on the cellar pipes"
+notes:
+  - "Same pad as G (centered on the S manifold, on today's asphalt)."
+  - "N manifold centered on the CIP/hop row gap; S manifold centered on the center aisle (behind the building column)."
+  - "CIP skid moves south of the S manifold; the lean-to extends south to ~36.8 ft to cover it (~4.5 x 36.3 ft)."
+  - "CIP skid ends ~2 ft short of the CO2 vaporizer (3 ft was the target clearance); confirm what the vaporizer actually needs."
+items:
+  - {id: leanto, kind: wall, x: -4.5, y: 0.5, w: 4.5, h: 36.3, status: new, label: "Lean-to ~4.5 x 36"}
+  - {id: open_s, kind: opening, x: -0.5, y: 25.9, w: 1, h: 10.6, status: new, label: "Wall cut"}
+  - {id: manifold2, kind: box, type: manifold, x: -4.5, y: 10.99, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
+  - {id: cip_cart,  kind: box, x: -4, y: 29.5, w: 4, h: 7, status: new, label: "CIP skid 7x4"}
+  - {id: pipe_bridge, kind: area, x: -8.5, y: 2.41, w: 4, h: 27.6, label: "Pipe bridge ~4 ft"}
+  - {id: work_strip, kind: area, x: 0, y: 1, w: 2, h: 35.5, label: "2 ft work strip"}
