@@ -10,7 +10,7 @@ notes:
   - "Setback distances: see SETBACK lines in the auto checks."
 items:
   - {id: cellar, at: [-35.5, -7.84]}
-  - {id: glycol, points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-4, -0.4]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-4, -0.4]]}
   - {id: bumpout, kind: wall, x: -4, y: 1, w: 4, h: 18.5, status: new, label: "Bump-out ~4x18.5"}
   - {id: manifold1, kind: box, type: manifold, x: -3.5, y: 11.1, status: new, label: "M1 beer"}
   - {id: manifold2, kind: box, type: manifold, x: -3.5, y: 1.5, status: new, label: "M2 CIP/hop"}

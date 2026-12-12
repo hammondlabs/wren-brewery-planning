@@ -19,5 +19,5 @@ items:
   - {id: gly_ex_16, kind: line, style: glycol, label: "", points: [[23.8, 20.3], [40.6, 37.1]]}
   - {id: gly_ex_17, kind: line, style: glycol, label: "", points: [[21.1, 17.6], [24.0, 20.5]]}
   - {id: gly_ex_18, kind: line, style: glycol, label: "", points: [[22.2, 18.1], [25.1, 21.0]]}
-  - {id: gly_ex_19, kind: line, style: glycol, label: "", points: [[51.9, -17.1], [56.6, -0.6]]}
-  - {id: gly_ex_20, kind: line, style: glycol, label: "", points: [[52.0, -12.8], [55.3, -0.6]]}
+  - {id: gly_ex_19, kind: line, style: glycol, label: "", points: [[51.9, -15.1], [56.6, -0.6]]}
+  - {id: gly_ex_20, kind: line, style: glycol, label: "", points: [[52.0, -10.8], [55.3, -0.6]]}

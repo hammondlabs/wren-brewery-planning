@@ -11,7 +11,7 @@ notes:
   - "Operators work from inside behind the canning line (2 ft strip, narrows to ~1 ft at the column)."
 items:
   - {id: cellar, at: [-40.0, 4.3]}
-  - {id: glycol, points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 5.3], [-8.5, 5.3]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 5.3], [-8.5, 5.3]]}
   - {id: leanto, kind: wall, x: -4.5, y: 0.5, w: 4.5, h: 34.8, status: new, label: "Lean-to ~4.5 x 35"}
   - {id: open_n, kind: opening, x: -0.5, y: 0.7, w: 1, h: 9.1, status: new, label: "Wall cut"}
   - {id: open_m, kind: opening, x: -0.5, y: 12.2, w: 1, h: 12.6, status: new, label: "Wall cut"}

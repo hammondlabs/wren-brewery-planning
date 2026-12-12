@@ -37,9 +37,9 @@ items:
   # New glycol S/R (Bill, Dec 11): off the new chiller south, jog east to hit the north wall just west of the
   # 10 ft rollup, then west along the wall (up over the cold box) to the outdoor cellar. Each option sets the last leg.
   - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (along N wall, over cold box)",
-     points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [0, -0.4]]}
+     points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [0, -0.4]]}
   - {id: v_new_iso, kind: valve, dir: v, x: 25.5, y: -8.6, status: new, label: "Isolation valves (S+R)"}
-  # Crossover between the two chillers' S/R, brewery side of both chillers' isolation valves.
-  - {id: gly_cross, kind: line, status: new, style: glycol, label: "", points: [[25.5, -7.5], [53.4, -7.5]]}
-  - {id: v_cross, kind: valve, x: 47.5, y: -7.5, status: new, label: "Crossover valves"}
+  # Crossover between the two chillers, across their tops (S/R exit the top of each unit; Bill).
+  - {id: gly_cross, kind: line, status: new, style: glycol, label: "", points: [[25.5, -11.2], [52.0, -11.2]]}
+  - {id: v_cross, kind: valve, x: 44.3, y: -11.2, status: new, label: "Crossover valves"}
   - {id: arch_parking, kind: area, x: -49, y: 0.4, w: 17.5, h: 45, label: "Parking stalls per arch draft (approx)"}

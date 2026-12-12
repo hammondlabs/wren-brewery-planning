@@ -10,7 +10,7 @@ notes:
   - "Operators reach the S manifold through wall cuts on both sides of the column; the column itself stays."
 items:
   - {id: cellar, at: [-40.0, 2.41]}
-  - {id: glycol, points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 3.4], [-8.5, 3.4]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 3.4], [-8.5, 3.4]]}
   - {id: leanto, kind: wall, x: -4.5, y: 0.5, w: 4.5, h: 29.5, status: new, label: "Lean-to ~4.5 x 29.5"}
   - {id: open_n, kind: opening, x: -0.5, y: 0.7, w: 1, h: 9.1, status: new, label: "Wall cut"}
   - {id: open_m, kind: opening, x: -0.5, y: 12.2, w: 1, h: 12.6, status: new, label: "Wall cut"}

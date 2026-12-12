@@ -14,4 +14,4 @@ items:
   - {id: cip_cart,  kind: box, x: -4, y: 29.5, w: 4, h: 7, status: new, label: "CIP skid 7x4"}
   - {id: pipe_bridge, kind: area, x: -8.5, y: 2.41, w: 4, h: 27.6, label: "Pipe bridge ~4 ft"}
   - {id: work_strip, kind: area, x: 0, y: 1, w: 2, h: 35.5, label: "2 ft work strip"}
-  - {id: glycol, points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 3.4], [-8.5, 3.4]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 3.4], [-8.5, 3.4]]}

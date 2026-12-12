@@ -9,7 +9,7 @@ notes:
   - "Equipment in the lean-to is unchanged from E (hop skid, N manifold, CIP skid, S manifold south of the column)."
 items:
   - {id: cellar, at: [-40.0, 7.58]}
-  - {id: glycol, points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 8.6], [-8.5, 8.6]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 8.6], [-8.5, 8.6]]}
   - {id: pipe_bridge, kind: area, x: -8.5, y: 7.58, w: 4, h: 27.5, label: "Pipe bridge ~4 ft"}
   - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-8.5, 8.33], [-3, 8.33]]}
   - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-8.5, 18.16], [-6.5, 18.16], [-6.5, 14.5], [-4.5, 14.5]]}
