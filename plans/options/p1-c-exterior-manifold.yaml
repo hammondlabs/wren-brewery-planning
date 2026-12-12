@@ -1,14 +1,19 @@
 name: p1-c-exterior-manifold
 extends: baseline
 include: [options/_phase1_common.yaml]
-title: "Phase 1 / C - Manifold outdoors on the pad"
+title: "Phase 1 / C - Manifolds outdoors under a canopy"
 notes:
-  - "Manifold on the cellar pad under a canopy; only CIP/utility lines enter the building."
-  - "Canning line stays. Downside: operators work outside; freeze protection needed in Prescott winters."
+  - "Manifolds, CIP cart and hop skid on a 12 ft strip between the pad and the west wall, under a canopy. Pad shifts 12 ft west."
+  - "Canning line stays. Only pipe penetrations through the wall, routed high."
+  - "Downsides: operators work outdoors; freeze protection/heat trace for Prescott winters; CIP cart and hop skid exposed."
 items:
-  - {id: manifold, kind: box, type: manifold, x: 29, y: 57, status: new, label: "Manifold (outdoor, under canopy)"}
-  - {id: canopy, kind: wall, x: 25, y: 54, w: 22, h: 9, status: new, label: "Canopy (TBD)"}
-  - {id: product, kind: line, status: new, style: product, label: "Product lines",
-     points: [[36, 60], [36, 65]]}
-  - {id: cellar, at: [6, 70]}
-  - {id: glycol, points: [[79, 14], [79, 62], [70, 62], [70, 66]]}
+  - {id: cellar, at: [-43.5, -7.84]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-12, -0.4]]}
+  - {id: canopy, kind: area, x: -12, y: -7.8, w: 12, h: 27.3, label: "Canopy (TBD)"}
+  - {id: manifold1, kind: box, type: manifold, x: -11.5, y: 11.1, status: new, label: "M1 beer"}
+  - {id: manifold2, kind: box, type: manifold, x: -11.5, y: -1.3, status: new, label: "M2 CIP/hop"}
+  - {id: aisle_m, kind: area, x: -8.5, y: -1.3, w: 4, h: 20.4, label: "4 ft aisle"}
+  - {id: cip_cart, kind: box, x: -4, y: -7, w: 3, h: 4.5, status: new, confidence: assumed, label: "CIP cart"}
+  - {id: hop_skid, kind: box, x: -4, y: 1, w: 3.5, h: 4.5, status: new, confidence: assumed, label: "Dry hop skid"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-12, -7.09], [-11, -7.09], [-11, -1.3]]}
+  - {id: through_wall, kind: line, status: new, style: product, label: "Beer lines through wall (high)", points: [[-8.5, 15.1], [10, 15.1]]}

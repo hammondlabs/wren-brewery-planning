@@ -1,0 +1,13 @@
+name: opt3-bumpout-centrifuge-south
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml, options/p1-m-leanto-6ft.yaml, options/p1-n-pad-at-leanto.yaml, options/p1-o-hopskid-north.yaml]
+title: "Option 3 - Bump-out, centrifuge on south end"
+pros:
+  - "Best copy of the original design."
+  - "No change or extension of the outside-to-manifold piping."
+cons:
+  - "Cellar pad pushed slightly north of the asphalt pad."
+notes:
+  - "Same as working Option O. Lean-to ~33 ft; along the wall N to S: hop skid (turned), N manifold, CIP cart, S manifold, automation panel, centrifuge."
+  - "Pad tight to the lean-to and centered on the S manifold, ~4.4 ft north of the building line; its NW corner needs paving or grading."
+  - "CO2: pad SE corner ~2 ft from the CO2 tank skid; lean-to ~5.4 ft from the vaporizer."

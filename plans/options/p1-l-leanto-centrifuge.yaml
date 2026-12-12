@@ -1,0 +1,19 @@
+name: p1-l-leanto-centrifuge
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml]
+title: "Phase 1 / L - Option I with the lean-to extended north past the building corner for the centrifuge"
+notes:
+  - "Same pad, manifolds, CIP cart, hop skid and automation panel as I."
+  - "Lean-to wraps ~8 ft north past the building's NW corner and deepens to ~6.8 ft there, to hold the Brew 250 centrifuge (6.6 x 5.8). This frees its temporary spot inside next to the canning line."
+  - "Self-supporting structure (Bill, Dec 11). New outer walls carry the low side. A beam just outside the existing wall carries the high side, on posts behind the building column and the sub panel (where the wall can't be cut anyway) and at each end. Only flashing ties into the siding."
+  - "The new glycol S/R along the north wall passes overhead through the extension."
+  - "The centrifuge is reached through the lean-to from the north wall cut, behind the 90 deg turn. Check service clearance around the bowl."
+items:
+  - {id: leanto_n, kind: wall, x: -6.8, y: -7.6, w: 6.8, h: 8.1, status: new, label: "Lean-to ext."}
+  - {id: centrifuge, status: new, x: -6.3, y: -7.1, w: 5.8, h: 6.6, label: "Centrifuge (Brew 250)"}
+  - {id: post_n,   kind: box, x: -0.5, y: -7.6, w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: ""}
+  - {id: post_nw,  kind: box, x: -0.5, y: 0.2,  w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: ""}
+  - {id: post_sub, kind: box, x: -0.5, y: 10.75, w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: "Post (behind sub panel)"}
+  - {id: post_col, kind: box, x: -0.5, y: 25.1, w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: "Post (behind column)"}
+  - {id: post_s,   kind: box, x: -0.5, y: 33.0, w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: ""}
+  - {id: hi_beam, kind: line, status: new, style: boundary, label: "High-side beam on new posts", points: [[-0.25, -7.35], [-0.25, 33.25]]}

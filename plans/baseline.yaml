@@ -1,36 +1,144 @@
 name: baseline
-title: "Current interior tank layout (as-is)"
+title: "Existing building, equipment and tanks (as-is, Dec 2026)"
 notes:
-  - "Tank positions traced from Bill's sketch (Dec 2026), snapped to an ~11 ft grid. ROUGH."
-  - "Tank diameters are estimates by size class (data/catalog.yaml)."
-  - "Building walls, canning line, chiller and RO tank positions are ASSUMED placeholders."
-  - "Coordinates: feet. x to the right, y down, same orientation as the sketch."
+  - "Primary source: Bill's SketchUp model (Dec 2026) + his corrections. Shell, drains, buried utilities and elec service from the 2010-11 permit set (docs/existing-conditions.md)."
+  - "Tank moves since the model: FV4 now east of BT2; FV10 (120) in FV4's old spot; FV9 in the brewhouse 4th-vessel carve-out; BT3 + FV11 west of FV9, ~3 ft north of the boiler. Positions of these are estimates."
+  - "Coordinates: feet. Origin = NW outside corner of building. x east, y south (north is up)."
+  - "Elec: 800A 277/480V 3ph SES (2010). 2010 drawings showed 400/3 and 200/3 spaces: verify still open."
+  - "Trench drain locations are from 2010 plans: verify."
+
+include: [_existing_glycol.yaml]
+view: [-80, -50, 155, 160]    # drawing window in plan feet [xmin, ymin, xmax, ymax]
 
 items:
-  # ---- building (ASSUMED until real dimensions are in) ----
-  - {id: bldg, kind: wall, x: -4, y: -3, w: 76, h: 56, confidence: assumed,
-     label: "Existing building (28 ft metal shell) - extents TBD"}
+  # ================= building shell =================
+  - {id: bldg, kind: wall, x: 0, y: 0, w: 89.3, h: 50,
+     label: "Existing building ~90'x50' (metal shell, 6in slab)"}
 
-  # ---- brite tanks ----
-  - {id: BT1, kind: tank, type: fv90,  at: [6, 7]}
-  - {id: BT2, kind: tank, type: fv60,  at: [17, 7]}
-  - {id: BT3, kind: tank, type: fv120, at: [6, 29]}
+  # rooms / areas (SketchUp)
+  - {id: grain_room, kind: wall, x: 53.8, y: 1.3, w: 12.4, h: 10, label: "Grain room + mill"}
+  - {id: lab,      kind: area, x: 68.1, y: 37.6, w: 7, h: 11.2, label: "Lab (open)"}
+  - {id: restroom, kind: wall, x: 75.1, y: 37.6, w: 7.1, h: 11.2, confidence: estimate, label: "Bath"}
+  - {id: office,   kind: wall, x: 82.2, y: 27.3, w: 6.3, h: 21.5, label: "Office (open)"}
+  - {id: conference, kind: area, x: 67, y: 1, w: 16, h: 14, label: "Conference area"}
+  - {id: cold_box, kind: wall, x: 1.9, y: -22.6, w: 21.1, h: 22.1, confidence: estimate, label: "Cold box"}   # SketchUp size; NE corner meets the asphalt edge (Bill)
 
-  # ---- fermenters ----
-  - {id: FV1,  kind: tank, type: fv60,  at: [61, 18]}
-  - {id: FV2,  kind: tank, type: fv60,  at: [50, 18]}
-  - {id: FV3,  kind: tank, type: fv60,  at: [39, 18]}
-  - {id: FV4,  kind: tank, type: fv60,  at: [28, 7]}
-  - {id: FV5,  kind: tank, type: fv30,  at: [61, 40]}
-  - {id: FV6,  kind: tank, type: fv30,  at: [50, 40]}
-  - {id: FV7,  kind: tank, type: fv100, at: [39, 40]}
-  - {id: FV8,  kind: tank, type: fv100, at: [28, 40]}
-  - {id: FV9,  kind: tank, type: fv90,  at: [17, 29]}
-  - {id: FV10, kind: tank, type: fv120, at: [28, 18]}
-  - {id: FV11, kind: tank, type: fv60,  at: [6, 40]}
+  # doors
+  - {id: door_north_man, kind: door, x: 81.3, y: -0.5, w: 3, h: 1}
+  - {id: door_oh_north, kind: door, x: 27, y: -0.5, w: 10, h: 1, confidence: estimate, label: "Rollup 10 ft"}   # Bill Dec 11: position read from his pin on the E drawing
+  - {id: door_coldbox, kind: door, x: 3, y: -0.5, w: 8, h: 1, label: "Cold box rollup 8w x 10h"}   # Bill Dec 11: starts 3 ft from NW corner
+  - {id: door_east_man,  kind: door, x: 88.8, y: 22, w: 1, h: 3}
+  - {id: door_south_man, kind: door, x: 18.5, y: 49.5, w: 3.3, h: 1}
+  - {id: door_oh_south, kind: door, x: 4.5, y: 49.5, w: 12, h: 1, confidence: estimate, label: "OH (2010)"}
+  - {id: door_se_man,    kind: door, x: 88.8, y: 46, w: 1, h: 3, confidence: estimate}
 
-  # ---- other fixed equipment (ASSUMED positions, to be replaced with real ones) ----
-  - {id: canning, kind: box, type: canning_line, x: 6, y: 47, confidence: assumed}
-  - {id: chiller_existing, kind: box, type: chiller, x: 75, y: 2, confidence: assumed,
-     label: "Existing chiller (outside)"}
-  - {id: ro, kind: box, type: ro_tank, x: 75, y: 10, confidence: assumed}
+  # slab trench drains TD-1 (2010 P-2.1.1) - verify
+  - {id: td1, kind: line, style: drain, label: "Trench drains (2010 plans)", points: [[8.7, 12], [8.7, 23]]}
+  - {id: td2, kind: line, style: drain, label: "", points: [[8.7, 31], [8.7, 34.5]]}
+  - {id: td3, kind: line, style: drain, label: "", points: [[34.5, 27], [38.5, 27]]}
+  - {id: td4, kind: line, style: drain, label: "", points: [[29.7, 30], [29.7, 44.5]]}
+  - {id: td5, kind: line, style: drain, label: "", points: [[60.5, 18.5], [60.5, 24]]}
+  - {id: td6, kind: line, style: drain, label: "", points: [[58, 38.5], [65, 38.5]]}
+
+  # ================= tanks =================
+  - {id: BT1,  kind: tank, type: bt90,  at: [25.1, 8.8]}
+  - {id: BT2,  kind: tank, type: bt60,  at: [33.2, 8.9]}
+  - {id: FV4,  kind: tank, type: fv60,  at: [40.1, 8.9], confidence: estimate}     # moved here since the model
+  - {id: grist, kind: tank, type: grist, at: [47.6, 11.3]}               # nudged east ~2.5 ft so FV4 fits
+  - {id: FV10, kind: tank, type: fv120, at: [55.7, 22.5], confidence: estimate}    # 120 BBL, nudged west to clear FV3
+  - {id: FV3,  kind: tank, type: fv60,  at: [63.5, 22.5]}
+  - {id: FV2,  kind: tank, type: fv60,  at: [69.9, 22.8]}
+  - {id: FV1,  kind: tank, type: fv60,  at: [76.3, 22.8]}
+  # south row per ERP (Bill confirmed): FV8/FV7 = 100 BBL, FV6/FV5 = 30 BBL, packed west from FV5 with 0.6 ft gaps
+  - {id: FV8,  kind: tank, type: fv100, at: [54.85, 33.0]}
+  - {id: FV7,  kind: tank, type: fv100, at: [62.55, 33.0]}
+  - {id: FV6,  kind: tank, type: fv30,  at: [69.4, 33.2]}
+  - {id: FV5,  kind: tank, type: fv30,  at: [75.4, 33.2]}
+  - {id: FV9,  kind: tank, type: fv90,  at: [33.5, 30.9]}                           # brewhouse 4th-vessel carve-out
+  - {id: BT3,  kind: tank, type: fv120, at: [25.8, 21.3], confidence: estimate}
+  - {id: FV11, kind: tank, type: fv60,  at: [25.5, 29.5], confidence: estimate}
+  - {id: HLT,  kind: tank, type: liquor, at: [55.8, 43.0], label: "HLT/CLT"}
+  - {id: CLT,  kind: tank, type: liquor, at: [63.3, 43.0], label: "HLT/CLT"}
+
+  # ================= process equipment (SketchUp) =================
+  - {id: brewhouse,  kind: box, x: 37.5, y: 27.5, w: 12, h: 17.9, label: "30 BBL 3-vessel brewhouse"}
+  - {id: brewhouse2, kind: box, x: 29.5, y: 36.2, w: 8, h: 9.2, label: ""}
+  - {id: boiler,  kind: box, x: 23.5, y: 35.4, w: 4, h: 9, label: "Boiler"}
+  - {id: wrapper, kind: box, x: 16.2, y: 37.5, w: 6.7, h: 9, label: "Pallet wrapper"}
+  # Canning line, broken into components (Bill, Dec 11) so it can be rearranged. Order: depal -> overhead
+  # single-file conveyor (~10 ft up, over the cold box door) -> 90 deg single-file turn -> twist rinser (drops
+  # cans to the filler) -> filler -> PakTech conveyor -> swap space (labeler / cartoner / nothing) -> packout -> pallets.
+  # CAN-I-BUS base trim 72"L x 51"W x 138.6"H (skafabricating.com; Bill: probably base trim). Bill: the 90 deg turn
+  # is a 3-4 ft radius, the twist rinser is long, and the filler ends ~1.5 ft short of the building column. Other sizes are assumed.
+  - id: canline_north
+    kind: group
+    pad: false
+    at: [0, 0]
+    items:
+      - {id: cl_depal, kind: box, cluster: canline, zone: inside, x: 15, y: 1, w: 6, h: 4.25, label: "CAN-I-BUS depal (base trim)"}
+      - {id: cl_overhead, kind: box, cluster: canline, zone: inside, x: 5.5, y: 2.6, w: 9.5, h: 0.6, confidence: estimate, clearance: 0, label: "Single-file conveyor, overhead ~10 ft"}
+  - id: canline_west
+    kind: group
+    pad: false
+    at: [0, 0]
+    items:
+      - {id: cl_turn, kind: box, cluster: canline, zone: inside, x: 2, y: 2, w: 3.5, h: 3.5, confidence: estimate, clearance: 0, label: "90 deg turn, ~3.5 ft radius"}
+      - {id: cl_twist, kind: box, cluster: canline, zone: inside, x: 3, y: 5.5, w: 1.5, h: 10, confidence: estimate, clearance: 0, label: "Twist rinser (drops ~10 ft to filler)"}
+      - {id: cl_filler, kind: box, cluster: canline, zone: inside, x: 2, y: 15.5, w: 4, h: 8, confidence: estimate, clearance: 0, label: "Filler"}
+      - {id: cl_paktec, kind: box, cluster: canline, zone: inside, x: 2.8, y: 23.5, w: 2.4, h: 7, confidence: estimate, clearance: 0, label: "Conveyor + PakTech"}
+      - {id: cl_swap, kind: area, x: 2, y: 30.5, w: 5, h: 6, label: "Swap: labeler/cartoner/none"}
+      - {id: cl_packout, kind: box, cluster: canline, zone: inside, x: 2, y: 36.5, w: 4, h: 4, confidence: estimate, clearance: 0, label: "Packout table"}
+  # Alfa Laval Brew 250 centrifuge: module ~2020 x 1764 mm (6.6 x 5.8 ft), 6.7 ft H, ~4850 lb, 21 kW + 4 kW solids pump
+  # (Alfa Laval product sheet). Temporary spot next to the canning line; permanent spot TBD with the canning line move.
+  - {id: centrifuge, kind: box, x: 11, y: 15, w: 6.6, h: 5.8, status: new, label: "Centrifuge (Brew 250)", amps: "21 kW + 4 kW (TBD)"}
+  # fixed objects on the inside face of the west wall (Bill, Dec 11): measured from the NW / SW inside corners
+  - {id: subpanel_w, kind: box, x: 0.2, y: 10, w: 0.8, h: 2, clearance: 0, label: "Sub panel (canning/depal/cartoner)"}
+  - {id: column_w, kind: box, x: 0, y: 25, w: 1, h: 0.67, label: "Bldg column"}
+  - {id: pallet_rack, kind: box, x: 84, y: 11.3, w: 3.6, h: 9.5, label: "Rack"}
+  - {id: air_dryer, kind: box, x: 39.5, y: 0.5, w: 3, h: 2.5, confidence: estimate, label: "Air dryer"}
+  - {id: ro_filtration, kind: box, x: 47, y: 0.5, w: 6.5, h: 3, confidence: estimate, label: "RO/filtration"}
+  - {id: panels_inside, kind: box, x: 70, y: 0.5, w: 9, h: 1, confidence: estimate, clearance: 0,
+     label: "Interior panels (HA/LA/LB?)", volts: "480 / 208", phase: 3}
+
+  # ================= exterior north (SketchUp) =================
+  - {id: chiller, kind: box, x: 46.3, y: -16.1, w: 16.5, h: 6.5, clearance: 4, label: "Glycol chiller (current)"}
+  - {id: old_chiller_pad, kind: area, x: 58, y: -7.6, w: 9.8, h: 4.4, label: "Old chiller pad (empty)"}
+  - {id: v_old_iso, kind: valve, dir: v, x: 53.6, y: -8.6, label: "Existing isolation valves"}   # Bill: on the run between chiller and swamp cooler
+  - {id: swamp_cooler, kind: box, x: 50.3, y: -6, w: 4, h: 6, label: "Swamp cooler"}
+  - {id: air_comp, kind: box, x: 38.7, y: -4.1, w: 7.8, h: 4.1, label: "Air compressor encl."}
+  - {id: ro, kind: box, x: 23.7, y: -18.5, w: 8, h: 8, label: "RO holding tank"}
+  - {id: ext_panels, kind: box, x: 72, y: -2.1, w: 8, h: 2.1, label: "Ext. elec panels / SES",
+     volts: 480, phase: 3, amps: "800 (SES, 2010)"}
+  - {id: xfmr_util, kind: box, x: 67.8, y: -18.9, w: 7.1, h: 6.3, label: "Utility transformer"}
+  - {id: settling_tank, kind: area, x: 45, y: -26.7, w: 28.5, h: 8, label: "25,000 gal settling tank (buried, 2010)"}
+  - {id: silo, kind: tank, type: grist, at: [102.1, -6.7], d: 9.3, size: "Grain silo"}
+
+  # liquid CO2 bulk tank on skid + ambient vaporizer, outside the west wall at the SW corner (Bill's photos, Dec 2026).
+  # Sizes estimated from photos (kegs for scale): tank ~4.5 ft dia on a ~5x5 skid, vaporizer ~5 ft along the wall x 1.5 ft.
+  - {id: co2_tank, kind: box, zone: outside, x: -5.5, y: 43.5, w: 5.5, h: 5.5, clearance: 3, cluster: co2, label: "Liquid CO2 tank (skid 5.5x5.5)"}   # Bill Dec 11: skid runs 18 in past the 4 ft sidewalk
+  - {id: co2_vap, kind: box, zone: outside, x: -4, y: 38.5, w: 4, h: 4, clearance: 3, cluster: co2, label: "CO2 vaporizer 4x4"}
+  # 4 ft concrete sidewalk around the building (Bill Dec 11; may be a pad extension, not confirmed)
+  - {id: walk_w, kind: area, x: -4, y: -4, w: 4, h: 58, label: "4 ft sidewalk"}
+  - {id: walk_s, kind: area, x: 0, y: 50, w: 89.3, h: 4, label: ""}
+  - {id: walk_e, kind: area, x: 89.3, y: -4, w: 4, h: 58, label: ""}
+  - {id: walk_n, kind: area, x: 0, y: -4, w: 89.3, h: 4, label: ""}
+
+  # ================= site =================
+  - {id: patio, kind: area, x: 89.5, y: 2, w: 40, h: 48, label: "Patio (tables, shade sail, fence)"}
+  - {id: dumpster, kind: area, x: 43.3, y: 50.4, w: 13.5, h: 21.5, label: "Dumpster enclosure"}
+  # Property lines: W + N lines from the architect's draft sheet WHB-CEL-A1.1 (12-01-2026, vector, accurate);
+  # E + S corners from the 2010 cover sheet (scan, +/- ~3 ft). Not a survey.
+  - {id: property, kind: line, style: boundary, extent: false, setback_name: "property line", label: "Property line (approx)",
+     points: [[-75.0, -35.9], [147, -45.5], [142, 277], [-17.5, 281], [-75.0, -35.9]]}
+  - {id: west_dash1, kind: line, style: boundary, extent: false, setback_name: "outer dashed line", label: "Assumed easement/setback (unlabeled dashed lines, arch draft)",
+     points: [[-63.6, -30], [-39.7, 100]]}
+  - {id: west_dash2, kind: line, style: boundary, extent: false, setback_name: "inner dashed line (assumed setback)", label: "", points: [[-58.8, -30], [-34.9, 100]]}
+  # Paved (asphalt) outline from the 2010 J&K grading sheet (civil set p.6), still accurate per Bill (Dec 11).
+  # North edge pulled 5.3 ft south per Bill (Dec 11): cold box (22.1 deep) NE corner meets it.
+  # Points from the sheet's station/offset labels: X = 145.2 - OS(R), Y = STA - 43.3. Curb returns approximated.
+  - {id: asphalt, kind: surface, label: "Asphalt (2010 grading plan)", label_at: [-47, -2],
+     points: [[-29.1, -20.1], [90.3, -25.8], [130.2, -27.7], [130.2, 50.2], [150.2, 50.2], [150.3, 101.5], [148.5, 103.2],
+              [110.8, 103.2], [105.8, 108.2], [105.8, 121.2], [69.8, 121.2], [69.8, 152.7], [45.8, 152.7], [45.8, 118],
+              [43.5, 110.5], [37.5, 105.3], [30, 103.3], [-19.5, 103.4], [-19.6, 50.4], [-48.0, 49.6], [-48.1, 0],
+              [-29.1, 0], [-29.1, -20.1]]}
+  - {id: mech_pad_2010, kind: area, x: 0, y: -12.7, w: 23, h: 12.7, label: "", confidence: estimate}   # 2010 concrete mech pad, now under the cold box

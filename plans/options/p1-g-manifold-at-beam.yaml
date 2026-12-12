@@ -1,0 +1,26 @@
+name: p1-g-manifold-at-beam
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml]
+title: "Phase 1 / G - S manifold centered behind the column, CIP skid moved north (recommended)"
+notes:
+  - "Bill: the cellar is centered on the main (S) manifold. Here the manifold slides ~5 ft north to center on the building column (outside it, flush on the lean-to wall), and the pad slides ~1.9 ft north to match."
+  - "Pad stays on today's asphalt (south edge ~1.8 ft inside the building's south wall line): no extra grading."
+  - "CIP skid moves between the two manifolds; the N manifold slides 3 ft north behind the sub panel and still lands on the CIP/hop row gap. Hop skid unchanged."
+  - "Lean-to shrinks to ~4.5 x 29.5 ft and ends ~8 ft short of the CO2 vaporizer."
+  - "Operators reach the S manifold through wall cuts on both sides of the column; the column itself stays."
+items:
+  - {id: cellar, at: [-40.0, 2.41]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 3.4], [-8.5, 3.4]]}
+  - {id: leanto, kind: wall, x: -4.5, y: 0.5, w: 4.5, h: 29.5, status: new, label: "Lean-to ~4.5 x 29.5"}
+  - {id: open_n, kind: opening, x: -0.5, y: 0.7, w: 1, h: 9.1, status: new, label: "Wall cut"}
+  - {id: open_m, kind: opening, x: -0.5, y: 12.2, w: 1, h: 12.6, status: new, label: "Wall cut"}
+  - {id: open_s, kind: opening, x: -0.5, y: 25.9, w: 1, h: 3.9, status: new, label: "Wall cut"}
+  - {id: hop_skid,  kind: box, x: -3, y: 2.8, w: 3, h: 6, status: new, label: "Hop skid 6x3"}
+  - {id: manifold2, kind: box, type: manifold, x: -4.5, y: 9.3, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
+  - {id: cip_cart,  kind: box, x: -4, y: 13.8, w: 4, h: 7, status: new, label: "CIP skid 7x4"}
+  - {id: manifold1, kind: box, type: manifold, x: -4.5, y: 21.33, w: 2, h: 8, status: new, confidence: confirmed, label: "S manifold 8x2"}
+  - {id: pipe_bridge, kind: area, x: -8.5, y: 2.41, w: 4, h: 27.6, label: "Pipe bridge ~4 ft"}
+  - {id: work_strip, kind: area, x: 0, y: 1, w: 2, h: 29, label: "2 ft work strip"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-8.5, 3.16], [-3, 3.16]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-8.5, 12.99], [-4.5, 12.99]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-8.5, 25.33], [-4.5, 25.33]]}

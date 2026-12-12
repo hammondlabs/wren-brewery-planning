@@ -1,0 +1,29 @@
+name: p1-o-hopskid-north
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml, options/p1-m-leanto-6ft.yaml, options/p1-n-pad-at-leanto.yaml]
+title: "Phase 1 / O - Option N with hop skid and centrifuge swapped; manifolds and pad shifted ~6.8 ft north"
+notes:
+  - "Order along the wall, north to south: hop skid (turned), N manifold, CIP cart, S manifold, automation panel, centrifuge. Everything sits tight to the lean-to's 6 ft outer wall."
+  - "The manifold, cart and panel group shifts ~6.8 ft north, and the pad moves with it (still centered on the S manifold, still tight to the lean-to). The existing piping fits as in N."
+  - "The lean-to shortens to ~33 ft and now ends ~5.4 ft from the CO2 vaporizer. The pad's SE corner is ~2 ft from the CO2 tank skid (N was ~0.5 ft)."
+  - "The pad now runs ~4.4 ft north of the building line. Its NW corner sits off the west-lot asphalt, so it needs paving or grading there."
+  - "The hop lines only run a short way down the pad's east edge to the hop skid at the north end."
+  - "Self-supporting lean-to: high-side beam on posts behind the sub panel and the column, plus one at each end."
+items:
+  - {id: cellar, at: [-37.5, -4.38]}
+  - {id: leanto, kind: wall, x: -6, y: 0.5, w: 6, h: 32.8, status: new, label: "Lean-to ~6 x 33"}
+  - {id: open_s, kind: opening, x: -0.5, y: 25.9, w: 1, h: 7.1, status: new, label: "Wall cut"}
+  - {id: hop_skid,  kind: box, x: -6, y: 1.0, w: 6, h: 3, status: new, confidence: estimate, label: "Hop skid 6x3 (turned)"}
+  - {id: manifold2, kind: box, type: manifold, x: -6, y: 4.2, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
+  - {id: cip_cart,  kind: box, x: -6, y: 7.87, w: 4, h: 7, status: new, confidence: estimate, label: "CIP cart 7x4"}
+  - {id: manifold1, kind: box, type: manifold, x: -6, y: 14.54, w: 2, h: 8, status: new, confidence: confirmed, label: "S manifold 8x2"}
+  - {id: plc_panel, kind: box, x: -6, y: 22.74, w: 2, h: 3, status: new, confidence: estimate, label: "Automation panel 3x2"}
+  - {id: centrifuge, status: new, x: -5.9, y: 26.0, w: 5.8, h: 6.6, label: "Centrifuge (Brew 250)"}
+  - {id: aisle_lt, kind: area, x: -2, y: 4.2, w: 2, h: 21.5, label: "2 ft aisle"}
+  - {id: work_strip, kind: area, x: 0, y: 1, w: 2, h: 32, label: "2 ft work strip"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "Hop lines", points: [[-6.7, -3.63], [-6.7, 2.5], [-6, 2.5]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-6.2, 6.2], [-6, 6.2]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-6.2, 18.54], [-6, 18.54]]}
+  - {id: post_s,   kind: box, x: -0.5, y: 32.8, w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: ""}
+  - {id: hi_beam, kind: line, status: new, style: boundary, label: "High-side beam on new posts", points: [[-0.25, 0.75], [-0.25, 33.05]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6, -0.4]]}

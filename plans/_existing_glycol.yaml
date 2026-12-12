@@ -1,0 +1,23 @@
+# Existing glycol supply/return runs, from Bill's SketchUp model (Dec 2026). Generated.
+items:
+  - {id: gly_ex_0, kind: line, style: glycol, label: "Glycol S/R (existing)", points: [[52.7, 5.3], [56.4, 8.9]]}
+  - {id: gly_ex_1, kind: line, style: glycol, label: "", points: [[60.5, 20.2], [74.2, 20.2]]}
+  - {id: gly_ex_2, kind: line, style: glycol, label: "", points: [[21.3, 8.7], [52.7, 8.7]]}
+  - {id: gly_ex_3, kind: line, style: glycol, label: "", points: [[59.2, 19.7], [74.2, 19.7]]}
+  - {id: gly_ex_4, kind: line, style: glycol, label: "", points: [[41.1, 36.6], [70.2, 36.6]]}
+  - {id: gly_ex_5, kind: line, style: glycol, label: "", points: [[41.1, 37.1], [70.2, 37.1]]}
+  - {id: gly_ex_6, kind: line, style: glycol, label: "", points: [[22.1, 17.8], [22.1, 8.2]]}
+  - {id: gly_ex_7, kind: line, style: glycol, label: "", points: [[21.1, 17.3], [21.1, 8.9]]}
+  - {id: gly_ex_8, kind: line, style: glycol, label: "", points: [[56.5, 5.0], [56.5, -0.0]]}
+  - {id: gly_ex_9, kind: line, style: glycol, label: "", points: [[74.6, 36.3], [74.6, 20.0]]}
+  - {id: gly_ex_10, kind: line, style: glycol, label: "", points: [[74.6, 36.8], [74.6, 20.5]]}
+  - {id: gly_ex_11, kind: line, style: glycol, label: "", points: [[55.2, 15.6], [55.2, 0.0]]}
+  - {id: gly_ex_12, kind: line, style: glycol, label: "", points: [[63.9, 37.1], [74.2, 37.1]]}
+  - {id: gly_ex_13, kind: line, style: glycol, label: "", points: [[63.9, 36.6], [74.2, 36.6]]}
+  - {id: gly_ex_14, kind: line, style: glycol, label: "", points: [[22.5, 7.8], [41.9, 7.8]]}
+  - {id: gly_ex_15, kind: line, style: glycol, label: "", points: [[24.9, 20.8], [40.6, 36.6]]}
+  - {id: gly_ex_16, kind: line, style: glycol, label: "", points: [[23.8, 20.3], [40.6, 37.1]]}
+  - {id: gly_ex_17, kind: line, style: glycol, label: "", points: [[21.1, 17.6], [24.0, 20.5]]}
+  - {id: gly_ex_18, kind: line, style: glycol, label: "", points: [[22.2, 18.1], [25.1, 21.0]]}
+  - {id: gly_ex_19, kind: line, style: glycol, label: "", points: [[51.9, -15.1], [56.6, -0.6]]}
+  - {id: gly_ex_20, kind: line, style: glycol, label: "", points: [[52.0, -10.8], [55.3, -0.6]]}

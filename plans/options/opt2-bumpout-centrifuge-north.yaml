@@ -1,0 +1,13 @@
+name: opt2-bumpout-centrifuge-north
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml, options/p1-m-leanto-6ft.yaml, options/p1-n-pad-at-leanto.yaml]
+title: "Option 2 - Bump-out, centrifuge on north end"
+pros:
+  - "Manifold is central."
+  - "Concrete pad sits entirely within the current asphalt."
+cons:
+  - "Hop skid on the south end requires extending or customizing the hop pipes."
+notes:
+  - "Same as working Option N. Self-supporting 6 ft x ~36 ft lean-to; along the wall N to S: centrifuge, N manifold, CIP cart, S manifold, automation panel, hop skid (turned 90 deg)."
+  - "Pad tight to the lean-to and centered on the S manifold; existing outside-to-manifold piping fits without extensions."
+  - "CO2: pad corner ~0.5 ft from the CO2 tank skid; confirm the supplier's clearance."

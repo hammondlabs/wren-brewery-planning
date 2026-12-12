@@ -1,0 +1,20 @@
+name: p1-d-bumpout-south
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-b-bumpout.yaml]
+title: "Phase 1 / D - Option B with the pad shifted south, clearing the CO2 tank"
+notes:
+  - "Same shallow equipment-only bump-out as B, but the pad slides ~12 ft south (south edge in line with the building's south wall)."
+  - "To keep 3 ft around the CO2 tank/vaporizer at the SW corner, the pad also moves out to ~8.5 ft off the wall; a short pipe bridge spans the gap to the bump-out."
+  - "Pad north edge now sits inside the building line, so the NW corner no longer sticks out past the building."
+  - "Setback distances are measured in the auto-report (SETBACK lines)."
+items:
+  - {id: cellar, at: [-40.0, 4.3]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 5.3], [-8.5, 5.3]]}
+  - {id: bumpout, kind: wall, x: -4, y: 10, w: 4, h: 22, status: new, label: "Bump-out ~4x22"}
+  - {id: manifold1, kind: box, type: manifold, x: -3.5, y: 23.2, status: new, label: "M1 beer"}
+  - {id: manifold2, kind: box, type: manifold, x: -3.5, y: 10.9, status: new, label: "M2 CIP/hop"}
+  - {id: work_strip, kind: area, x: 0, y: 10, w: 2, h: 22, label: "2 ft work strip"}
+  - {id: pipe_bridge, kind: area, x: -8.5, y: 10, w: 4.5, h: 22, label: "Pipe bridge"}
+  - {id: cip_cart, kind: box, x: -8, y: 4, w: 2.8, h: 4.5, status: new, confidence: assumed, label: "CIP cart"}
+  - {id: hop_skid, kind: box, x: -4.5, y: 4, w: 3.5, h: 4.5, status: new, confidence: assumed, label: "Dry hop skid"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-8.5, 5.05], [-3, 5.05], [-3, 10.9]]}

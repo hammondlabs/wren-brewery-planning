@@ -1,0 +1,21 @@
+name: p1-k-no-bumpout-straight
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-j-no-bumpout.yaml]
+title: "Phase 1 / K - No bump-out, straight pipes: pad shifted north to the S manifold, N manifold on the CIP row"
+notes:
+  - "Same S manifold as J (inside the west wall, just north of the column). The pad slides ~4.6 ft north so its center aisle lands on the S manifold and the beer lines run straight."
+  - "The CIP row now lands at ~8.4 ft from the NW corner. The N manifold (4x2) sits 6-10 ft, just north of the sub panel (clear by ~0 ft), so the CIP lines run straight too."
+  - "The hop lines run along the pad's north edge, north of the building line, so they still jog ~8 ft on the pipe bridge into the N manifold."
+  - "The pad's NW corner pokes ~2.2 ft north of the west-lot asphalt edge, so it needs a little paving."
+  - "CIP cart and hop skid move south of the S manifold and the automation panel, on the floor just east of the packout end of the canning line. Same 2 ft canning-line nudge as J."
+items:
+  - {id: cellar, at: [-40.0, -2.17]}
+  - {id: manifold2, kind: box, type: manifold, x: 0, y: 6.0, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
+  - {id: work_strip, kind: area, x: 2, y: 6, w: 2, h: 26, label: "2 ft work strip"}
+  - {id: cip_cart, kind: box, x: 10, y: 33, w: 4, h: 7, status: new, confidence: estimate, label: "CIP cart"}
+  - {id: hop_skid, kind: box, x: 10.5, y: 25.5, w: 3, h: 6, status: new, confidence: estimate, label: "Hop skid"}
+  - {id: pipe_bridge, kind: area, x: -8.5, y: -2.17, w: 8.5, h: 27, label: "Pipe bridge ~8.5 ft"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-8.5, -1.42], [-6, -1.42], [-6, 7.0], [0, 7.0]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-8.5, 8.41], [0, 8.41]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-8.5, 20.75], [0, 20.75]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-8.5, -0.4]]}

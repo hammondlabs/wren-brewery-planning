@@ -1,12 +1,18 @@
 name: p1-a-interior-manifold
 extends: baseline
 include: [options/_phase1_common.yaml]
-title: "Phase 1 / A - Manifold inside, along south wall"
+title: "Phase 1 / A - Manifolds inside the west wall (as at prior brewery)"
 notes:
-  - "Manifold sits inside the existing south wall; product lines penetrate the wall to the pad."
-  - "Canning line must relocate BEFORE the cellar can go live (production disruption)."
+  - "Pad position per architect's draft (WHB-CEL-A1.1): east edge on the west wall, north edge ~7.8 ft past the building's north line."
+  - "Both manifolds on the inside face of the west wall, like the prior install. M1 (beer) on the center aisle; M2 (CIP + hop) at the NW corner."
+  - "Conflict: the canning line (rinse > filler > packout) runs along this wall. It must move BEFORE the cellar can go live."
+  - "Manifold 3x8 ft, CIP cart, dry hop skid sizes: assumed."
 items:
-  - {id: manifold, kind: box, type: manifold, x: 30, y: 49, status: new, label: "Manifold (inside)"}
-  - {id: product, kind: line, status: new, style: product, label: "Product lines",
-     points: [[37, 52], [37, 66]]}
-remove: [canning]
+  - {id: manifold1, kind: box, type: manifold, x: 0.5, y: 11.1, status: new, label: "M1 beer"}
+  - {id: manifold2, kind: box, type: manifold, x: 0.5, y: 0.5, status: new, label: "M2 CIP/hop"}
+  - {id: aisle_m, kind: area, x: 3.5, y: 0.5, w: 4, h: 18.6, label: "4 ft aisle"}
+  - {id: cip_cart, kind: box, x: 8, y: 7, w: 3, h: 4.5, status: new, confidence: assumed, label: "CIP cart"}
+  - {id: hop_skid, kind: box, x: 8, y: 12.5, w: 4, h: 5, status: new, confidence: assumed, label: "Dry hop skid"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[0, -7.09], [0.8, -7.09], [0.8, 3]]}
+  - {id: canline_west, status: remove}   # canning line has to be relocated first
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [0, -0.4]]}
