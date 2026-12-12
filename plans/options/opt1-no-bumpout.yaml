@@ -10,14 +10,16 @@ cons:
   - "Ability to use the CIP and centrifuge before the canning line moves may be limited."
   - "Sub panel may need to be moved to avoid interaction with the second manifold."
 notes:
-  - "Pad is in the same spot as Option 2 (east edge ~6 ft off the west wall, centered N-S on Option 2's S manifold). The pipes cross a ~6 ft pipe bridge and enter through cored wall penetrations."
-  - "Manifolds sit on the inside face of the west wall: N manifold (4x2) just south of the sub panel, S manifold (8x2) just north of the building column. Automation panel 3x2 south of the column."
-  - "The beer aisle lands on the column, so the beer lines jog ~4.6 ft north on the bridge. The CIP lines jog ~1.2 ft south. Hop lines wrap the pad's north edge to the N manifold."
+  - "Pad sits the same distance off the west wall as Option 2 (east edge ~6 ft out) but further north, so the CIP row and beer aisle line up straight with the manifolds. The pipes cross a ~6 ft pipe bridge and enter through cored wall penetrations."
+  - "Manifolds on the inside face of the west wall: N manifold (4x2) just north of the sub panel, S manifold (8x2) north of the building column (~0.8 ft clear). Automation panel 3x2 south of the column."
+  - "CIP and beer lines run straight in with no jogs. The hop lines come off the pad's north edge (outside the building line) and turn down to the N manifold."
   - "Canning line shifted ~2 ft east (temporary) for a 2 ft work strip in front of the manifolds. CIP cart and hop skid sit on the floor and connect by hose until the canning line moves for good."
 items:
-  - {id: cellar, at: [-37.5, 2.41]}
-  - {id: pipe_bridge, kind: area, x: -6, y: 2.41, w: 6, h: 24, label: "Pipe bridge ~6 ft"}
-  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-6, 3.16], [-3.5, 3.16], [-3.5, 12.7], [0, 12.7]]}
-  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-6, 12.99], [-2.5, 12.99], [-2.5, 14.2], [0, 14.2]]}
-  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-6, 25.33], [-1.5, 25.33], [-1.5, 20.75], [0, 20.75]]}
-  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 2.41]]}
+  - {id: cellar, at: [-37.5, -2.68]}
+  - {id: manifold2, x: 0, y: 5.9, w: 2, h: 4}
+  - {id: manifold1, x: 0, y: 16.24, w: 2, h: 8}
+  - {id: pipe_bridge, kind: area, x: -6, y: -2.68, w: 6, h: 24, label: "Pipe bridge ~6 ft"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-6, -1.93], [-3, -1.93], [-3, 6.5], [0, 6.5]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-6, 7.9], [0, 7.9]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-6, 20.24], [0, 20.24]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, -2.68]]}

@@ -12,9 +12,9 @@ Plan: `opt1-no-bumpout` (extends `baseline`)
 - Sub panel may need to be moved to avoid interaction with the second manifold.
 
 ## Notes
-- Pad is in the same spot as Option 2 (east edge ~6 ft off the west wall, centered N-S on Option 2's S manifold). The pipes cross a ~6 ft pipe bridge and enter through cored wall penetrations.
-- Manifolds sit on the inside face of the west wall: N manifold (4x2) just south of the sub panel, S manifold (8x2) just north of the building column. Automation panel 3x2 south of the column.
-- The beer aisle lands on the column, so the beer lines jog ~4.6 ft north on the bridge. The CIP lines jog ~1.2 ft south. Hop lines wrap the pad's north edge to the N manifold.
+- Pad sits the same distance off the west wall as Option 2 (east edge ~6 ft out) but further north, so the CIP row and beer aisle line up straight with the manifolds. The pipes cross a ~6 ft pipe bridge and enter through cored wall penetrations.
+- Manifolds on the inside face of the west wall: N manifold (4x2) just north of the sub panel, S manifold (8x2) north of the building column (~0.8 ft clear). Automation panel 3x2 south of the column.
+- CIP and beer lines run straight in with no jogs. The hop lines come off the pad's north edge (outside the building line) and turn down to the N manifold.
 - Canning line shifted ~2 ft east (temporary) for a 2 ft work strip in front of the manifolds. CIP cart and hop skid sit on the floor and connect by hose until the canning line moves for good.
 
 ## Changes vs baseline
@@ -98,22 +98,22 @@ Plan: `opt1-no-bumpout` (extends `baseline`)
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
 | co2_tank |  | 5.5x5.5 ft | (-5.5, 43.5) | existing | confirmed | TBD | TBD | TBD | Liquid CO2 tank (skid 5.5x5.5) |
 | co2_vap |  | 4x4 ft | (-4, 38.5) | existing | confirmed | TBD | TBD | TBD | CO2 vaporizer 4x4 |
-| OFV1 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 42.58) | new | confirmed | TBD | TBD | TBD |  |
-| OFV2 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 32.74) | new | confirmed | TBD | TBD | TBD |  |
-| OFV3 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 17.91) | new | confirmed | TBD | TBD | TBD |  |
-| OFV4 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 8.08) | new | confirmed | TBD | TBD | TBD |  |
-| OFV5 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 42.58) | new | confirmed | TBD | TBD | TBD |  |
-| OFV6 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 32.74) | new | confirmed | TBD | TBD | TBD |  |
-| OFV7 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 17.91) | new | confirmed | TBD | TBD | TBD |  |
-| OFV8 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 8.08) | new | confirmed | TBD | TBD | TBD |  |
-| OBT1 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 42.58) | new | confirmed | TBD | TBD | TBD |  |
-| OBT2 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 32.74) | new | confirmed | TBD | TBD | TBD |  |
-| OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 17.91) | new | confirmed | TBD | TBD | TBD |  |
-| OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 8.08) | new | confirmed | TBD | TBD | TBD |  |
+| OFV1 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 37.49) | new | confirmed | TBD | TBD | TBD |  |
+| OFV2 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 27.65) | new | confirmed | TBD | TBD | TBD |  |
+| OFV3 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 12.82) | new | confirmed | TBD | TBD | TBD |  |
+| OFV4 | ofv120 | 120 BBL, Ø8.33 ft | (-31.83, 2.99) | new | confirmed | TBD | TBD | TBD |  |
+| OFV5 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 37.49) | new | confirmed | TBD | TBD | TBD |  |
+| OFV6 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 27.65) | new | confirmed | TBD | TBD | TBD |  |
+| OFV7 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 12.82) | new | confirmed | TBD | TBD | TBD |  |
+| OFV8 | ofv120 | 120 BBL, Ø8.33 ft | (-22, 2.99) | new | confirmed | TBD | TBD | TBD |  |
+| OBT1 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 37.49) | new | confirmed | TBD | TBD | TBD |  |
+| OBT2 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 27.65) | new | confirmed | TBD | TBD | TBD |  |
+| OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 12.82) | new | confirmed | TBD | TBD | TBD |  |
+| OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-12.17, 2.99) | new | confirmed | TBD | TBD | TBD |  |
 | chiller_new | chiller | 17.92x3.75 ft | (24.4, -13.35) | new | confirmed | 230 | 3 | MCA 214.8 / MOC 299.6 | New chiller GD-50H 17.9x3.75 |
 | panel_new | panel | 3x1 ft | (68.5, -1) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
-| manifold2 | manifold | 2x4 ft | (0, 12.2) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
-| manifold1 | manifold | 2x8 ft | (0, 16.75) | new | confirmed | TBD | TBD | TBD | S manifold 8x2 |
+| manifold2 | manifold | 2x4 ft | (0, 5.9) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
+| manifold1 | manifold | 2x8 ft | (0, 16.24) | new | confirmed | TBD | TBD | TBD | S manifold 8x2 |
 | plc_panel |  | 2x3 ft | (0, 26.2) | new | estimate | TBD | TBD | TBD | Automation panel 3x2 |
 | cip_cart |  | 4x7 ft | (10, 33) | new | estimate | TBD | TBD | TBD | CIP cart (temp, hoses) |
 | hop_skid |  | 3x6 ft | (10.5, 25.5) | new | estimate | TBD | TBD | TBD | Hop skid (temp, hoses) |
@@ -122,9 +122,8 @@ Plan: `opt1-no-bumpout` (extends `baseline`)
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - TIGHT: ro to chiller_new clear gap 1.3 ft (< 4.0 ft wanted)
-- TIGHT: co2_tank to OBT1 clear gap 2.6 ft (< 3.0 ft wanted)
-- TIGHT: cellar_pad to co2_tank clear gap 0.5 ft (< 3.0 ft wanted)
+- TIGHT: cellar_pad to co2_tank clear gap 0.6 ft (< 3.0 ft wanted)
 - TIGHT: cellar_pad to co2_vap clear gap 2.0 ft (< 3.0 ft wanted)
-- SETBACK: cellar_pad to property line: 21.9 ft (closest pad corner)
-- SETBACK: cellar_pad to outer dashed line: 11.5 ft (closest pad corner)
-- SETBACK: cellar_pad to inner dashed line (assumed setback): 6.8 ft (closest pad corner)
+- SETBACK: cellar_pad to property line: 22.8 ft (closest pad corner)
+- SETBACK: cellar_pad to outer dashed line: 12.4 ft (closest pad corner)
+- SETBACK: cellar_pad to inner dashed line (assumed setback): 7.7 ft (closest pad corner)
