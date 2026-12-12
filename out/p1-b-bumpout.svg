@@ -1,54 +1,54 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2330" height="1160" viewBox="0 0 2330 1160" font-family="Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="2330" height="1840" viewBox="0 0 2330 1840" font-family="Helvetica, Arial, sans-serif">
 <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#bbb" stroke-width="1"/></pattern></defs>
 <rect width="100%" height="100%" fill="white"/>
 <text x="60" y="32" font-size="20" font-weight="bold">Phase 1 / B - Shallow bump-out (equipment only) on the west wall</text>
-<line x1="60" y1="100" x2="60" y2="1100" stroke="#eee"/>
+<line x1="60" y1="100" x2="60" y2="1780" stroke="#eee"/>
 <text x="62" y="97" font-size="9" fill="#aaa">-80'</text>
-<line x1="140" y1="100" x2="140" y2="1100" stroke="#eee"/>
+<line x1="140" y1="100" x2="140" y2="1780" stroke="#eee"/>
 <text x="142" y="97" font-size="9" fill="#aaa">-70'</text>
-<line x1="220" y1="100" x2="220" y2="1100" stroke="#eee"/>
+<line x1="220" y1="100" x2="220" y2="1780" stroke="#eee"/>
 <text x="222" y="97" font-size="9" fill="#aaa">-60'</text>
-<line x1="300" y1="100" x2="300" y2="1100" stroke="#eee"/>
+<line x1="300" y1="100" x2="300" y2="1780" stroke="#eee"/>
 <text x="302" y="97" font-size="9" fill="#aaa">-50'</text>
-<line x1="380" y1="100" x2="380" y2="1100" stroke="#eee"/>
+<line x1="380" y1="100" x2="380" y2="1780" stroke="#eee"/>
 <text x="382" y="97" font-size="9" fill="#aaa">-40'</text>
-<line x1="460" y1="100" x2="460" y2="1100" stroke="#eee"/>
+<line x1="460" y1="100" x2="460" y2="1780" stroke="#eee"/>
 <text x="462" y="97" font-size="9" fill="#aaa">-30'</text>
-<line x1="540" y1="100" x2="540" y2="1100" stroke="#eee"/>
+<line x1="540" y1="100" x2="540" y2="1780" stroke="#eee"/>
 <text x="542" y="97" font-size="9" fill="#aaa">-20'</text>
-<line x1="620" y1="100" x2="620" y2="1100" stroke="#eee"/>
+<line x1="620" y1="100" x2="620" y2="1780" stroke="#eee"/>
 <text x="622" y="97" font-size="9" fill="#aaa">-10'</text>
-<line x1="700" y1="100" x2="700" y2="1100" stroke="#eee"/>
+<line x1="700" y1="100" x2="700" y2="1780" stroke="#eee"/>
 <text x="702" y="97" font-size="9" fill="#aaa">0'</text>
-<line x1="780" y1="100" x2="780" y2="1100" stroke="#eee"/>
+<line x1="780" y1="100" x2="780" y2="1780" stroke="#eee"/>
 <text x="782" y="97" font-size="9" fill="#aaa">10'</text>
-<line x1="860" y1="100" x2="860" y2="1100" stroke="#eee"/>
+<line x1="860" y1="100" x2="860" y2="1780" stroke="#eee"/>
 <text x="862" y="97" font-size="9" fill="#aaa">20'</text>
-<line x1="940" y1="100" x2="940" y2="1100" stroke="#eee"/>
+<line x1="940" y1="100" x2="940" y2="1780" stroke="#eee"/>
 <text x="942" y="97" font-size="9" fill="#aaa">30'</text>
-<line x1="1020" y1="100" x2="1020" y2="1100" stroke="#eee"/>
+<line x1="1020" y1="100" x2="1020" y2="1780" stroke="#eee"/>
 <text x="1022" y="97" font-size="9" fill="#aaa">40'</text>
-<line x1="1100" y1="100" x2="1100" y2="1100" stroke="#eee"/>
+<line x1="1100" y1="100" x2="1100" y2="1780" stroke="#eee"/>
 <text x="1102" y="97" font-size="9" fill="#aaa">50'</text>
-<line x1="1180" y1="100" x2="1180" y2="1100" stroke="#eee"/>
+<line x1="1180" y1="100" x2="1180" y2="1780" stroke="#eee"/>
 <text x="1182" y="97" font-size="9" fill="#aaa">60'</text>
-<line x1="1260" y1="100" x2="1260" y2="1100" stroke="#eee"/>
+<line x1="1260" y1="100" x2="1260" y2="1780" stroke="#eee"/>
 <text x="1262" y="97" font-size="9" fill="#aaa">70'</text>
-<line x1="1340" y1="100" x2="1340" y2="1100" stroke="#eee"/>
+<line x1="1340" y1="100" x2="1340" y2="1780" stroke="#eee"/>
 <text x="1342" y="97" font-size="9" fill="#aaa">80'</text>
-<line x1="1420" y1="100" x2="1420" y2="1100" stroke="#eee"/>
+<line x1="1420" y1="100" x2="1420" y2="1780" stroke="#eee"/>
 <text x="1422" y="97" font-size="9" fill="#aaa">90'</text>
-<line x1="1500" y1="100" x2="1500" y2="1100" stroke="#eee"/>
+<line x1="1500" y1="100" x2="1500" y2="1780" stroke="#eee"/>
 <text x="1502" y="97" font-size="9" fill="#aaa">100'</text>
-<line x1="1580" y1="100" x2="1580" y2="1100" stroke="#eee"/>
+<line x1="1580" y1="100" x2="1580" y2="1780" stroke="#eee"/>
 <text x="1582" y="97" font-size="9" fill="#aaa">110'</text>
-<line x1="1660" y1="100" x2="1660" y2="1100" stroke="#eee"/>
+<line x1="1660" y1="100" x2="1660" y2="1780" stroke="#eee"/>
 <text x="1662" y="97" font-size="9" fill="#aaa">120'</text>
-<line x1="1740" y1="100" x2="1740" y2="1100" stroke="#eee"/>
+<line x1="1740" y1="100" x2="1740" y2="1780" stroke="#eee"/>
 <text x="1742" y="97" font-size="9" fill="#aaa">130'</text>
-<line x1="1820" y1="100" x2="1820" y2="1100" stroke="#eee"/>
+<line x1="1820" y1="100" x2="1820" y2="1780" stroke="#eee"/>
 <text x="1822" y="97" font-size="9" fill="#aaa">140'</text>
-<line x1="1900" y1="100" x2="1900" y2="1100" stroke="#eee"/>
+<line x1="1900" y1="100" x2="1900" y2="1780" stroke="#eee"/>
 <text x="1902" y="97" font-size="9" fill="#aaa">150'</text>
 <line x1="60" y1="100" x2="1940" y2="100" stroke="#eee"/>
 <text x="62" y="98" font-size="9" fill="#aaa">-50'</text>
@@ -76,7 +76,27 @@
 <text x="62" y="978" font-size="9" fill="#aaa">60'</text>
 <line x1="60" y1="1060" x2="1940" y2="1060" stroke="#eee"/>
 <text x="62" y="1058" font-size="9" fill="#aaa">70'</text>
-<clipPath id="plan"><rect x="60" y="100" width="1880" height="1000"/></clipPath><g clip-path="url(#plan)">
+<line x1="60" y1="1140" x2="1940" y2="1140" stroke="#eee"/>
+<text x="62" y="1138" font-size="9" fill="#aaa">80'</text>
+<line x1="60" y1="1220" x2="1940" y2="1220" stroke="#eee"/>
+<text x="62" y="1218" font-size="9" fill="#aaa">90'</text>
+<line x1="60" y1="1300" x2="1940" y2="1300" stroke="#eee"/>
+<text x="62" y="1298" font-size="9" fill="#aaa">100'</text>
+<line x1="60" y1="1380" x2="1940" y2="1380" stroke="#eee"/>
+<text x="62" y="1378" font-size="9" fill="#aaa">110'</text>
+<line x1="60" y1="1460" x2="1940" y2="1460" stroke="#eee"/>
+<text x="62" y="1458" font-size="9" fill="#aaa">120'</text>
+<line x1="60" y1="1540" x2="1940" y2="1540" stroke="#eee"/>
+<text x="62" y="1538" font-size="9" fill="#aaa">130'</text>
+<line x1="60" y1="1620" x2="1940" y2="1620" stroke="#eee"/>
+<text x="62" y="1618" font-size="9" fill="#aaa">140'</text>
+<line x1="60" y1="1700" x2="1940" y2="1700" stroke="#eee"/>
+<text x="62" y="1698" font-size="9" fill="#aaa">150'</text>
+<line x1="60" y1="1780" x2="1940" y2="1780" stroke="#eee"/>
+<text x="62" y="1778" font-size="9" fill="#aaa">160'</text>
+<clipPath id="plan"><rect x="60" y="100" width="1880" height="1680"/></clipPath><g clip-path="url(#plan)">
+<polygon points="467.2,296.8 1422.4,251.2 1741.6,236.0 1741.6,901.6 1901.6,901.6 1902.4,1312.0 1888.0,1325.6 1586.4,1325.6 1546.4,1365.6 1546.4,1469.6 1258.4,1469.6 1258.4,1721.6 1066.4,1721.6 1066.4,1444 1048.0,1384.0 1000.0,1342.4 940,1326.4 544.0,1327.2 543.2,903.2 316.0,896.8 315.2,500 467.2,500 467.2,296.8" fill="#b0b0b0" fill-opacity="0.25" stroke="#8a8a8a" stroke-width="1"/>
+<text x="324" y="484" font-size="10" fill="#666">Asphalt (2010 grading plan)</text>
 <rect x="1244.8" y="800.8" width="56" height="89.6" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1248.8" y="812.8" font-size="10" fill="#777">Lab (open)</text>
 <rect x="1236" y="508" width="128" height="112" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
@@ -97,8 +117,8 @@
 <text x="1420.0" y="528" font-size="10" fill="#777">Patio (tables, shade sail, fence)</text>
 <rect x="1046.4" y="903.2" width="108.0" height="172.0" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1050.4" y="915.2" font-size="10" fill="#777">Dumpster enclosure</text>
-<rect x="300" y="460" width="396.0" height="480" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
-<text x="304" y="472" font-size="10" fill="#777">West side: asphalt today</text>
+<rect x="700" y="398.4" width="184" height="101.6" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="704" y="410.4" font-size="10" fill="#777"></text>
 <rect x="308" y="503.2" width="140.0" height="360" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="312" y="515.2" font-size="10" fill="#777">Parking stalls per arch draft (approx)</text>
 <rect x="700" y="508" width="16" height="148.0" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
@@ -111,8 +131,8 @@
 <text x="1306.8" y="814.8" font-size="11" fill="#333">Bath</text>
 <rect x="1357.6" y="718.4" width="50.4" height="172.0" fill="none" stroke="#333" stroke-width="4"/>
 <text x="1363.6" y="732.4" font-size="11" fill="#333">Office (open)</text>
-<rect x="715.2" y="319.2" width="168.8" height="176.8" fill="none" stroke="#333" stroke-width="4" stroke-dasharray="6 4"/>
-<text x="721.2" y="333.2" font-size="11" fill="#333">Cold box</text>
+<rect x="715.2" y="279.2" width="168.8" height="216.8" fill="none" stroke="#333" stroke-width="4" stroke-dasharray="6 4"/>
+<text x="721.2" y="293.2" font-size="11" fill="#333">Cold box</text>
 <rect x="668" y="508" width="32" height="148.0" fill="#f3f7fd" stroke="#1f6fd1" stroke-width="4"/>
 <text x="674" y="522" font-size="11" fill="#1f6fd1">Bump-out ~4x18.5</text>
 <rect x="416.0" y="437.28" width="252.0" height="366.64" fill="url(#hatch)" stroke="#1f6fd1" stroke-width="1.5"/>
@@ -228,8 +248,8 @@
 <text x="1140.0" y="472.8" font-size="10" fill="#333">Swamp cooler</text>
 <rect x="1009.6" y="467.2" width="62.4" height="32.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1076.0" y="487.6" font-size="10" fill="#333">Air compressor encl.</text>
-<rect x="820" y="247.2" width="64" height="64" fill="#e07b00" fill-opacity="0.12" stroke="#e07b00" stroke-width="2"/>
-<text x="888" y="283.2" font-size="10" fill="#e07b00">RO tank relocated (NW of new chiller)</text>
+<rect x="888.0" y="276.8" width="64" height="64" fill="#e07b00" fill-opacity="0.12" stroke="#e07b00" stroke-width="2"/>
+<text x="956.0" y="312.8" font-size="10" fill="#e07b00">RO tank relocated (corner of cold box + asphalt edge)</text>
 <rect x="1236" y="483.2" width="104" height="16.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1344" y="495.6" font-size="10" fill="#333">Ext. elec panels / SES</text>
 <rect x="1242.4" y="348.8" width="56.8" height="50.4" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -345,8 +365,8 @@
 <text x="618.64" y="482.64" font-size="12" font-weight="bold" text-anchor="middle" fill="#1f6fd1">OBT4</text>
 <text x="618.64" y="494.64" font-size="9" text-anchor="middle" fill="#1f6fd1">120 BBL</text>
 </g>
-<rect x="60" y="1138" width="80" height="6" fill="#333"/><rect x="140" y="1138" width="80" height="6" fill="white" stroke="#333"/>
-<text x="60" y="1134" font-size="10">0</text><text x="220" y="1134" font-size="10" text-anchor="end">20 ft</text>
+<rect x="60" y="1818" width="80" height="6" fill="#333"/><rect x="140" y="1818" width="80" height="6" fill="white" stroke="#333"/>
+<text x="60" y="1814" font-size="10">0</text><text x="220" y="1814" font-size="10" text-anchor="end">20 ft</text>
 <text x="1980" y="100" font-size="12" fill="#333" font-weight="bold">LEGEND</text>
 <text x="1980" y="116" font-size="11" fill="#333">■ existing</text>
 <text x="1980" y="131" font-size="11" fill="#1f6fd1">■ new</text>
@@ -382,6 +402,6 @@
 <text x="1980" y="578" font-size="10" fill="#333">(closest pad corner)</text>
 <text x="1980" y="592" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
 <text x="1980" y="606" font-size="10" fill="#333">setback): 10.6 ft (closest pad corner)</text>
-<text x="1980" y="630" font-size="9" fill="#888">rendered 2026-12-12 from d73b1c2 - ROUGH PLANNING</text>
+<text x="1980" y="630" font-size="9" fill="#888">rendered 2026-12-12 from c1c0d99 - ROUGH PLANNING</text>
 <text x="1980" y="643" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>
