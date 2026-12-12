@@ -77,7 +77,7 @@ Plan: `p1-n-pad-at-leanto` (extends `baseline`)
 | cl_filler |  | 4x8 ft | (2, 15.5) | existing | estimate | TBD | TBD | TBD | Filler |
 | cl_paktec |  | 2.4x7 ft | (2.8, 23.5) | existing | estimate | TBD | TBD | TBD | Conveyor + PakTech |
 | cl_packout |  | 4x4 ft | (2, 36.5) | existing | estimate | TBD | TBD | TBD | Packout table |
-| centrifuge |  | 5.8x6.6 ft | (-5.9, 2.2) | move | confirmed | TBD | TBD | 21 kW + 4 kW (TBD) | Centrifuge (Brew 250) |
+| centrifuge |  | 5.8x6.6 ft | (-5.9, 2.2) | new | confirmed | TBD | TBD | 21 kW + 4 kW (TBD) | Centrifuge (Brew 250) |
 | subpanel_w |  | 0.8x2 ft | (0.2, 10) | existing | confirmed | TBD | TBD | TBD | Sub panel (canning/depal/cartoner) |
 | column_w |  | 1x0.67 ft | (0, 25) | existing | confirmed | TBD | TBD | TBD | Bldg column |
 | pallet_rack |  | 3.6x9.5 ft | (84, 11.3) | existing | confirmed | TBD | TBD | TBD | Rack |
