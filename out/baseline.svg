@@ -234,7 +234,7 @@
 <text x="1076.0" y="487.6" font-size="10" fill="#333">Air compressor encl.</text>
 <rect x="889.6" y="352.0" width="64" height="64" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="957.6" y="388.0" font-size="10" fill="#333">RO holding tank</text>
-<rect x="1236" y="483.2" width="104" height="16.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
+<rect x="1276" y="483.2" width="64" height="16.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1344" y="495.6" font-size="10" fill="#333">Ext. elec panels / SES</text>
 <rect x="1242.4" y="348.8" width="56.8" height="50.4" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1303.1999999999998" y="378.0" font-size="10" fill="#333">Utility transformer</text>
@@ -328,6 +328,6 @@
 <text x="1980" y="464" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
 <text x="1980" y="480" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.6 ft (&lt;</text>
 <text x="1980" y="494" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="518" font-size="9" fill="#888">rendered 2026-12-12 from 5742fda - ROUGH PLANNING</text>
+<text x="1980" y="518" font-size="9" fill="#888">rendered 2026-12-12 from b466389 - ROUGH PLANNING</text>
 <text x="1980" y="531" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

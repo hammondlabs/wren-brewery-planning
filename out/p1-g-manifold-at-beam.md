@@ -76,7 +76,7 @@ Plan: `p1-g-manifold-at-beam` (extends `baseline`)
 | swamp_cooler |  | 4x6 ft | (50.3, -6) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
 | air_comp |  | 7.8x4.1 ft | (38.7, -4.1) | existing | confirmed | TBD | TBD | TBD | Air compressor encl. |
 | ro |  | 8x8 ft | (23.5, -22.6) | move | confirmed | TBD | TBD | TBD | RO tank relocated (behind new chiller) |
-| ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
+| ext_panels |  | 8x2.1 ft | (72, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
 | co2_tank |  | 5.5x5.5 ft | (-5.5, 43.5) | existing | confirmed | TBD | TBD | TBD | Liquid CO2 tank (skid 5.5x5.5) |
@@ -94,16 +94,18 @@ Plan: `p1-g-manifold-at-beam` (extends `baseline`)
 | OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-14.67, 17.91) | new | confirmed | TBD | TBD | TBD |  |
 | OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-14.67, 8.08) | new | confirmed | TBD | TBD | TBD |  |
 | chiller_new | chiller | 17.92x3.75 ft | (24.4, -13.35) | new | confirmed | 230 | 3 | MCA 214.8 / MOC 299.6 | New chiller GD-50H 17.9x3.75 |
-| panel_new | panel | 3x1 ft | (84.6, -1) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
+| panel_new | panel | 3x1 ft | (68.5, -1) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
 | hop_skid |  | 3x6 ft | (-3, 2.8) | new | confirmed | TBD | TBD | TBD | Hop skid 6x3 |
 | manifold2 | manifold | 2x4 ft | (-4.5, 9.3) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
 | cip_cart |  | 4x7 ft | (-4, 13.8) | new | confirmed | TBD | TBD | TBD | CIP skid 7x4 |
 | manifold1 | manifold | 2x8 ft | (-4.5, 21.33) | new | confirmed | TBD | TBD | TBD | S manifold 8x2 |
 
 ## Auto checks
+- TIGHT: panels_inside to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - TIGHT: ro to chiller_new clear gap 1.3 ft (< 4.0 ft wanted)
+- TIGHT: ext_panels to panel_new clear gap 0.5 ft (< 3.0 ft wanted)
 - SETBACK: cellar_pad to property line: 19.4 ft (closest pad corner)
 - SETBACK: cellar_pad to outer dashed line: 9.1 ft (closest pad corner)
 - SETBACK: cellar_pad to inner dashed line (assumed setback): 4.3 ft (closest pad corner)
