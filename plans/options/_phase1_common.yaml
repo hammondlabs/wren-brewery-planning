@@ -33,7 +33,7 @@ items:
   - {id: chiller_new, kind: box, type: chiller, x: 24.4, y: -13.35, w: 17.92, h: 3.75, status: new, confidence: confirmed,
      label: "New chiller GD-50H 17.9x3.75", volts: 230, phase: 3, amps: "MCA 214.8 / MOC 299.6"}
   - {id: ro, status: move, x: 23.5, y: -22.6, label: "RO tank relocated (behind new chiller)"}
-  - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}
+  - {id: panel_new, kind: box, type: panel, x: 84.6, y: -1, status: new, label: "New panel (or SES spaces?)"}   # Bill: east of the existing electrical, past the N man door
   # New glycol S/R (Bill, Dec 11): off the new chiller south, jog east to hit the north wall just west of the
   # 10 ft rollup, then west along the wall (up over the cold box) to the outdoor cellar. Each option sets the last leg.
   - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (along N wall, over cold box)",
