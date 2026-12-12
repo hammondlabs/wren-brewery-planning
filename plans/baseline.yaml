@@ -65,8 +65,35 @@ items:
   - {id: brewhouse2, kind: box, x: 29.5, y: 36.2, w: 8, h: 9.2, label: ""}
   - {id: boiler,  kind: box, x: 23.5, y: 35.4, w: 4, h: 9, label: "Boiler"}
   - {id: wrapper, kind: box, x: 16.2, y: 37.5, w: 6.7, h: 9, label: "Pallet wrapper"}
-  - {id: can_north, kind: box, x: 4, y: 1, w: 17, h: 4.5, label: "Depal + conveyor (over cold box door)"}
-  - {id: can_west,  kind: box, x: 2, y: 6, w: 5, h: 26, label: "Rinse>filler>PakTech>packout"}   # Bill: 2 ft to the wall at the closest point
+  # Canning line, broken into components (Bill, Dec 11) so it can be rearranged. Order: depal -> overhead
+  # single-file conveyor (~10 ft up, over the cold box door) -> 90 deg single-file turn -> twist rinser (drops
+  # cans to the filler) -> filler -> PakTech conveyor -> swap space (labeler / cartoner / nothing) -> packout -> pallets.
+  # Only the CAN-I-BUS size is from the maker (skafabricating.com, mid/high trim 78.5"L x 108.5"W x 144"H,
+  # base trim 72"L x 51"W). Everything else is assumed and sized to the existing 26 ft run, 2 ft off the wall.
+  - id: canline_north
+    kind: group
+    pad: false
+    at: [0, 0]
+    items:
+      - {id: cl_depal, kind: box, cluster: canline, x: 11.9, y: 1, w: 9.04, h: 6.54, label: "CAN-I-BUS depal (mid/high trim?)"}
+      - {id: cl_overhead, kind: box, cluster: canline, x: 4.5, y: 2.6, w: 7.4, h: 0.6, confidence: estimate, clearance: 0, label: "Single-file conveyor, overhead ~10 ft"}
+  - id: canline_west
+    kind: group
+    pad: false
+    at: [0, 0]
+    items:
+      - {id: cl_turn, kind: box, cluster: canline, x: 3.0, y: 2.3, w: 1.5, h: 1.5, confidence: estimate, clearance: 0, label: "90 deg turn"}
+      - {id: cl_twist, kind: box, cluster: canline, x: 3.0, y: 3.8, w: 1.5, h: 3.2, confidence: estimate, clearance: 0, label: "Twist rinser (drop to filler)"}
+      - {id: cl_filler, kind: box, cluster: canline, x: 2, y: 7, w: 4, h: 8, confidence: estimate, clearance: 0, label: "Filler"}
+      - {id: cl_paktec, kind: box, cluster: canline, x: 2.8, y: 15, w: 2.4, h: 7, confidence: estimate, clearance: 0, label: "Conveyor + PakTech"}
+      - {id: cl_swap, kind: area, x: 2, y: 22, w: 5, h: 6, label: "Swap: labeler/cartoner/none"}
+      - {id: cl_packout, kind: box, cluster: canline, x: 2, y: 28, w: 4, h: 4, confidence: estimate, clearance: 0, label: "Packout table"}
+      - {id: cl_pallet1, kind: box, cluster: co2, x: 2, y: 32.5, w: 3.33, h: 4, confidence: estimate, clearance: 0, label: "Pallet (filled)"}
+      - {id: cl_pallet2, kind: box, cluster: co2, x: 2, y: 37, w: 3.33, h: 4, confidence: estimate, clearance: 0, label: "Pallet (filled)"}
+  # (pallets share the CO2 cluster only to silence across-the-wall clearance flags)
+  # Alfa Laval Brew 250 centrifuge: module ~2020 x 1764 mm (6.6 x 5.8 ft), 6.7 ft H, ~4850 lb, 21 kW + 4 kW solids pump
+  # (Alfa Laval product sheet). Temporary spot next to the canning line; permanent spot TBD with the canning line move.
+  - {id: centrifuge, kind: box, x: 11, y: 15, w: 6.6, h: 5.8, status: new, label: "Centrifuge (Brew 250)", amps: "21 kW + 4 kW (TBD)"}
   # fixed objects on the inside face of the west wall (Bill, Dec 11): measured from the NW / SW inside corners
   - {id: subpanel_w, kind: box, x: 0.2, y: 10, w: 0.8, h: 2, clearance: 0, label: "Sub panel (canning/depal/cartoner)"}
   - {id: column_w, kind: box, x: 0, y: 25, w: 1, h: 0.67, label: "Bldg column"}
