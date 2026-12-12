@@ -69,7 +69,7 @@ items:
   # single-file conveyor (~10 ft up, over the cold box door) -> 90 deg single-file turn -> twist rinser (drops
   # cans to the filler) -> filler -> PakTech conveyor -> swap space (labeler / cartoner / nothing) -> packout -> pallets.
   # CAN-I-BUS base trim 72"L x 51"W x 138.6"H (skafabricating.com; Bill: probably base trim). Bill: the 90 deg turn
-  # is a 3-4 ft radius, the twist rinser is long, and the filler sits next to the building column. Other sizes are assumed.
+  # is a 3-4 ft radius, the twist rinser is long, and the filler ends ~1.5 ft short of the building column. Other sizes are assumed.
   - id: canline_north
     kind: group
     pad: false
@@ -83,11 +83,11 @@ items:
     at: [0, 0]
     items:
       - {id: cl_turn, kind: box, cluster: canline, zone: inside, x: 2, y: 2, w: 3.5, h: 3.5, confidence: estimate, clearance: 0, label: "90 deg turn, ~3.5 ft radius"}
-      - {id: cl_twist, kind: box, cluster: canline, zone: inside, x: 3, y: 5.5, w: 1.5, h: 16, confidence: estimate, clearance: 0, label: "Twist rinser (drops ~10 ft to filler)"}
-      - {id: cl_filler, kind: box, cluster: canline, zone: inside, x: 2, y: 21.5, w: 4, h: 8, confidence: estimate, clearance: 0, label: "Filler (at column)"}
-      - {id: cl_paktec, kind: box, cluster: canline, zone: inside, x: 2.8, y: 29.5, w: 2.4, h: 7, confidence: estimate, clearance: 0, label: "Conveyor + PakTech"}
-      - {id: cl_swap, kind: area, x: 2, y: 36.5, w: 5, h: 6, label: "Swap: labeler/cartoner/none"}
-      - {id: cl_packout, kind: box, cluster: canline, zone: inside, x: 2, y: 42.5, w: 4, h: 4, confidence: estimate, clearance: 0, label: "Packout table"}
+      - {id: cl_twist, kind: box, cluster: canline, zone: inside, x: 3, y: 5.5, w: 1.5, h: 10, confidence: estimate, clearance: 0, label: "Twist rinser (drops ~10 ft to filler)"}
+      - {id: cl_filler, kind: box, cluster: canline, zone: inside, x: 2, y: 15.5, w: 4, h: 8, confidence: estimate, clearance: 0, label: "Filler"}
+      - {id: cl_paktec, kind: box, cluster: canline, zone: inside, x: 2.8, y: 23.5, w: 2.4, h: 7, confidence: estimate, clearance: 0, label: "Conveyor + PakTech"}
+      - {id: cl_swap, kind: area, x: 2, y: 30.5, w: 5, h: 6, label: "Swap: labeler/cartoner/none"}
+      - {id: cl_packout, kind: box, cluster: canline, zone: inside, x: 2, y: 36.5, w: 4, h: 4, confidence: estimate, clearance: 0, label: "Packout table"}
   # Alfa Laval Brew 250 centrifuge: module ~2020 x 1764 mm (6.6 x 5.8 ft), 6.7 ft H, ~4850 lb, 21 kW + 4 kW solids pump
   # (Alfa Laval product sheet). Temporary spot next to the canning line; permanent spot TBD with the canning line move.
   - {id: centrifuge, kind: box, x: 11, y: 15, w: 6.6, h: 5.8, status: new, label: "Centrifuge (Brew 250)", amps: "21 kW + 4 kW (TBD)"}
