@@ -79,6 +79,7 @@ items:
   # ================= exterior north (SketchUp) =================
   - {id: chiller, kind: box, x: 46.3, y: -16.1, w: 16.5, h: 6.5, clearance: 4, label: "Glycol chiller (current)"}
   - {id: old_chiller_pad, kind: area, x: 58, y: -7.6, w: 9.8, h: 4.4, label: "Old chiller pad (empty)"}
+  - {id: v_old_iso, kind: valve, dir: v, x: 53.6, y: -8.6, label: "Existing isolation valves"}   # Bill: on the run between chiller and swamp cooler
   - {id: swamp_cooler, kind: box, x: 50.3, y: -6, w: 4, h: 6, label: "Swamp cooler"}
   - {id: air_comp, kind: box, x: 38.7, y: -4.1, w: 7.8, h: 4.1, label: "Air compressor encl."}
   - {id: ro, kind: box, x: 23.7, y: -18.5, w: 8, h: 8, label: "RO holding tank"}

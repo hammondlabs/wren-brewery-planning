@@ -70,7 +70,9 @@ def resolve(item, offset=(0, 0)):
         for k in ("w", "h", "clearance", "confidence"):
             if k in spec: it.setdefault(k, spec[k])
         it.setdefault("label", spec.get("label", it["id"]))
-    if kind in ("box", "wall", "opening", "area", "door", "pad"):
+    if kind == "valve":
+        it.setdefault("w", 1.0); it.setdefault("h", 1.0)
+    if kind in ("box", "wall", "opening", "area", "door", "pad", "valve"):
         it["x"] += ox; it["y"] += oy
         it.setdefault("confidence", "confirmed")
         return [it]
@@ -216,7 +218,7 @@ def render_svg(plan, items, warnings, stamp):
         a(f'<text x="{X(minx)+2}" y="{Y(gy)-2}" font-size="9" fill="#aaa">{gy}\'</text>')
 
     a(f'<clipPath id="plan"><rect x="{X(minx)}" y="{Y(miny)}" width="{(maxx-minx)*PX}" height="{(maxy-miny)*PX}"/></clipPath><g clip-path="url(#plan)">')
-    order = {"surface": -1, "area": 0, "wall": 1, "pad": 2, "opening": 3, "door": 3, "line": 4, "box": 5, "tank": 6}
+    order = {"surface": -1, "area": 0, "wall": 1, "pad": 2, "opening": 3, "door": 3, "line": 4, "valve": 4.5, "box": 5, "tank": 6}
     for it in sorted(items, key=lambda i: order[i["kind"]]):
         c = STATUS_COLOR[it["status"]]
         unsure = it.get("confidence", "confirmed") != "confirmed"
@@ -248,6 +250,15 @@ def render_svg(plan, items, warnings, stamp):
             a(f'<polygon points="{pts}" fill="{it.get('fill', '#b0b0b0')}" fill-opacity="0.25" stroke="#8a8a8a" stroke-width="1"/>')
             lx, ly = it.get("label_at", it["points"][0])
             a(f'<text x="{X(lx)}" y="{Y(ly)}" font-size="10" fill="#666">{esc(it.get("label", it["id"]))}</text>')
+        elif k == "valve":  # bowtie at x,y; dir h (flow E-W) or v (flow N-S)
+            cx, cy, r = X(it["x"]), Y(it["y"]), 0.6 * PX
+            if it.get("dir", "h") == "h":
+                pts = f"{cx-r},{cy-r} {cx+r},{cy+r} {cx+r},{cy-r} {cx-r},{cy+r}"
+            else:
+                pts = f"{cx-r},{cy-r} {cx+r},{cy-r} {cx-r},{cy+r} {cx+r},{cy+r}"
+            a(f'<polygon points="{pts}" fill="white" stroke="{c}" stroke-width="1.5"/>')
+            if it.get("label"):
+                a(f'<text x="{cx+r+3}" y="{cy+3}" font-size="9" fill="{c}">{esc(it["label"])}</text>')
         elif k == "line":
             col = LINE_COLOR.get(it.get("style"), c)
             pts = " ".join(f"{X(x)},{Y(y)}" for x, y in it["points"])
@@ -335,7 +346,7 @@ def render_dxf(items, path):
         if k == "tank":
             msp.add_circle((it["cx"], -it["cy"]), it["d"] / 2, dxfattribs={"layer": layer})
             msp.add_text(it["id"], height=1, dxfattribs={"layer": layer}).set_placement((it["cx"], -it["cy"]))
-        elif k in ("box", "wall", "pad", "opening", "area", "door"):
+        elif k in ("box", "wall", "pad", "opening", "area", "door", "valve"):
             x, y, w, h = it["x"], -it["y"], it["w"], it["h"]
             msp.add_lwpolyline([(x, y), (x + w, y), (x + w, y - h), (x, y - h)], close=True, dxfattribs={"layer": layer})
             msp.add_text(it.get("label", it["id"]), height=0.8, dxfattribs={"layer": layer}).set_placement((x + 0.5, y - 1.2))

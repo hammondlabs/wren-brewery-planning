@@ -34,6 +34,12 @@ items:
      label: "New chiller GD-50H 17.9x3.75", volts: 230, phase: 3, amps: "MCA 214.8 / MOC 299.6"}
   - {id: ro, status: move, x: 23.5, y: -22.6, label: "RO tank relocated (behind new chiller)"}
   - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}
-  - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (route TBD)",
-     points: [[25.5, -15], [-15, -15], [-15, -7.84]]}
+  # New glycol S/R (Bill, Dec 11): off the new chiller south, jog east to hit the north wall just west of the
+  # 10 ft rollup, then west along the wall (up over the cold box) to the outdoor cellar. Each option sets the last leg.
+  - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (along N wall, over cold box)",
+     points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [0, -0.4]]}
+  - {id: v_new_iso, kind: valve, dir: v, x: 25.5, y: -8.6, status: new, label: "Isolation valves (S+R)"}
+  # Crossover between the two chillers' S/R, brewery side of both chillers' isolation valves.
+  - {id: gly_cross, kind: line, status: new, style: glycol, label: "", points: [[25.5, -7.5], [53.4, -7.5]]}
+  - {id: v_cross, kind: valve, x: 47.5, y: -7.5, status: new, label: "Crossover valves"}
   - {id: arch_parking, kind: area, x: -49, y: 0.4, w: 17.5, h: 45, label: "Parking stalls per arch draft (approx)"}

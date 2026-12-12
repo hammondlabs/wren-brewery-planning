@@ -8,7 +8,7 @@ notes:
   - "Downsides: operators work outdoors; freeze protection/heat trace for Prescott winters; CIP cart and hop skid exposed."
 items:
   - {id: cellar, at: [-43.5, -7.84]}
-  - {id: glycol, points: [[25.5, -15], [-27, -15], [-27, -7.84]]}
+  - {id: glycol, points: [[25.5, -9.6], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-12, -0.4]]}
   - {id: canopy, kind: area, x: -12, y: -7.8, w: 12, h: 27.3, label: "Canopy (TBD)"}
   - {id: manifold1, kind: box, type: manifold, x: -11.5, y: 11.1, status: new, label: "M1 beer"}
   - {id: manifold2, kind: box, type: manifold, x: -11.5, y: -1.3, status: new, label: "M2 CIP/hop"}
