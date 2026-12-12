@@ -10,7 +10,7 @@ Plan: `p1-g-manifold-at-beam` (extends `baseline`)
 - Operators reach the S manifold through wall cuts on both sides of the column; the column itself stays.
 
 ## Changes vs baseline
-- MOVE ro: (23.7, -18.5) -> (4, -34)
+- MOVE ro: (23.7, -18.5) -> (15, -31.6)
 - ADD cellar_pad (Cellar pad 31'-6" x 45'-10" (architect designs))
 - ADD OFV1 (120 BBL)
 - ADD OFV2 (120 BBL)
@@ -24,7 +24,7 @@ Plan: `p1-g-manifold-at-beam` (extends `baseline`)
 - ADD OBT2 (120 BBL)
 - ADD OBT3 (120 BBL)
 - ADD OBT4 (120 BBL)
-- ADD chiller_new (New chiller (assumed same size as current))
+- ADD chiller_new (New chiller GD-50H 17.9x3.75)
 - ADD panel_new (New panel (or SES spaces?))
 - ADD arch_parking (Parking stalls per arch draft (approx))
 - ADD leanto (Lean-to ~4.5 x 29.5)
@@ -73,7 +73,7 @@ Plan: `p1-g-manifold-at-beam` (extends `baseline`)
 | chiller |  | 16.5x6.5 ft | (46.3, -18.1) | existing | confirmed | TBD | TBD | TBD | Glycol chiller (current) |
 | swamp_cooler |  | 4.2x7.8 ft | (50.3, -7.8) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
 | air_comp |  | 7.8x4.1 ft | (38.7, -4.1) | existing | confirmed | TBD | TBD | TBD | Air compressor encl. |
-| ro |  | 8x8 ft | (4, -34) | move | confirmed | TBD | TBD | TBD | RO tank relocated (destination TBD) |
+| ro |  | 8x8 ft | (15, -31.6) | move | confirmed | TBD | TBD | TBD | RO tank relocated (NW of new chiller) |
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
@@ -91,7 +91,7 @@ Plan: `p1-g-manifold-at-beam` (extends `baseline`)
 | OBT2 | ofv120 | 120 BBL, Ø8.33 ft | (-14.67, 32.74) | new | confirmed | TBD | TBD | TBD |  |
 | OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-14.67, 17.91) | new | confirmed | TBD | TBD | TBD |  |
 | OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-14.67, 8.08) | new | confirmed | TBD | TBD | TBD |  |
-| chiller_new | chiller | 16.5x6.5 ft | (25.5, -18.1) | new | assumed | TBD | TBD | TBD | New chiller (assumed same size as current) |
+| chiller_new | chiller | 17.92x3.75 ft | (24.4, -15.35) | new | confirmed | 230 | 3 | MCA 214.8 / MOC 299.6 | New chiller GD-50H 17.9x3.75 |
 | panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
 | hop_skid |  | 3x6 ft | (-3, 2.8) | new | confirmed | TBD | TBD | TBD | Hop skid 6x3 |
 | manifold2 | manifold | 2x4 ft | (-4.5, 9.3) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
@@ -100,6 +100,7 @@ Plan: `p1-g-manifold-at-beam` (extends `baseline`)
 
 ## Auto checks
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)
+- TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)
 - SETBACK: cellar_pad to property line: 19.4 ft (closest pad corner)
 - SETBACK: cellar_pad to outer dashed line: 9.1 ft (closest pad corner)
 - SETBACK: cellar_pad to inner dashed line (assumed setback): 4.3 ft (closest pad corner)
