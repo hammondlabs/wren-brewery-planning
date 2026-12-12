@@ -50,7 +50,8 @@ def load_plan(path):
     notes = doc.get("notes", [])
     view = doc.get("view") or (parent["view"] if doc.get("extends") else None)
     return {"view": view, "name": doc.get("name", path.stem), "title": doc.get("title", path.stem),
-            "extends": doc.get("extends"), "notes": notes, "items": items, "source": path}
+            "extends": doc.get("extends"), "notes": notes, "items": items, "source": path,
+            "pros": doc.get("pros", []), "cons": doc.get("cons", [])}
 
 
 def resolve(item, offset=(0, 0)):
@@ -463,6 +464,15 @@ def render_svg(plan, items, warnings, stamp):
     line("- - dashed outline = dimension/position not confirmed", 10)
     line("? = assumed / estimated", 10)
     y += 10
+    if plan.get("pros") or plan.get("cons"):
+        line("PROS", 12, "#2e7d32", bold=True)
+        for n in plan.get("pros", []):
+            line("+ " + n, 11, "#2e7d32")
+        y += 6
+        line("CONS", 12, "#c62828", bold=True)
+        for n in plan.get("cons", []):
+            line("- " + n, 11, "#c62828")
+        y += 10
     line("NOTES", 12, bold=True)
     for n in plan["notes"]:
         line("• " + n, 10)
@@ -517,6 +527,8 @@ def render_dxf(items, path):
 def schedule(plan, items, base_items, warnings):
     rows = [i for i in items if i["kind"] in ("tank", "box")]
     md = [f"# {plan['title']}", "", f"Plan: `{plan['name']}`" + (f" (extends `{plan['extends']}`)" if plan["extends"] else ""), ""]
+    if plan.get("pros") or plan.get("cons"):
+        md += ["## Pros"] + [f"- {n}" for n in plan["pros"]] + ["", "## Cons"] + [f"- {n}" for n in plan["cons"]] + [""]
     md += ["## Notes"] + [f"- {n}" for n in plan["notes"]] + [""]
     if base_items is not None:
         b = {i["id"]: i for i in base_items}
