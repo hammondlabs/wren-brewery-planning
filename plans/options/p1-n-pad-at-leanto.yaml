@@ -1,0 +1,16 @@
+name: p1-n-pad-at-leanto
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml, options/p1-i-cip-between.yaml, options/p1-m-leanto-6ft.yaml]
+title: "Phase 1 / N - Option M with the cellar pad tight to the lean-to (existing piping lengths)"
+notes:
+  - "Bill: the pad goes right up against the 6 ft lean-to, matching the prior brewery's arrangement, so the existing hard piping fits without extensions. Same order along the wall as M."
+  - "The pad slides ~2.5 ft east (east edge on the lean-to's west wall) and stays centered on the S manifold north-south. No pipe bridge."
+  - "The hop lines run down the pad's east edge (~2 ft strip outside OBT4-OBT1) to the hop skid at the south end."
+  - "CO2: the pad corner is ~0.5 ft from the CO2 tank skid and the lean-to is ~2 ft from the vaporizer. Confirm the clearance the CO2 supplier needs, or plan to shift the CO2 a few feet south/east."
+items:
+  - {id: cellar, at: [-37.5, 2.41]}
+  - {id: pipe_bridge, kind: area, x: -6.3, y: 2.41, w: 0.3, h: 0.1, label: ""}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "Hop lines along pad edge", points: [[-6.7, 3.16], [-6.7, 34.5], [-6, 34.5]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-6.2, 12.99], [-6, 12.99]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-6.2, 25.33], [-6, 25.33]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 2.41]]}
