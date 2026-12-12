@@ -28,8 +28,11 @@ items:
       - {id: beer_lines, kind: line, style: product, label: "Beer in/out (aisle pipe rack)", points: [[5, 22.92], [31.5, 22.92]]}
       - {id: cip_lines, kind: line, style: cip, label: "CIP supply/return", points: [[5, 10.58], [31.5, 10.58]]}
       - {id: hop_lines, kind: line, style: hop, label: "Hop addition lines (around north edge)", points: [[3, 0.75], [31.5, 0.75]]}
-  - {id: chiller_new, kind: box, type: chiller, x: 25.5, y: -18.1, w: 16.5, h: 6.5, status: new, label: "New chiller (assumed same size as current)"}
-  - {id: ro, status: move, x: 4, y: -34, label: "RO tank relocated (destination TBD)"}
+  # G&D GD-50H-2C-RA (nameplate): 2x25 HP, 500 gal, 230V/3ph, MCA 214.8 A, MOC 299.6 A, remote air-cooled condenser.
+  # Footprint 45" x 215" x 102" H per G&D 2019 general catalog (GD-50H-2C). South edge in line with the current chiller (Bill).
+  - {id: chiller_new, kind: box, type: chiller, x: 24.4, y: -15.35, w: 17.92, h: 3.75, status: new, confidence: confirmed,
+     label: "New chiller GD-50H 17.9x3.75", volts: 230, phase: 3, amps: "MCA 214.8 / MOC 299.6"}
+  - {id: ro, status: move, x: 15, y: -31.6, label: "RO tank relocated (NW of new chiller)"}
   - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}
   - {id: glycol, kind: line, status: new, style: glycol, label: "New glycol S/R (route TBD)",
      points: [[25.5, -15], [-15, -15], [-15, -7.84]]}
