@@ -133,8 +133,8 @@
 <text x="1306.8" y="814.8" font-size="11" fill="#333">Bath</text>
 <rect x="1357.6" y="718.4" width="50.4" height="172.0" fill="none" stroke="#333" stroke-width="4"/>
 <text x="1363.6" y="732.4" font-size="11" fill="#333">Office (open)</text>
-<rect x="715.2" y="279.2" width="168.8" height="216.8" fill="none" stroke="#333" stroke-width="4" stroke-dasharray="6 4"/>
-<text x="721.2" y="293.2" font-size="11" fill="#333">Cold box</text>
+<rect x="715.2" y="319.2" width="168.8" height="176.8" fill="none" stroke="#333" stroke-width="4" stroke-dasharray="6 4"/>
+<text x="721.2" y="333.2" font-size="11" fill="#333">Cold box</text>
 <rect x="664.0" y="504.0" width="36.0" height="278.4" fill="#f3f7fd" stroke="#1f6fd1" stroke-width="4"/>
 <text x="670.0" y="518.0" font-size="11" fill="#1f6fd1">Lean-to ~4.5 x 35</text>
 <rect x="380.0" y="560.64" width="252.0" height="366.64" fill="url(#hatch)" stroke="#1f6fd1" stroke-width="1.5"/>
@@ -261,7 +261,7 @@
 <rect x="1009.6" y="467.2" width="62.4" height="32.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1076.0" y="487.6" font-size="10" fill="#333">Air compressor encl.</text>
 <rect x="888.0" y="276.8" width="64" height="64" fill="#e07b00" fill-opacity="0.12" stroke="#e07b00" stroke-width="2"/>
-<text x="956.0" y="312.8" font-size="10" fill="#e07b00">RO tank relocated (corner of cold box + asphalt edge)</text>
+<text x="956.0" y="312.8" font-size="10" fill="#e07b00">RO tank relocated (behind new chiller)</text>
 <rect x="1236" y="483.2" width="104" height="16.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1344" y="495.6" font-size="10" fill="#333">Ext. elec panels / SES</text>
 <rect x="1242.4" y="348.8" width="56.8" height="50.4" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -411,6 +411,6 @@
 <text x="1980" y="536" font-size="10" fill="#333">(closest pad corner)</text>
 <text x="1980" y="550" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
 <text x="1980" y="564" font-size="10" fill="#333">setback): 3.4 ft (closest pad corner)</text>
-<text x="1980" y="588" font-size="9" fill="#888">rendered 2026-12-12 from c1c0d99 - ROUGH PLANNING</text>
+<text x="1980" y="588" font-size="9" fill="#888">rendered 2026-12-12 from 5033007 - ROUGH PLANNING</text>
 <text x="1980" y="601" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

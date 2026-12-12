@@ -67,7 +67,7 @@ Plan: `p1-c-exterior-manifold` (extends `baseline`)
 | chiller |  | 16.5x6.5 ft | (46.3, -18.1) | existing | confirmed | TBD | TBD | TBD | Glycol chiller (current) |
 | swamp_cooler |  | 4.2x7.8 ft | (50.3, -7.8) | existing | confirmed | TBD | TBD | TBD | Swamp cooler |
 | air_comp |  | 7.8x4.1 ft | (38.7, -4.1) | existing | confirmed | TBD | TBD | TBD | Air compressor encl. |
-| ro |  | 8x8 ft | (23.5, -27.9) | move | confirmed | TBD | TBD | TBD | RO tank relocated (corner of cold box + asphalt edge) |
+| ro |  | 8x8 ft | (23.5, -27.9) | move | confirmed | TBD | TBD | TBD | RO tank relocated (behind new chiller) |
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
