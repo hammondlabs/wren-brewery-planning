@@ -1,0 +1,17 @@
+name: p1-i-cip-between
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml, options/p1-g-manifold-at-beam.yaml]
+title: "Phase 1 / I - Prior-brewery order: N manifold, CIP cart, S manifold, automation panel (both manifolds centered)"
+notes:
+  - "Same pad as G/H (centered on the S manifold, on today's asphalt)."
+  - "Bill: the prior brewery had the CIP cart between the two manifolds and the manifolds were built to fit that piping, so the cart goes back in between."
+  - "Both manifolds stay centered on their cellar pipe rows. The gap between them is 6.3 ft, so the 7 ft cart estimate overlaps by ~0.7 ft (Bill: the S manifold or cart estimate is probably a bit large)."
+  - "Automation control panel 3x2 at the south end, as in the prior brewery photo. Lean-to shrinks to ~33 ft and ends ~5 ft short of the CO2 vaporizer."
+items:
+  - {id: leanto, kind: wall, x: -4.5, y: 0.5, w: 4.5, h: 33, status: new, label: "Lean-to ~4.5 x 33"}
+  - {id: open_s, kind: opening, x: -0.5, y: 25.9, w: 1, h: 7.3, status: new, label: "Wall cut"}
+  - {id: manifold2, kind: box, type: manifold, x: -4.5, y: 10.99, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
+  - {id: cip_cart,  kind: box, x: -4, y: 14.66, w: 4, h: 7, status: new, confidence: estimate, label: "CIP cart 7x4"}
+  - {id: plc_panel, kind: box, x: -4.5, y: 29.8, w: 2, h: 3, status: new, confidence: estimate, label: "Automation panel 3x2"}
+  - {id: work_strip, kind: area, x: 0, y: 1, w: 2, h: 32, label: "2 ft work strip"}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 3.4], [-8.5, 3.4]]}
