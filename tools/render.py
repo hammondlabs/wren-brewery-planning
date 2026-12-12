@@ -208,7 +208,9 @@ def ov(a, b):
 
 
 class Labels:
-    """Collects labels with candidate spots, then places them greedily so they don't collide."""
+    """Collects labels with candidate spots, then places them greedily so they don't collide.
+    A candidate is (x, y, anchor, leader) or (x, y, anchor, leader, spec) where spec may set
+    size, lines (wrapped text) and rot (rotate 90 deg, for tall narrow footprints)."""
     def __init__(self, view):
         self.items, self.view, self.obst = [], view, []
 
@@ -216,6 +218,25 @@ class Labels:
         if text:
             self.items.append(dict(text=text, size=size, color=color, cands=cands, prio=prio, abox=anchor_box,
                                    bold=bold, fixed=fixed, extra=extra, lines=lines))
+
+    @staticmethod
+    def _geom(L, cand, size):
+        x, y, anchor, leader = cand[:4]
+        spec = cand[4] if len(cand) > 4 else {}
+        size = spec.get("size", size)
+        if L["lines"]:  # tanks: fixed multi-line block, first line sets the box width
+            rows = L["lines"]
+        else:
+            rows = [(t, size, L["bold"]) for t in spec.get("lines", [L["text"]])]
+        lh = rows[0][1] * 1.15
+        w = max(text_w(t, sz, bd) for t, sz, bd in rows)
+        h = lh * (len(rows) - 1) + rows[0][1] * 1.04
+        if spec.get("rot"):
+            bb = (x - h / 2, y - w / 2, x + h / 2, y + w / 2)
+        else:
+            x0 = x if anchor == "start" else x - w / 2 if anchor == "middle" else x - w
+            bb = (x0 - 1, y - rows[0][1] * 0.82, x0 + w + 1, y - rows[0][1] * 0.82 + h)
+        return bb, rows, lh, spec
 
     def place(self):
         out, placed = [], []
@@ -227,36 +248,63 @@ class Labels:
                 cands = list(L["cands"])
                 if not L["fixed"] and L["abox"]:
                     cands += leader_cands(L["abox"], L["text"], size, L["bold"])
-                for ci, (x, y, anchor, leader) in enumerate(cands):
-                    bb = text_box(x, y, L["text"], size, anchor, L["bold"])
-                    if L["lines"]:  # multi-line block (tanks): grow box downward
-                        bb = (bb[0], bb[1], bb[2], bb[3] + 12 * (len(L["lines"]) - 1))
+                for ci, cand in enumerate(cands):
+                    bb, rows, lh, spec = self._geom(L, cand, size)
                     lab = sum(ov(bb, q) for q in placed)
-                    shp = sum(ov(bb, q) for q in self.obst if q is not L["abox"])
+                    shp = sum(ov(bb, q) for q in self.obst if q != L["abox"])
                     outv = 0 if (bb[0] >= vx0 and bb[2] <= vx1 and bb[1] >= vy0 and bb[3] <= vy1) else 1e6
-                    score = lab * 20 + shp * 0.15 + outv + ci * 3 + si * 60 + (40 if leader else 0)
+                    score = lab * 20 + shp * 0.15 + outv + ci * 3 + si * 60 + (40 if cand[3] else 0)
                     if best is None or score < best[0]:
-                        best = (score, x, y, anchor, leader, bb, size)
+                        best = (score, cand, bb, rows, lh, spec)
                     if L["fixed"]:
                         break
                 if best and best[0] < 60 * (si + 1):
                     break
-            _, x, y, anchor, leader, bb, size = best
+            _, cand, bb, rows, lh, spec = best
+            x, y, anchor, leader = cand[:4]
             placed.append(bb)
             if leader and L["abox"]:
                 ab = L["abox"]
                 lx = min(max((bb[0] + bb[2]) / 2, ab[0]), ab[2]); ly = min(max((bb[1] + bb[3]) / 2, ab[1]), ab[3])
                 tx = min(max(lx, bb[0]), bb[2]); ty = min(max(ly, bb[1]), bb[3])
                 out.append(f'<line x1="{lx:.1f}" y1="{ly:.1f}" x2="{tx:.1f}" y2="{ty:.1f}" stroke="{L["color"]}" stroke-width="0.7" opacity="0.7"/>')
-            texts = L["lines"] or [(L["text"], size, L["bold"])]
-            for k, (t, sz, bold) in enumerate(texts):
-                yy = y + 12 * k
+            rot = f' transform="rotate(-90 {x:.1f} {y:.1f})"' if spec.get("rot") else ""
+            if spec.get("rot"):  # center the rotated block on (x, y)
+                y0 = y + rows[0][1] * 0.35 - lh * (len(rows) - 1) / 2
+            else:
+                y0 = y
+            for k, (t, sz, bold) in enumerate(rows):
+                yy = y0 + (12 if L["lines"] else lh) * k
                 fw = ' font-weight="bold"' if bold else ""
-                common = f'x="{x:.1f}" y="{yy:.1f}" font-size="{sz}" text-anchor="{anchor}"{fw}'
+                common = f'x="{x:.1f}" y="{yy:.1f}" font-size="{sz}" text-anchor="{"middle" if spec.get("rot") else anchor}"{fw}{rot}'
                 halo_extra = L["extra"].replace(' opacity="0.6"', '')
                 out.append(f'<text {common}{halo_extra} fill="white" stroke="white" stroke-width="3" stroke-linejoin="round" opacity="0.85">{esc(t)}</text>')
                 out.append(f'<text {common}{L["extra"]} fill="{L["color"]}">{esc(t)}</text>')
         return out
+
+
+def inside_cands(text, x0, y0, x1, y1, sizes=(10, 9, 8, 7)):
+    """Best ways to fit text inside a footprint: one line, wrapped, or rotated for tall boxes."""
+    w, h = x1 - x0 - 4, y1 - y0 - 3
+    cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+    out = []
+    for sz in sizes:
+        lh = sz * 1.15
+        if text_w(text, sz) <= w and sz * 1.04 <= h:
+            out.append((cx, cy + sz * 0.35, "middle", False, {"size": sz}))
+            break
+        for n in (2, 3):
+            rows = wrap(text, max(4, int(len(text) / n + 3)))
+            if len(rows) <= n and max(text_w(r, sz) for r in rows) <= w and lh * (len(rows) - 1) + sz * 1.04 <= h:
+                out.append((cx, cy + sz * 0.35 - lh * (len(rows) - 1) / 2, "middle", False, {"size": sz, "lines": rows}))
+                break
+        else:
+            if h > w and text_w(text, sz) <= h and sz * 1.04 <= w:
+                out.append((cx, cy, "middle", False, {"size": sz, "rot": True}))
+            else:
+                continue
+        break
+    return out
 
 
 def leader_cands(ab, text, size, bold):
@@ -379,9 +427,7 @@ def render_svg(plan, items, warnings, stamp):
             lbl = it.get("label", it["id"]) + (" ?" if unsure else "")
             x0, y0, x1, y1 = X(it["x"]), Y(it["y"]), X(it["x"] + it["w"]), Y(it["y"] + it["h"])
             cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-            cands = []
-            if text_w(lbl, 10) + 4 < x1 - x0 and y1 - y0 > 12:
-                cands.append((cx, cy + 4, "middle", False))
+            cands = inside_cands(lbl, x0, y0, x1, y1)
             cands += [(x1 + 4, cy + 4, "start", False), (x0 - 4, cy + 4, "end", False),
                       (cx, y0 - 4, "middle", False), (cx, y1 + 12, "middle", False),
                       (x1 + 4, y0 + 8, "start", False), (x1 + 4, y1 - 2, "start", False),
