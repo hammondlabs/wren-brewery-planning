@@ -30,7 +30,7 @@ items:
       - {id: hop_lines, kind: line, style: hop, label: "Hop addition lines (around north edge)", points: [[3, 0.75], [31.5, 0.75]]}
   # G&D GD-50H-2C-RA (nameplate): 2x25 HP, 500 gal, 230V/3ph, MCA 214.8 A, MOC 299.6 A, remote air-cooled condenser.
   # Footprint 45" x 215" x 102" H per G&D 2019 general catalog (GD-50H-2C). South edge in line with the current chiller (Bill).
-  - {id: chiller_new, kind: box, type: chiller, x: 24.4, y: -15.35, w: 17.92, h: 3.75, status: new, confidence: confirmed,
+  - {id: chiller_new, kind: box, type: chiller, x: 24.4, y: -13.35, w: 17.92, h: 3.75, status: new, confidence: confirmed,
      label: "New chiller GD-50H 17.9x3.75", volts: 230, phase: 3, amps: "MCA 214.8 / MOC 299.6"}
   - {id: ro, status: move, x: 23.5, y: -27.9, label: "RO tank relocated (behind new chiller)"}
   - {id: panel_new, kind: box, type: panel, x: 84, y: -2.5, status: new, label: "New panel (or SES spaces?)"}

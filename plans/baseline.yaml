@@ -21,7 +21,7 @@ items:
   - {id: restroom, kind: wall, x: 75.1, y: 37.6, w: 7.1, h: 11.2, confidence: estimate, label: "Bath"}
   - {id: office,   kind: wall, x: 82.2, y: 27.3, w: 6.3, h: 21.5, label: "Office (open)"}
   - {id: conference, kind: area, x: 67, y: 1, w: 16, h: 14, label: "Conference area"}
-  - {id: cold_box, kind: wall, x: 1.9, y: -22.6, w: 21.1, h: 22.1, confidence: estimate, label: "Cold box"}   # SketchUp; satellite (Dec 11) shows ~20x21, Bill to re-measure
+  - {id: cold_box, kind: wall, x: 1.9, y: -27.9, w: 21.1, h: 27.4, confidence: estimate, label: "Cold box"}   # Bill Dec 11: grown north to the asphalt edge (satellite ~20x21; to re-measure)
 
   # doors
   - {id: door_north_man, kind: door, x: 81.3, y: -0.5, w: 3, h: 1}
@@ -77,9 +77,9 @@ items:
      label: "Interior panels (HA/LA/LB?)", volts: "480 / 208", phase: 3}
 
   # ================= exterior north (SketchUp) =================
-  - {id: chiller, kind: box, x: 46.3, y: -18.1, w: 16.5, h: 6.5, clearance: 4, label: "Glycol chiller (current)"}
+  - {id: chiller, kind: box, x: 46.3, y: -16.1, w: 16.5, h: 6.5, clearance: 4, label: "Glycol chiller (current)"}
   - {id: old_chiller_pad, kind: area, x: 58, y: -7.6, w: 9.8, h: 4.4, label: "Old chiller pad (empty)"}
-  - {id: swamp_cooler, kind: box, x: 50.3, y: -7.8, w: 4.2, h: 7.8, label: "Swamp cooler"}
+  - {id: swamp_cooler, kind: box, x: 50.3, y: -6, w: 4, h: 6, label: "Swamp cooler"}
   - {id: air_comp, kind: box, x: 38.7, y: -4.1, w: 7.8, h: 4.1, label: "Air compressor encl."}
   - {id: ro, kind: box, x: 23.7, y: -18.5, w: 8, h: 8, label: "RO holding tank"}
   - {id: ext_panels, kind: box, x: 67, y: -2.1, w: 13, h: 2.1, label: "Ext. elec panels / SES",
