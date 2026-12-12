@@ -88,7 +88,7 @@ Plan: `p1-c-exterior-manifold` (extends `baseline`)
 | OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-18.17, 7.66) | new | confirmed | TBD | TBD | TBD |  |
 | OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-18.17, -2.17) | new | confirmed | TBD | TBD | TBD |  |
 | chiller_new | chiller | 17.92x3.75 ft | (24.4, -13.35) | new | confirmed | 230 | 3 | MCA 214.8 / MOC 299.6 | New chiller GD-50H 17.9x3.75 |
-| panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
+| panel_new | panel | 3x1 ft | (84.6, -1) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
 | manifold1 | manifold | 3x8 ft | (-11.5, 11.1) | new | assumed | TBD | TBD | TBD | M1 beer |
 | manifold2 | manifold | 3x8 ft | (-11.5, -1.3) | new | assumed | TBD | TBD | TBD | M2 CIP/hop |
 | cip_cart |  | 3x4.5 ft | (-4, -7) | new | assumed | TBD | TBD | TBD | CIP cart |

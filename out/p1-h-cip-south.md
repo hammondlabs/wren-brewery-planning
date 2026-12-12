@@ -93,7 +93,7 @@ Plan: `p1-h-cip-south` (extends `baseline`)
 | OBT3 | ofv120 | 120 BBL, Ø8.33 ft | (-14.67, 17.91) | new | confirmed | TBD | TBD | TBD |  |
 | OBT4 | ofv120 | 120 BBL, Ø8.33 ft | (-14.67, 8.08) | new | confirmed | TBD | TBD | TBD |  |
 | chiller_new | chiller | 17.92x3.75 ft | (24.4, -13.35) | new | confirmed | 230 | 3 | MCA 214.8 / MOC 299.6 | New chiller GD-50H 17.9x3.75 |
-| panel_new | panel | 3x1 ft | (84, -2.5) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
+| panel_new | panel | 3x1 ft | (84.6, -1) | new | assumed | TBD | TBD | TBD | New panel (or SES spaces?) |
 | hop_skid |  | 3x6 ft | (-3, 2.8) | new | confirmed | TBD | TBD | TBD | Hop skid 6x3 |
 | manifold2 | manifold | 2x4 ft | (-4.5, 10.99) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
 | cip_cart |  | 4x7 ft | (-4, 29.5) | new | confirmed | TBD | TBD | TBD | CIP skid 7x4 |
