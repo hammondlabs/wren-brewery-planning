@@ -177,10 +177,10 @@
 <text x="886.4" y="652.4" font-size="10" fill="#00897b"></text>
 <polyline points="877.6,644.8 900.8,668.0" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="895.2" y="656.4" font-size="10" fill="#00897b"></text>
-<polyline points="1115.2,363.2 1152.8,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="1140.0" y="429.2" font-size="10" fill="#00897b"></text>
-<polyline points="1116.0,397.6 1142.4,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="1135.2" y="446.4" font-size="10" fill="#00897b"></text>
+<polyline points="1115.2,379.2 1152.8,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="1140.0" y="437.2" font-size="10" fill="#00897b"></text>
+<polyline points="1116.0,413.6 1142.4,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="1135.2" y="454.4" font-size="10" fill="#00897b"></text>
 <polyline points="769.6,596 769.6,684" fill="none" stroke="#6d4c41" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="775.6" y="640.0" font-size="10" fill="#6d4c41">Trench drains (2010 plans)</text>
 <polyline points="769.6,748 769.6,776.0" fill="none" stroke="#6d4c41" stroke-width="3" stroke-dasharray="10 4"/>
@@ -328,6 +328,6 @@
 <text x="1980" y="464" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
 <text x="1980" y="480" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.6 ft (&lt;</text>
 <text x="1980" y="494" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="518" font-size="9" fill="#888">rendered 2026-12-12 from 1e8eb97 - ROUGH PLANNING</text>
+<text x="1980" y="518" font-size="9" fill="#888">rendered 2026-12-12 from dec6525 - ROUGH PLANNING</text>
 <text x="1980" y="531" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

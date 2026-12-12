@@ -193,10 +193,10 @@
 <text x="886.4" y="652.4" font-size="10" fill="#00897b"></text>
 <polyline points="877.6,644.8 900.8,668.0" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="895.2" y="656.4" font-size="10" fill="#00897b"></text>
-<polyline points="1115.2,363.2 1152.8,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="1140.0" y="429.2" font-size="10" fill="#00897b"></text>
-<polyline points="1116.0,397.6 1142.4,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="1135.2" y="446.4" font-size="10" fill="#00897b"></text>
+<polyline points="1115.2,379.2 1152.8,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="1140.0" y="437.2" font-size="10" fill="#00897b"></text>
+<polyline points="1116.0,413.6 1142.4,495.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="1135.2" y="454.4" font-size="10" fill="#00897b"></text>
 <polyline points="769.6,596 769.6,684" fill="none" stroke="#6d4c41" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="775.6" y="640.0" font-size="10" fill="#6d4c41">Trench drains (2010 plans)</text>
 <polyline points="769.6,748 769.6,776.0" fill="none" stroke="#6d4c41" stroke-width="3" stroke-dasharray="10 4"/>
@@ -221,10 +221,10 @@
 <text x="532.0" y="603.9200000000001" font-size="10" fill="#f9a825">CIP supply/return</text>
 <polyline points="404.0,525.28 632.0,525.28" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="524.0" y="525.28" font-size="10" fill="#2e7d32">Hop addition lines (around north edge)</text>
-<polyline points="904.0,423.2 904.0,476 910.4,482.4 910.4,496.8 648.0,496.8 648.0,527.2 632.0,527.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="910.0" y="449.6" font-size="10" fill="#00897b">New glycol S/R (along N wall, over cold box)</text>
-<polyline points="904.0,440.0 1127.2,440.0" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
-<text x="1021.6" y="440.0" font-size="10" fill="#00897b"></text>
+<polyline points="904.0,400.0 904.0,476 910.4,482.4 910.4,496.8 648.0,496.8 648.0,527.2 632.0,527.2" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="910.0" y="438.0" font-size="10" fill="#00897b">New glycol S/R (along N wall, over cold box)</text>
+<polyline points="904.0,410.4 1116.0,410.4" fill="none" stroke="#00897b" stroke-width="3" stroke-dasharray="10 4"/>
+<text x="1016.0" y="410.4" font-size="10" fill="#00897b"></text>
 <polyline points="632.0,525.28 676,525.28" fill="none" stroke="#2e7d32" stroke-width="3" stroke-dasharray="10 4"/>
 <text x="660.0" y="525.28" font-size="10" fill="#2e7d32"></text>
 <polyline points="632.0,603.9200000000001 664.0,603.9200000000001" fill="none" stroke="#f9a825" stroke-width="3" stroke-dasharray="10 4"/>
@@ -235,8 +235,8 @@
 <text x="1136.6" y="434.2" font-size="9" fill="#333">Existing isolation valves</text>
 <polygon points="899.2,426.4 908.8,426.4 899.2,436.0 908.8,436.0" fill="white" stroke="#1f6fd1" stroke-width="1.5"/>
 <text x="911.8" y="434.2" font-size="9" fill="#1f6fd1">Isolation valves (S+R)</text>
-<polygon points="1075.2,435.2 1084.8,444.8 1084.8,435.2 1075.2,444.8" fill="white" stroke="#1f6fd1" stroke-width="1.5"/>
-<text x="1087.8" y="443.0" font-size="9" fill="#1f6fd1">Crossover valves</text>
+<polygon points="1049.6000000000001,405.59999999999997 1059.2,415.2 1059.2,405.59999999999997 1049.6000000000001,415.2" fill="white" stroke="#1f6fd1" stroke-width="1.5"/>
+<text x="1062.2" y="413.4" font-size="9" fill="#1f6fd1">Crossover valves</text>
 <rect x="1000.0" y="720.0" width="96" height="143.2" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1100.0" y="795.6" font-size="10" fill="#333">30 BBL 3-vessel brewhouse</text>
 <rect x="936.0" y="789.6" width="64" height="73.6" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -426,6 +426,6 @@
 <text x="1980" y="634" font-size="10" fill="#333">(closest pad corner)</text>
 <text x="1980" y="648" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
 <text x="1980" y="662" font-size="10" fill="#333">setback): 4.3 ft (closest pad corner)</text>
-<text x="1980" y="686" font-size="9" fill="#888">rendered 2026-12-12 from 1e8eb97 - ROUGH PLANNING</text>
+<text x="1980" y="686" font-size="9" fill="#888">rendered 2026-12-12 from dec6525 - ROUGH PLANNING</text>
 <text x="1980" y="699" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>
