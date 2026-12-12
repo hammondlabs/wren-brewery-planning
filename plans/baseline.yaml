@@ -83,7 +83,7 @@ items:
   - {id: swamp_cooler, kind: box, x: 50.3, y: -6, w: 4, h: 6, label: "Swamp cooler"}
   - {id: air_comp, kind: box, x: 38.7, y: -4.1, w: 7.8, h: 4.1, label: "Air compressor encl."}
   - {id: ro, kind: box, x: 23.7, y: -18.5, w: 8, h: 8, label: "RO holding tank"}
-  - {id: ext_panels, kind: box, x: 67, y: -2.1, w: 13, h: 2.1, label: "Ext. elec panels / SES",
+  - {id: ext_panels, kind: box, x: 72, y: -2.1, w: 8, h: 2.1, label: "Ext. elec panels / SES",
      volts: 480, phase: 3, amps: "800 (SES, 2010)"}
   - {id: xfmr_util, kind: box, x: 67.8, y: -18.9, w: 7.1, h: 6.3, label: "Utility transformer"}
   - {id: settling_tank, kind: area, x: 45, y: -26.7, w: 28.5, h: 8, label: "25,000 gal settling tank (buried, 2010)"}
