@@ -1,0 +1,25 @@
+name: p1-j-no-bumpout
+extends: baseline
+include: [options/_phase1_common.yaml]
+title: "Phase 1 / J - No bump-out: manifolds inside the west wall, canning line nudged east (temporary)"
+notes:
+  - "Fallback if the building can't take a bump-out. The pad stays where it is in G/H/I, and the pipes cross an ~8.5 ft pipe bridge and go through the wall in cored penetrations. The wall is not opened up."
+  - "Manifolds sit on the inside face of the west wall. The S manifold (8x2) is just north of the building column and clears it by ~0.1 ft. The N manifold (4x2) is between the sub panel and the S manifold. Both clear the sub panel and the column."
+  - "The beer aisle lands right on the column, so the beer lines jog ~4.4 ft north on the pipe bridge. The CIP lines jog ~1.2 ft south. The hop lines wrap the pad's north edge and come in to the N manifold."
+  - "Canning line shifted ~2 ft east (temporary) to keep a 2 ft work strip in front of the manifolds. It moves for good once a few interior tanks come out."
+  - "CIP cart and dry hop skid aren't installed yet. They sit on the floor in the SW corner and connect to the manifolds with hoses (~10-25 ft runs)."
+  - "Automation panel 3x2 on the wall south of the column."
+items:
+  - {id: cellar, at: [-40.0, 2.41]}
+  - {id: can_west, status: move, x: 4, label: "Canning line, nudged ~2 ft east (temp)"}
+  - {id: manifold2, kind: box, type: manifold, x: 0, y: 12.2, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
+  - {id: manifold1, kind: box, type: manifold, x: 0, y: 16.75, w: 2, h: 8, status: new, confidence: confirmed, label: "S manifold 8x2"}
+  - {id: plc_panel, kind: box, x: 0, y: 26.2, w: 2, h: 3, status: new, confidence: estimate, label: "Automation panel 3x2"}
+  - {id: work_strip, kind: area, x: 2, y: 6, w: 2, h: 26, label: "2 ft work strip"}
+  - {id: cip_cart, kind: box, x: 3, y: 34, w: 4, h: 7, status: new, confidence: estimate, label: "CIP cart (temp, hoses)"}
+  - {id: hop_skid, kind: box, x: 7.8, y: 34, w: 3, h: 6, status: new, confidence: estimate, label: "Hop skid (temp, hoses)"}
+  - {id: pipe_bridge, kind: area, x: -8.5, y: 2.41, w: 8.5, h: 24, label: "Pipe bridge ~8.5 ft"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-8.5, 3.16], [-6, 3.16], [-6, 12.7], [0, 12.7]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-8.5, 12.99], [-5, 12.99], [-5, 14.2], [0, 14.2]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-8.5, 25.33], [-4, 25.33], [-4, 20.75], [0, 20.75]]}
+  - {id: glycol, points: [[25.5, -12.5], [25.5, -3], [26.3, -2.2], [26.3, -0.4], [-6.5, -0.4], [-6.5, 3.4], [-8.5, 3.4]]}
