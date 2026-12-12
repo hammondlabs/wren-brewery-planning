@@ -101,6 +101,8 @@
 <text x="1248.8" y="812.8" font-size="10" fill="#777">Lab (open)</text>
 <rect x="1236" y="508" width="128" height="112" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1240" y="520" font-size="10" fill="#777">Conference area</text>
+<rect x="716" y="676" width="40" height="48" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="720" y="688" font-size="10" fill="#777">Swap: labeler/cartoner/none</text>
 <rect x="1164" y="439.2" width="78.4" height="35.2" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1168" y="451.2" font-size="10" fill="#777">Old chiller pad (empty)</text>
 <rect x="1060" y="286.4" width="228.0" height="64" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
@@ -231,11 +233,33 @@
 <text x="904.0" y="823.2" font-size="10" text-anchor="middle" fill="#333">Boiler</text>
 <rect x="829.6" y="800.0" width="53.6" height="72" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="887.2" y="840.0" font-size="10" fill="#333">Pallet wrapper</text>
-<rect x="732" y="508" width="136" height="36.0" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
-<text x="872" y="530.0" font-size="10" fill="#333">Depal + conveyor (over cold box door)</text>
-<rect x="716" y="548" width="40" height="208" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
-<text x="760" y="656.0" font-size="10" fill="#c62828" opacity="0.45">Canning line - relocate first</text>
-<line x1="716" y1="548" x2="756" y2="756" stroke="#c62828" stroke-width="2"/>
+<rect x="795.2" y="508" width="72.32" height="52.32" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
+<text x="871.52" y="538.16" font-size="10" fill="#333">CAN-I-BUS depal (mid/high trim?)</text>
+<rect x="736.0" y="520.8" width="59.2" height="4.8" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
+<text x="799.2" y="527.2" font-size="10" fill="#333">Single-file conveyor, overhead ~10 ft ?</text>
+<rect x="724.0" y="518.4" width="12.0" height="12.0" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
+<text x="740.0" y="528.4" font-size="10" fill="#c62828" opacity="0.45">90 deg turn ?</text>
+<line x1="724.0" y1="518.4" x2="736.0" y2="530.4" stroke="#c62828" stroke-width="2"/>
+<rect x="724.0" y="530.4" width="12.0" height="25.6" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
+<text x="740.0" y="547.2" font-size="10" fill="#c62828" opacity="0.45">Twist rinser (drop to filler) ?</text>
+<line x1="724.0" y1="530.4" x2="736.0" y2="556.0" stroke="#c62828" stroke-width="2"/>
+<rect x="716" y="556" width="32" height="64" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
+<text x="752" y="592.0" font-size="10" fill="#c62828" opacity="0.45">Filler ?</text>
+<line x1="716" y1="556" x2="748" y2="620" stroke="#c62828" stroke-width="2"/>
+<rect x="722.4" y="620" width="19.2" height="56" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
+<text x="745.6" y="652.0" font-size="10" fill="#c62828" opacity="0.45">Conveyor + PakTech ?</text>
+<line x1="722.4" y1="620" x2="741.6" y2="676" stroke="#c62828" stroke-width="2"/>
+<rect x="716" y="724" width="32" height="32" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
+<text x="752" y="744.0" font-size="10" fill="#c62828" opacity="0.45">Packout table ?</text>
+<line x1="716" y1="724" x2="748" y2="756" stroke="#c62828" stroke-width="2"/>
+<rect x="716" y="760.0" width="26.64" height="32" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
+<text x="746.64" y="780.0" font-size="10" fill="#c62828" opacity="0.45">Pallet (filled) ?</text>
+<line x1="716" y1="760.0" x2="742.64" y2="792.0" stroke="#c62828" stroke-width="2"/>
+<rect x="716" y="796" width="26.64" height="32" fill="#c62828" fill-opacity="0.12" stroke="#c62828" stroke-width="2" stroke-dasharray="6 4" opacity="0.45"/>
+<text x="746.64" y="816.0" font-size="10" fill="#c62828" opacity="0.45">Pallet (filled) ?</text>
+<line x1="716" y1="796" x2="742.64" y2="828" stroke="#c62828" stroke-width="2"/>
+<rect x="788" y="620" width="52.8" height="46.4" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2"/>
+<text x="844.8" y="647.2" font-size="10" fill="#1f6fd1">Centrifuge (Brew 250)</text>
 <rect x="701.6" y="580" width="6.4" height="16" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="712.0" y="592.0" font-size="10" fill="#333">Sub panel (canning/depal/cartoner)</text>
 <rect x="700" y="700" width="8" height="5.36" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
@@ -394,24 +418,25 @@
 <text x="1980" y="370" font-size="10" fill="#333">• Manifold 3x8 ft, CIP cart, dry hop skid sizes:</text>
 <text x="1980" y="384" font-size="10" fill="#333">assumed.</text>
 <text x="1980" y="408" font-size="12" fill="#333" font-weight="bold">AUTO CHECKS</text>
-<text x="1980" y="424" font-size="10" fill="#c62828">• OVERLAP: subpanel_w and manifold1 overlap by 0.5</text>
-<text x="1980" y="438" font-size="10" fill="#c62828">ft</text>
-<text x="1980" y="452" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.6 ft (&lt;</text>
-<text x="1980" y="466" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="480" font-size="10" fill="#333">• TIGHT: chiller to chiller_new clear gap 4.0 ft (&lt;</text>
-<text x="1980" y="494" font-size="10" fill="#333">4.0 ft wanted)</text>
-<text x="1980" y="508" font-size="10" fill="#333">• TIGHT: ro to chiller_new clear gap 1.3 ft (&lt; 4.0</text>
-<text x="1980" y="522" font-size="10" fill="#333">ft wanted)</text>
-<text x="1980" y="536" font-size="10" fill="#333">• TIGHT: co2_vap to OBT1 clear gap 2.4 ft (&lt; 3.0 ft</text>
-<text x="1980" y="550" font-size="10" fill="#333">wanted)</text>
-<text x="1980" y="564" font-size="10" fill="#333">• TIGHT: cellar_pad to co2_vap clear gap 0.5 ft (&lt;</text>
-<text x="1980" y="578" font-size="10" fill="#333">3.0 ft wanted)</text>
-<text x="1980" y="592" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 29.6 ft</text>
-<text x="1980" y="606" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="620" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 19.3 ft</text>
-<text x="1980" y="634" font-size="10" fill="#333">(closest pad corner)</text>
-<text x="1980" y="648" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
-<text x="1980" y="662" font-size="10" fill="#333">setback): 14.6 ft (closest pad corner)</text>
-<text x="1980" y="686" font-size="9" fill="#888">rendered 2026-12-12 from cad83c4 - ROUGH PLANNING</text>
-<text x="1980" y="699" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
+<text x="1980" y="424" font-size="10" fill="#c62828">• OVERLAP: centrifuge and hop_skid overlap by 1.0 ft</text>
+<text x="1980" y="438" font-size="10" fill="#c62828">• OVERLAP: subpanel_w and manifold1 overlap by 0.5</text>
+<text x="1980" y="452" font-size="10" fill="#c62828">ft</text>
+<text x="1980" y="466" font-size="10" fill="#333">• TIGHT: chiller to swamp_cooler clear gap 3.6 ft (&lt;</text>
+<text x="1980" y="480" font-size="10" fill="#333">4.0 ft wanted)</text>
+<text x="1980" y="494" font-size="10" fill="#333">• TIGHT: chiller to chiller_new clear gap 4.0 ft (&lt;</text>
+<text x="1980" y="508" font-size="10" fill="#333">4.0 ft wanted)</text>
+<text x="1980" y="522" font-size="10" fill="#333">• TIGHT: ro to chiller_new clear gap 1.3 ft (&lt; 4.0</text>
+<text x="1980" y="536" font-size="10" fill="#333">ft wanted)</text>
+<text x="1980" y="550" font-size="10" fill="#333">• TIGHT: co2_vap to OBT1 clear gap 2.4 ft (&lt; 3.0 ft</text>
+<text x="1980" y="564" font-size="10" fill="#333">wanted)</text>
+<text x="1980" y="578" font-size="10" fill="#333">• TIGHT: cellar_pad to co2_vap clear gap 0.5 ft (&lt;</text>
+<text x="1980" y="592" font-size="10" fill="#333">3.0 ft wanted)</text>
+<text x="1980" y="606" font-size="10" fill="#333">• SETBACK: cellar_pad to property line: 29.6 ft</text>
+<text x="1980" y="620" font-size="10" fill="#333">(closest pad corner)</text>
+<text x="1980" y="634" font-size="10" fill="#333">• SETBACK: cellar_pad to outer dashed line: 19.3 ft</text>
+<text x="1980" y="648" font-size="10" fill="#333">(closest pad corner)</text>
+<text x="1980" y="662" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
+<text x="1980" y="676" font-size="10" fill="#333">setback): 14.6 ft (closest pad corner)</text>
+<text x="1980" y="700" font-size="9" fill="#888">rendered 2026-12-12 from dc6f539 - ROUGH PLANNING</text>
+<text x="1980" y="713" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

@@ -9,7 +9,14 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 - Manifold 3x8 ft, CIP cart, dry hop skid sizes: assumed.
 
 ## Changes vs baseline
-- REMOVE/RELOCATE can_west
+- REMOVE/RELOCATE cl_turn
+- REMOVE/RELOCATE cl_twist
+- REMOVE/RELOCATE cl_filler
+- REMOVE/RELOCATE cl_paktec
+- REMOVE/RELOCATE cl_swap
+- REMOVE/RELOCATE cl_packout
+- REMOVE/RELOCATE cl_pallet1
+- REMOVE/RELOCATE cl_pallet2
 - MOVE ro: (23.7, -18.5) -> (23.5, -22.6)
 - ADD cellar_pad (Cellar pad 31'-6" x 45'-10" (architect designs))
 - ADD OFV1 (120 BBL)
@@ -59,8 +66,16 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | brewhouse2 |  | 8x9.2 ft | (29.5, 36.2) | existing | confirmed | TBD | TBD | TBD |  |
 | boiler |  | 4x9 ft | (23.5, 35.4) | existing | confirmed | TBD | TBD | TBD | Boiler |
 | wrapper |  | 6.7x9 ft | (16.2, 37.5) | existing | confirmed | TBD | TBD | TBD | Pallet wrapper |
-| can_north |  | 17x4.5 ft | (4, 1) | existing | confirmed | TBD | TBD | TBD | Depal + conveyor (over cold box door) |
-| can_west |  | 5x26 ft | (2, 6) | remove | confirmed | TBD | TBD | TBD | Canning line - relocate first |
+| cl_depal |  | 9.04x6.54 ft | (11.9, 1) | existing | confirmed | TBD | TBD | TBD | CAN-I-BUS depal (mid/high trim?) |
+| cl_overhead |  | 7.4x0.6 ft | (4.5, 2.6) | existing | estimate | TBD | TBD | TBD | Single-file conveyor, overhead ~10 ft |
+| cl_turn |  | 1.5x1.5 ft | (3, 2.3) | remove | estimate | TBD | TBD | TBD | 90 deg turn |
+| cl_twist |  | 1.5x3.2 ft | (3, 3.8) | remove | estimate | TBD | TBD | TBD | Twist rinser (drop to filler) |
+| cl_filler |  | 4x8 ft | (2, 7) | remove | estimate | TBD | TBD | TBD | Filler |
+| cl_paktec |  | 2.4x7 ft | (2.8, 15) | remove | estimate | TBD | TBD | TBD | Conveyor + PakTech |
+| cl_packout |  | 4x4 ft | (2, 28) | remove | estimate | TBD | TBD | TBD | Packout table |
+| cl_pallet1 |  | 3.33x4 ft | (2, 32.5) | remove | estimate | TBD | TBD | TBD | Pallet (filled) |
+| cl_pallet2 |  | 3.33x4 ft | (2, 37) | remove | estimate | TBD | TBD | TBD | Pallet (filled) |
+| centrifuge |  | 6.6x5.8 ft | (11, 15) | new | confirmed | TBD | TBD | 21 kW + 4 kW (TBD) | Centrifuge (Brew 250) |
 | subpanel_w |  | 0.8x2 ft | (0.2, 10) | existing | confirmed | TBD | TBD | TBD | Sub panel (canning/depal/cartoner) |
 | column_w |  | 1x0.67 ft | (0, 25) | existing | confirmed | TBD | TBD | TBD | Bldg column |
 | pallet_rack |  | 3.6x9.5 ft | (84, 11.3) | existing | confirmed | TBD | TBD | TBD | Rack |
@@ -96,6 +111,7 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | hop_skid |  | 4x5 ft | (8, 12.5) | new | assumed | TBD | TBD | TBD | Dry hop skid |
 
 ## Auto checks
+- OVERLAP: centrifuge and hop_skid overlap by 1.0 ft
 - OVERLAP: subpanel_w and manifold1 overlap by 0.5 ft
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
 - TIGHT: chiller to chiller_new clear gap 4.0 ft (< 4.0 ft wanted)

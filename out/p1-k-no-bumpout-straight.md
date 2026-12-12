@@ -7,10 +7,17 @@ Plan: `p1-k-no-bumpout-straight` (extends `baseline`)
 - The CIP row now lands at ~8.4 ft from the NW corner. The N manifold (4x2) sits 6-10 ft, just north of the sub panel (clear by ~0 ft), so the CIP lines run straight too.
 - The hop lines run along the pad's north edge, north of the building line, so they still jog ~8 ft on the pipe bridge into the N manifold.
 - The pad's NW corner pokes ~2.2 ft north of the west-lot asphalt edge, so it needs a little paving.
-- CIP cart and hop skid move south of the S manifold and the automation panel, on the floor along the wall. Same 2 ft canning-line nudge as J.
+- CIP cart and hop skid move south of the S manifold and the automation panel, on the floor just east of the filled-can pallets. Same 2 ft canning-line nudge as J.
 
 ## Changes vs baseline
-- MOVE can_west: (2, 6) -> (4, 6)
+- MOVE cl_turn: (3, 2.3) -> (5, 2.3)
+- MOVE cl_twist: (3, 3.8) -> (5, 3.8)
+- MOVE cl_filler: (2, 7) -> (4, 7)
+- MOVE cl_paktec: (2.8, 15) -> (4.8, 15)
+- MOVE cl_swap: (2, 22) -> (4, 22)
+- MOVE cl_packout: (2, 28) -> (4, 28)
+- MOVE cl_pallet1: (2, 32.5) -> (4, 32.5)
+- MOVE cl_pallet2: (2, 37) -> (4, 37)
 - MOVE ro: (23.7, -18.5) -> (23.5, -22.6)
 - ADD cellar_pad (Cellar pad 31'-6" x 45'-10" (architect designs))
 - ADD OFV1 (120 BBL)
@@ -62,8 +69,16 @@ Plan: `p1-k-no-bumpout-straight` (extends `baseline`)
 | brewhouse2 |  | 8x9.2 ft | (29.5, 36.2) | existing | confirmed | TBD | TBD | TBD |  |
 | boiler |  | 4x9 ft | (23.5, 35.4) | existing | confirmed | TBD | TBD | TBD | Boiler |
 | wrapper |  | 6.7x9 ft | (16.2, 37.5) | existing | confirmed | TBD | TBD | TBD | Pallet wrapper |
-| can_north |  | 17x4.5 ft | (4, 1) | existing | confirmed | TBD | TBD | TBD | Depal + conveyor (over cold box door) |
-| can_west |  | 5x26 ft | (4, 6) | move | confirmed | TBD | TBD | TBD | Canning line, nudged ~2 ft east (temp) |
+| cl_depal |  | 9.04x6.54 ft | (11.9, 1) | existing | confirmed | TBD | TBD | TBD | CAN-I-BUS depal (mid/high trim?) |
+| cl_overhead |  | 7.4x0.6 ft | (4.5, 2.6) | existing | estimate | TBD | TBD | TBD | Single-file conveyor, overhead ~10 ft |
+| cl_turn |  | 1.5x1.5 ft | (5, 2.3) | move | estimate | TBD | TBD | TBD | 90 deg turn |
+| cl_twist |  | 1.5x3.2 ft | (5, 3.8) | move | estimate | TBD | TBD | TBD | Twist rinser (drop to filler) |
+| cl_filler |  | 4x8 ft | (4, 7) | move | estimate | TBD | TBD | TBD | Filler |
+| cl_paktec |  | 2.4x7 ft | (4.8, 15) | move | estimate | TBD | TBD | TBD | Conveyor + PakTech |
+| cl_packout |  | 4x4 ft | (4, 28) | move | estimate | TBD | TBD | TBD | Packout table |
+| cl_pallet1 |  | 3.33x4 ft | (4, 32.5) | move | estimate | TBD | TBD | TBD | Pallet (filled) |
+| cl_pallet2 |  | 3.33x4 ft | (4, 37) | move | estimate | TBD | TBD | TBD | Pallet (filled) |
+| centrifuge |  | 6.6x5.8 ft | (11, 15) | new | confirmed | TBD | TBD | 21 kW + 4 kW (TBD) | Centrifuge (Brew 250) |
 | subpanel_w |  | 0.8x2 ft | (0.2, 10) | existing | confirmed | TBD | TBD | TBD | Sub panel (canning/depal/cartoner) |
 | column_w |  | 1x0.67 ft | (0, 25) | existing | confirmed | TBD | TBD | TBD | Bldg column |
 | pallet_rack |  | 3.6x9.5 ft | (84, 11.3) | existing | confirmed | TBD | TBD | TBD | Rack |
@@ -96,8 +111,8 @@ Plan: `p1-k-no-bumpout-straight` (extends `baseline`)
 | manifold2 | manifold | 2x4 ft | (0, 6) | new | confirmed | TBD | TBD | TBD | N manifold 4x2 |
 | manifold1 | manifold | 2x8 ft | (0, 16.75) | new | confirmed | TBD | TBD | TBD | S manifold 8x2 |
 | plc_panel |  | 2x3 ft | (0, 26.2) | new | estimate | TBD | TBD | TBD | Automation panel 3x2 |
-| cip_cart |  | 4x7 ft | (0.3, 32.5) | new | estimate | TBD | TBD | TBD | CIP cart |
-| hop_skid |  | 3x6 ft | (0.3, 40.2) | new | estimate | TBD | TBD | TBD | Hop skid |
+| cip_cart |  | 4x7 ft | (8, 33) | new | estimate | TBD | TBD | TBD | CIP cart |
+| hop_skid |  | 3x6 ft | (12.5, 33) | new | estimate | TBD | TBD | TBD | Hop skid |
 
 ## Auto checks
 - TIGHT: chiller to swamp_cooler clear gap 3.6 ft (< 4.0 ft wanted)
