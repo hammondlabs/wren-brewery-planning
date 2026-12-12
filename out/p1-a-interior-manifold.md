@@ -73,7 +73,7 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
 | co2_tank |  | 5x5 ft | (-5.5, 43.5) | existing | estimate | TBD | TBD | TBD | Liquid CO2 tank (skid) |
-| co2_vap |  | 1.5x5 ft | (-1.8, 38.3) | existing | estimate | TBD | TBD | TBD | CO2 vaporizer |
+| co2_vap |  | 4x4 ft | (-4.3, 38.5) | existing | confirmed | TBD | TBD | TBD | CO2 vaporizer |
 | OFV1 | ofv120 | 120 BBL, Ø8.33 ft | (-25.83, 32.33) | new | confirmed | TBD | TBD | TBD |  |
 | OFV2 | ofv120 | 120 BBL, Ø8.33 ft | (-25.83, 22.49) | new | confirmed | TBD | TBD | TBD |  |
 | OFV3 | ofv120 | 120 BBL, Ø8.33 ft | (-25.83, 7.66) | new | confirmed | TBD | TBD | TBD |  |
@@ -96,7 +96,8 @@ Plan: `p1-a-interior-manifold` (extends `baseline`)
 ## Auto checks
 - OVERLAP: subpanel_w and manifold1 overlap by 0.5 ft
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)
-- TIGHT: cellar_pad to co2_vap clear gap 0.3 ft (< 3.0 ft wanted)
+- TIGHT: co2_vap to OBT1 clear gap 2.3 ft (< 3.0 ft wanted)
+- TIGHT: cellar_pad to co2_vap clear gap 0.5 ft (< 3.0 ft wanted)
 - SETBACK: cellar_pad to property line: 29.6 ft (closest pad corner)
 - SETBACK: cellar_pad to outer dashed line: 19.3 ft (closest pad corner)
 - SETBACK: cellar_pad to inner dashed line (assumed setback): 14.6 ft (closest pad corner)

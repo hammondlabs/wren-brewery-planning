@@ -72,7 +72,7 @@ Plan: `p1-c-exterior-manifold` (extends `baseline`)
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
 | co2_tank |  | 5x5 ft | (-5.5, 43.5) | existing | estimate | TBD | TBD | TBD | Liquid CO2 tank (skid) |
-| co2_vap |  | 1.5x5 ft | (-1.8, 38.3) | existing | estimate | TBD | TBD | TBD | CO2 vaporizer |
+| co2_vap |  | 4x4 ft | (-4.3, 38.5) | existing | confirmed | TBD | TBD | TBD | CO2 vaporizer |
 | OFV1 | ofv120 | 120 BBL, Ø8.33 ft | (-37.83, 32.33) | new | confirmed | TBD | TBD | TBD |  |
 | OFV2 | ofv120 | 120 BBL, Ø8.33 ft | (-37.83, 22.49) | new | confirmed | TBD | TBD | TBD |  |
 | OFV3 | ofv120 | 120 BBL, Ø8.33 ft | (-37.83, 7.66) | new | confirmed | TBD | TBD | TBD |  |
