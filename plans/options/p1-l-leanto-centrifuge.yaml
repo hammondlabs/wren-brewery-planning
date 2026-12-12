@@ -10,7 +10,7 @@ notes:
   - "The centrifuge is reached through the lean-to from the north wall cut, behind the 90 deg turn. Check service clearance around the bowl."
 items:
   - {id: leanto_n, kind: wall, x: -6.8, y: -7.6, w: 6.8, h: 8.1, status: new, label: "Lean-to ext."}
-  - {id: centrifuge, status: move, x: -6.3, y: -7.1, w: 5.8, h: 6.6, label: "Centrifuge (Brew 250)"}
+  - {id: centrifuge, status: new, x: -6.3, y: -7.1, w: 5.8, h: 6.6, label: "Centrifuge (Brew 250)"}
   - {id: post_n,   kind: box, x: -0.5, y: -7.6, w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: ""}
   - {id: post_nw,  kind: box, x: -0.5, y: 0.2,  w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: ""}
   - {id: post_sub, kind: box, x: -0.5, y: 10.75, w: 0.5, h: 0.5, status: new, clearance: 0, cluster: leanto, label: "Post (behind sub panel)"}

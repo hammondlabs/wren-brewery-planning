@@ -12,7 +12,7 @@ notes:
 items:
   - {id: leanto, kind: wall, x: -6, y: 0.5, w: 6, h: 36, status: new, label: "Lean-to ~6 x 36"}
   - {id: open_s, kind: opening, x: -0.5, y: 25.9, w: 1, h: 10.4, status: new, label: "Wall cut"}
-  - {id: centrifuge, status: move, x: -5.9, y: 2.2, w: 5.8, h: 6.6, label: "Centrifuge (Brew 250)"}
+  - {id: centrifuge, status: new, x: -5.9, y: 2.2, w: 5.8, h: 6.6, label: "Centrifuge (Brew 250)"}
   - {id: manifold2, kind: box, type: manifold, x: -6, y: 10.99, w: 2, h: 4, status: new, confidence: confirmed, label: "N manifold 4x2"}
   - {id: cip_cart,  kind: box, x: -6, y: 14.66, w: 4, h: 7, status: new, confidence: estimate, label: "CIP cart 7x4"}
   - {id: manifold1, kind: box, type: manifold, x: -6, y: 21.33, w: 2, h: 8, status: new, confidence: confirmed, label: "S manifold 8x2"}
