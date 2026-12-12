@@ -85,6 +85,14 @@
 <text x="1168" y="451.2" font-size="10" fill="#777">Old chiller pad (empty)</text>
 <rect x="1060" y="244" width="228.0" height="64" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1064" y="256" font-size="10" fill="#777">25,000 gal settling tank (buried, 2010)</text>
+<rect x="668" y="468" width="32" height="464" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="672" y="480" font-size="10" fill="#777">4 ft sidewalk</text>
+<rect x="700" y="900" width="714.4" height="32" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="704" y="912" font-size="10" fill="#777"></text>
+<rect x="1414.4" y="468" width="32" height="464" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="1418.4" y="480" font-size="10" fill="#777"></text>
+<rect x="700" y="468" width="714.4" height="32" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="704" y="480" font-size="10" fill="#777"></text>
 <rect x="1416.0" y="516" width="320" height="384" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
 <text x="1420.0" y="528" font-size="10" fill="#777">Patio (tables, shade sail, fence)</text>
 <rect x="1046.4" y="903.2" width="108.0" height="172.0" fill="#888" fill-opacity="0.06" stroke="#888" stroke-width="1" stroke-dasharray="4 3"/>
@@ -226,12 +234,12 @@
 <text x="1344" y="495.6" font-size="10" fill="#333">Ext. elec panels / SES</text>
 <rect x="1242.4" y="348.8" width="56.8" height="50.4" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
 <text x="1303.1999999999998" y="378.0" font-size="10" fill="#333">Utility transformer</text>
-<rect x="632.0" y="824.0" width="88" height="88" fill="none" stroke="#333" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
-<rect x="656.0" y="848.0" width="40" height="40" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2" stroke-dasharray="6 4"/>
-<text x="700.0" y="872.0" font-size="10" fill="#333">Liquid CO2 tank (skid) ?</text>
-<rect x="641.6" y="784.0" width="80" height="80" fill="none" stroke="#333" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
-<rect x="665.6" y="808.0" width="32" height="32" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
-<text x="701.6" y="828.0" font-size="10" fill="#333">CO2 vaporizer</text>
+<rect x="632.0" y="824.0" width="92.0" height="92.0" fill="none" stroke="#333" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
+<rect x="656.0" y="848.0" width="44.0" height="44.0" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
+<text x="704.0" y="874.0" font-size="10" fill="#333">Liquid CO2 tank (skid 5.5x5.5)</text>
+<rect x="644" y="784.0" width="80" height="80" fill="none" stroke="#333" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
+<rect x="668" y="808.0" width="32" height="32" fill="#333" fill-opacity="0.12" stroke="#333" stroke-width="2"/>
+<text x="704" y="828.0" font-size="10" fill="#333">CO2 vaporizer 4x4</text>
 <rect x="872.0" y="323.2" width="196.0" height="116.0" fill="none" stroke="#1f6fd1" stroke-width="0.8" stroke-dasharray="2 3" opacity="0.6"/>
 <rect x="904.0" y="355.2" width="132.0" height="52.0" fill="#1f6fd1" fill-opacity="0.12" stroke="#1f6fd1" stroke-width="2" stroke-dasharray="6 4"/>
 <text x="1040.0" y="385.2" font-size="10" fill="#1f6fd1">New chiller (assumed same size as current) ?</text>
@@ -372,6 +380,6 @@
 <text x="1980" y="550" font-size="10" fill="#333">(closest pad corner)</text>
 <text x="1980" y="564" font-size="10" fill="#333">• SETBACK: cellar_pad to inner dashed line (assumed</text>
 <text x="1980" y="578" font-size="10" fill="#333">setback): 10.6 ft (closest pad corner)</text>
-<text x="1980" y="602" font-size="9" fill="#888">rendered 2026-12-12 from e8f6304 - ROUGH PLANNING</text>
+<text x="1980" y="602" font-size="9" fill="#888">rendered 2026-12-12 from 739d3c7 - ROUGH PLANNING</text>
 <text x="1980" y="615" font-size="9" fill="#888">DRAWING, NOT FOR CONSTRUCTION</text>
 </svg>

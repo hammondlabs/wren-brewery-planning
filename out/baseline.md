@@ -48,8 +48,8 @@ Plan: `baseline`
 | ext_panels |  | 13x2.1 ft | (67, -2.1) | existing | confirmed | 480 | 3 | 800 (SES, 2010) | Ext. elec panels / SES |
 | xfmr_util |  | 7.1x6.3 ft | (67.8, -18.9) | existing | confirmed | TBD | TBD | TBD | Utility transformer |
 | silo | grist | Grain silo, Ø9.3 ft | (102.1, -6.7) | existing | confirmed | TBD | TBD | TBD |  |
-| co2_tank |  | 5x5 ft | (-5.5, 43.5) | existing | estimate | TBD | TBD | TBD | Liquid CO2 tank (skid) |
-| co2_vap |  | 4x4 ft | (-4.3, 38.5) | existing | confirmed | TBD | TBD | TBD | CO2 vaporizer |
+| co2_tank |  | 5.5x5.5 ft | (-5.5, 43.5) | existing | confirmed | TBD | TBD | TBD | Liquid CO2 tank (skid 5.5x5.5) |
+| co2_vap |  | 4x4 ft | (-4, 38.5) | existing | confirmed | TBD | TBD | TBD | CO2 vaporizer 4x4 |
 
 ## Auto checks
 - TIGHT: chiller to swamp_cooler clear gap 3.8 ft (< 4.0 ft wanted)

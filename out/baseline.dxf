@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461387.0059375
+2461387.012939815
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461387.0059375
+2461387.012939815
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-C6
+CE
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{23F0E452-0A59-4FED-BA18-DB000EA71689}
+{4DB76C77-D8F6-4F88-A7FC-5817C2266CC6}
   9
 $VERSIONGUID
   2
-{0E5FDD9D-3CD3-40A3-A889-F8847AC9AAF8}
+{DF32F9A3-EA37-4C9B-AB5A-331DAC35CA50}
   9
 $EXTNAMES
 290
@@ -1327,9 +1327,9 @@ ISM
   0
 CLASS
   1
-LAYOUT
+ACDBPLACEHOLDER
   2
-AcDbLayout
+AcDbPlaceHolder
   3
 ObjectDBX Classes
  90
@@ -1343,9 +1343,9 @@ ObjectDBX Classes
   0
 CLASS
   1
-ACDBPLACEHOLDER
+LAYOUT
   2
-AcDbPlaceHolder
+AcDbLayout
   3
 ObjectDBX Classes
  90
@@ -1801,7 +1801,7 @@ ACAD
   0
 APPID
   5
-C3
+CB
 330
 3
 100
@@ -1815,7 +1815,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-C4
+CC
 330
 3
 100
@@ -5799,17 +5799,17 @@ AcDbPolyline
  20
 -43.5
  10
--0.5
+0.0
  20
 -43.5
  10
--0.5
+0.0
  20
--48.5
+-49.0
  10
 -5.5
  20
--48.5
+-49.0
   0
 TEXT
   5
@@ -5831,7 +5831,7 @@ AcDbText
  40
 0.8
   1
-Liquid CO2 tank (skid)
+Liquid CO2 tank (skid 5.5x5.5)
  11
 -5.0
  21
@@ -5857,19 +5857,19 @@ AcDbPolyline
  70
 1
  10
--4.3
+-4.0
  20
 -38.5
  10
--0.2999999999999998
+0.0
  20
 -38.5
  10
--0.2999999999999998
+0.0
  20
 -42.5
  10
--4.3
+-4.0
  20
 -42.5
   0
@@ -5885,7 +5885,7 @@ EXISTING
 100
 AcDbText
  10
--3.8
+-3.5
  20
 -39.7
  30
@@ -5893,9 +5893,9 @@ AcDbText
  40
 0.8
   1
-CO2 vaporizer
+CO2 vaporizer 4x4
  11
--3.8
+-3.5
  21
 -39.7
  31
@@ -5906,6 +5906,254 @@ AcDbText
 LWPOLYLINE
   5
 BA
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-4.0
+ 20
+4.0
+ 10
+0.0
+ 20
+4.0
+ 10
+0.0
+ 20
+-54.0
+ 10
+-4.0
+ 20
+-54.0
+  0
+TEXT
+  5
+BB
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+-3.5
+ 20
+2.8
+ 30
+0.0
+ 40
+0.8
+  1
+4 ft sidewalk
+ 11
+-3.5
+ 21
+2.8
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+BC
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+-50.0
+ 10
+89.3
+ 20
+-50.0
+ 10
+89.3
+ 20
+-54.0
+ 10
+0.0
+ 20
+-54.0
+  0
+TEXT
+  5
+BD
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+0.5
+ 20
+-51.2
+ 30
+0.0
+ 40
+0.8
+  1
+
+ 11
+0.5
+ 21
+-51.2
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+BE
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+89.3
+ 20
+4.0
+ 10
+93.3
+ 20
+4.0
+ 10
+93.3
+ 20
+-54.0
+ 10
+89.3
+ 20
+-54.0
+  0
+TEXT
+  5
+BF
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+89.8
+ 20
+2.8
+ 30
+0.0
+ 40
+0.8
+  1
+
+ 11
+89.8
+ 21
+2.8
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+C0
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+0.0
+ 20
+4.0
+ 10
+89.3
+ 20
+4.0
+ 10
+89.3
+ 20
+0.0
+ 10
+0.0
+ 20
+0.0
+  0
+TEXT
+  5
+C1
+330
+17
+100
+AcDbEntity
+  8
+EXISTING
+100
+AcDbText
+ 10
+0.5
+ 20
+2.8
+ 30
+0.0
+ 40
+0.8
+  1
+
+ 11
+0.5
+ 21
+2.8
+ 31
+0.0
+100
+AcDbText
+  0
+LWPOLYLINE
+  5
+C2
 330
 17
 100
@@ -5937,7 +6185,7 @@ AcDbPolyline
   0
 TEXT
   5
-BB
+C3
 330
 17
 100
@@ -5967,7 +6215,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-BC
+C4
 330
 17
 100
@@ -5999,7 +6247,7 @@ AcDbPolyline
   0
 TEXT
   5
-BD
+C5
 330
 17
 100
@@ -6029,7 +6277,7 @@ AcDbText
   0
 LWPOLYLINE
   5
-BE
+C6
 330
 17
 100
@@ -6065,7 +6313,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-BF
+C7
 330
 17
 100
@@ -6089,7 +6337,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C0
+C8
 330
 17
 100
@@ -6113,7 +6361,7 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C1
+C9
 330
 17
 100
@@ -6145,7 +6393,7 @@ AcDbPolyline
   0
 TEXT
   5
-C2
+CA
 330
 17
 100
@@ -7163,7 +7411,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-C5
+CD
   0
 DICTIONARYVAR
   5
@@ -7175,11 +7423,11 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-12T00:08:33.416567+00:00
+1.4.5 @ 2026-12-12T00:18:38.318500+00:00
   0
 DICTIONARYVAR
   5
-C5
+CD
 330
 2D
 100
@@ -7187,7 +7435,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-12T00:08:33.421813+00:00
+1.4.5 @ 2026-12-12T00:18:38.323741+00:00
   0
 ENDSEC
   0
