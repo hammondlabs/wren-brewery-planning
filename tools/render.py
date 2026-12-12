@@ -173,6 +173,8 @@ def checks(items, min_tank_gap=0.5):
         for b in eq[i + 1:]:
             if a.get("cluster") and a.get("cluster") == b.get("cluster"):
                 continue
+            if a.get("zone") and b.get("zone") and a["zone"] != b["zone"]:  # e.g. inside vs outside the wall
+                continue
             g = gap(a, b)
             need = max(a.get("clearance", 0), b.get("clearance", 0))
             if a["kind"] == b["kind"] == "tank":

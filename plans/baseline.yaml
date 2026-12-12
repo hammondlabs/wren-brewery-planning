@@ -68,29 +68,26 @@ items:
   # Canning line, broken into components (Bill, Dec 11) so it can be rearranged. Order: depal -> overhead
   # single-file conveyor (~10 ft up, over the cold box door) -> 90 deg single-file turn -> twist rinser (drops
   # cans to the filler) -> filler -> PakTech conveyor -> swap space (labeler / cartoner / nothing) -> packout -> pallets.
-  # Only the CAN-I-BUS size is from the maker (skafabricating.com, mid/high trim 78.5"L x 108.5"W x 144"H,
-  # base trim 72"L x 51"W). Everything else is assumed and sized to the existing 26 ft run, 2 ft off the wall.
+  # CAN-I-BUS base trim 72"L x 51"W x 138.6"H (skafabricating.com; Bill: probably base trim). Bill: the 90 deg turn
+  # is a 3-4 ft radius, the twist rinser is long, and the filler sits next to the building column. Other sizes are assumed.
   - id: canline_north
     kind: group
     pad: false
     at: [0, 0]
     items:
-      - {id: cl_depal, kind: box, cluster: canline, x: 11.9, y: 1, w: 9.04, h: 6.54, label: "CAN-I-BUS depal (mid/high trim?)"}
-      - {id: cl_overhead, kind: box, cluster: canline, x: 4.5, y: 2.6, w: 7.4, h: 0.6, confidence: estimate, clearance: 0, label: "Single-file conveyor, overhead ~10 ft"}
+      - {id: cl_depal, kind: box, cluster: canline, zone: inside, x: 15, y: 1, w: 6, h: 4.25, label: "CAN-I-BUS depal (base trim)"}
+      - {id: cl_overhead, kind: box, cluster: canline, zone: inside, x: 5.5, y: 2.6, w: 9.5, h: 0.6, confidence: estimate, clearance: 0, label: "Single-file conveyor, overhead ~10 ft"}
   - id: canline_west
     kind: group
     pad: false
     at: [0, 0]
     items:
-      - {id: cl_turn, kind: box, cluster: canline, x: 3.0, y: 2.3, w: 1.5, h: 1.5, confidence: estimate, clearance: 0, label: "90 deg turn"}
-      - {id: cl_twist, kind: box, cluster: canline, x: 3.0, y: 3.8, w: 1.5, h: 3.2, confidence: estimate, clearance: 0, label: "Twist rinser (drop to filler)"}
-      - {id: cl_filler, kind: box, cluster: canline, x: 2, y: 7, w: 4, h: 8, confidence: estimate, clearance: 0, label: "Filler"}
-      - {id: cl_paktec, kind: box, cluster: canline, x: 2.8, y: 15, w: 2.4, h: 7, confidence: estimate, clearance: 0, label: "Conveyor + PakTech"}
-      - {id: cl_swap, kind: area, x: 2, y: 22, w: 5, h: 6, label: "Swap: labeler/cartoner/none"}
-      - {id: cl_packout, kind: box, cluster: canline, x: 2, y: 28, w: 4, h: 4, confidence: estimate, clearance: 0, label: "Packout table"}
-      - {id: cl_pallet1, kind: box, cluster: co2, x: 2, y: 32.5, w: 3.33, h: 4, confidence: estimate, clearance: 0, label: "Pallet (filled)"}
-      - {id: cl_pallet2, kind: box, cluster: co2, x: 2, y: 37, w: 3.33, h: 4, confidence: estimate, clearance: 0, label: "Pallet (filled)"}
-  # (pallets share the CO2 cluster only to silence across-the-wall clearance flags)
+      - {id: cl_turn, kind: box, cluster: canline, zone: inside, x: 2, y: 2, w: 3.5, h: 3.5, confidence: estimate, clearance: 0, label: "90 deg turn, ~3.5 ft radius"}
+      - {id: cl_twist, kind: box, cluster: canline, zone: inside, x: 3, y: 5.5, w: 1.5, h: 16, confidence: estimate, clearance: 0, label: "Twist rinser (drops ~10 ft to filler)"}
+      - {id: cl_filler, kind: box, cluster: canline, zone: inside, x: 2, y: 21.5, w: 4, h: 8, confidence: estimate, clearance: 0, label: "Filler (at column)"}
+      - {id: cl_paktec, kind: box, cluster: canline, zone: inside, x: 2.8, y: 29.5, w: 2.4, h: 7, confidence: estimate, clearance: 0, label: "Conveyor + PakTech"}
+      - {id: cl_swap, kind: area, x: 2, y: 36.5, w: 5, h: 6, label: "Swap: labeler/cartoner/none"}
+      - {id: cl_packout, kind: box, cluster: canline, zone: inside, x: 2, y: 42.5, w: 4, h: 4, confidence: estimate, clearance: 0, label: "Packout table"}
   # Alfa Laval Brew 250 centrifuge: module ~2020 x 1764 mm (6.6 x 5.8 ft), 6.7 ft H, ~4850 lb, 21 kW + 4 kW solids pump
   # (Alfa Laval product sheet). Temporary spot next to the canning line; permanent spot TBD with the canning line move.
   - {id: centrifuge, kind: box, x: 11, y: 15, w: 6.6, h: 5.8, status: new, label: "Centrifuge (Brew 250)", amps: "21 kW + 4 kW (TBD)"}
@@ -118,8 +115,8 @@ items:
 
   # liquid CO2 bulk tank on skid + ambient vaporizer, outside the west wall at the SW corner (Bill's photos, Dec 2026).
   # Sizes estimated from photos (kegs for scale): tank ~4.5 ft dia on a ~5x5 skid, vaporizer ~5 ft along the wall x 1.5 ft.
-  - {id: co2_tank, kind: box, x: -5.5, y: 43.5, w: 5.5, h: 5.5, clearance: 3, cluster: co2, label: "Liquid CO2 tank (skid 5.5x5.5)"}   # Bill Dec 11: skid runs 18 in past the 4 ft sidewalk
-  - {id: co2_vap, kind: box, x: -4, y: 38.5, w: 4, h: 4, clearance: 3, cluster: co2, label: "CO2 vaporizer 4x4"}
+  - {id: co2_tank, kind: box, zone: outside, x: -5.5, y: 43.5, w: 5.5, h: 5.5, clearance: 3, cluster: co2, label: "Liquid CO2 tank (skid 5.5x5.5)"}   # Bill Dec 11: skid runs 18 in past the 4 ft sidewalk
+  - {id: co2_vap, kind: box, zone: outside, x: -4, y: 38.5, w: 4, h: 4, clearance: 3, cluster: co2, label: "CO2 vaporizer 4x4"}
   # 4 ft concrete sidewalk around the building (Bill Dec 11; may be a pad extension, not confirmed)
   - {id: walk_w, kind: area, x: -4, y: -4, w: 4, h: 58, label: "4 ft sidewalk"}
   - {id: walk_s, kind: area, x: 0, y: 50, w: 89.3, h: 4, label: ""}
