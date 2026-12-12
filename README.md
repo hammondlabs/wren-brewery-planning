@@ -5,9 +5,12 @@ drawings, so every option is a small, reviewable text diff and git keeps the his
 
 ```
 data/catalog.yaml          equipment types: tank diameters, footprints, clearances
-plans/baseline.yaml        the building as it is today
+plans/baseline.yaml        the building as it is today (shell from 2010 permit set + current tanks)
+docs/existing-conditions.md what was pulled from the 2010 drawings, and what to verify
+docs/phase1-decisions.md    Phase 1 decisions, equipment notes, code notes, open questions
 plans/options/*.yaml       each option = baseline + changes (add / move / remove)
 plans/options/_*.yaml      shared chunks included by several options (e.g. Phase 1 scope)
+plans/options/archive/      superseded Phase 1 working options (A-O); not rendered by default
 tools/render.py            renders everything into out/
 out/                       generated: <plan>.svg/.png drawing, .dxf (CAD/SketchUp import), .md schedule + diff + checks
 ```
@@ -19,7 +22,7 @@ out/                       generated: <plan>.svg/.png drawing, .dxf (CAD/SketchU
 4. Decide: promote the winner into `baseline.yaml` (or a `phase1.yaml`), tag it (`git tag phase1-decided`), start the next phase from there.
 
 ## Conventions
-- x to the right, y down, same orientation as the original tank sketch. Origin is arbitrary until the building survey is in.
+- Origin = NW outside corner of the building. x east, y south, north is up (matches the 2010 permit drawings).
 - `status`: existing | new | move | remove (drawn black / blue / orange / red).
 - `confidence`: confirmed | estimate | assumed. Anything not confirmed draws dashed with a `?`.
 - A `group` (the outdoor cellar) moves as one unit: change its `at`. Its internal layout is fixed.
