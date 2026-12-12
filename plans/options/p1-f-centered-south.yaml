@@ -1,0 +1,16 @@
+name: p1-f-centered-south
+extends: baseline
+include: [options/_phase1_common.yaml, options/p1-e-bumpout-fit.yaml]
+title: "Phase 1 / F - E with the cellar centered on the S manifold (pad shifted south)"
+notes:
+  - "Bill: the cellar piping and tanks must be centered on the main (S) manifold. E's manifold stays put, so the pad slides ~3.3 ft south."
+  - "Pad south edge lands ~3.4 ft past the building's south wall, off today's asphalt: extra grading/paving."
+  - "The CIP/hop rows move south with the pad, so the CIP line jogs ~3.5 ft north on the pipe bridge to reach the N manifold."
+  - "Equipment in the lean-to is unchanged from E (hop skid, N manifold, CIP skid, S manifold south of the column)."
+items:
+  - {id: cellar, at: [-40.0, 7.58]}
+  - {id: glycol, points: [[25.5, -15], [-24, -15], [-24, 7.58]]}
+  - {id: pipe_bridge, kind: area, x: -8.5, y: 7.58, w: 4, h: 27.5, label: "Pipe bridge ~4 ft"}
+  - {id: hop_conn, kind: line, status: new, style: hop, label: "", points: [[-8.5, 8.33], [-3, 8.33]]}
+  - {id: cip_conn, kind: line, status: new, style: cip, label: "", points: [[-8.5, 18.16], [-6.5, 18.16], [-6.5, 14.5], [-4.5, 14.5]]}
+  - {id: beer_conn, kind: line, status: new, style: product, label: "", points: [[-8.5, 30.5], [-4.5, 30.5]]}
